@@ -1,0 +1,24 @@
+[
+ {
+  "shard": "0",
+  "prirep": "r",
+  "state": "STARTED",
+  "node": "elasticsearch-cluster-es-warm-zone1-0",
+  "store": "68261135621",
+  "docs": "75556054",
+  "segments.count": "1",
+  "segments.memory": "0",
+  "unassigned.reason": null
+ },
+ {
+  "shard": "0",
+  "prirep": "p",
+  "state": "STARTED",
+  "node": "elasticsearch-cluster-es-warm-zone2-1",
+  "store": "68952570100",
+  "docs": "75556054",
+  "segments.count": "1",
+  "segments.memory": "0",
+  "unassigned.reason": null
+ }
+]

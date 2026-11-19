@@ -1,0 +1,2361 @@
+{
+ "logs-default-pipeline": {
+  "deprecated": true,
+  "modified_date_millis": 1773993979265,
+  "_meta": {
+   "description": "default pipeline for the logs index template installed by x-pack",
+   "managed": true
+  },
+  "created_date_millis": 1773993979265,
+  "processors": [
+   {
+    "set": {
+     "description": "If '@timestamp' is missing, set it with the ingest timestamp",
+     "override": false,
+     "field": "@timestamp",
+     "copy_from": "_ingest.timestamp"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "A custom pipeline for logs data streams, which does not exist by default, but can be added if additional processing is required"
+    }
+   }
+  ],
+  "version": 5
+ },
+ "metrics-apm@pipeline": {
+  "modified_date_millis": 1773993982292,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in ingest pipeline for metrics-apm.*-* data streams",
+  "created_date_millis": 1773993982292,
+  "processors": [
+   {
+    "script": {
+     "if": "ctx._metric_descriptions != null",
+     "source": "Map dynamic_templates = new HashMap();\nfor (entry in ctx._metric_descriptions.entrySet()) {\n  String name = entry.getKey();\n  Map description = entry.getValue();\n  String metric_type = description.type;\n  if (metric_type == \"histogram\") {\n    dynamic_templates[name] = \"histogram_metrics\";\n  } else if (metric_type == \"summary\") {\n    dynamic_templates[name] = \"summary_metrics\";\n  } else {\n    dynamic_templates[name] = \"double_metrics\";\n  }\n}\nctx._dynamic_templates = dynamic_templates;\nctx.remove(\"_metric_descriptions\");\n"
+    }
+   },
+   {
+    "script": {
+     "if": "ctx.metricset?.samples != null",
+     "source": "Map dynamic_templates = new HashMap();\nfor (sample in ctx.metricset.samples) {\n  String name = sample.name;\n  String metric_type = sample.type;\n  if (metric_type == \"histogram\") {\n    dynamic_templates[name] = \"histogram_metrics\";\n    ctx.put(name, [\"values\": sample.values, \"counts\": sample.counts]);\n  } else if (metric_type == \"summary\") {\n    dynamic_templates[name] = \"summary_metrics\";\n    ctx.put(name, [\"value_count\": sample.value_count, \"sum\": sample.sum]);\n  } else {\n    dynamic_templates[name] = \"double_metrics\";\n    ctx.put(name, sample.value);\n  }\n}\nctx._dynamic_templates = dynamic_templates;\nctx.metricset.remove(\"samples\");\n"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "apm@pipeline"
+    }
+   }
+  ],
+  "version": 103
+ },
+ "logs@json-pipeline": {
+  "deprecated": false,
+  "modified_date_millis": 1787660270294,
+  "_meta": {
+   "description": "automatic parsing of JSON log messages",
+   "managed": true
+  },
+  "created_date_millis": 1773993979265,
+  "processors": [
+   {
+    "rename": {
+     "ignore_missing": true,
+     "field": "message",
+     "target_field": "_tmp_json_message",
+     "if": "ctx.message instanceof String && ctx.message.startsWith('{') && ctx.message.endsWith('}')"
+    }
+   },
+   {
+    "json": {
+     "on_failure": [
+      {
+       "rename": {
+        "ignore_missing": true,
+        "field": "_tmp_json_message",
+        "target_field": "message"
+       }
+      }
+     ],
+     "field": "_tmp_json_message",
+     "allow_duplicate_keys": true,
+     "add_to_root": true,
+     "add_to_root_conflict_strategy": "merge",
+     "if": "ctx._tmp_json_message != null"
+    }
+   },
+   {
+    "dot_expander": {
+     "override": true,
+     "field": "*",
+     "if": "ctx._tmp_json_message != null"
+    }
+   },
+   {
+    "remove": {
+     "field": "_tmp_json_message",
+     "ignore_missing": true
+    }
+   }
+  ],
+  "version": 22
+ },
+ "logs-apm@pipeline": {
+  "modified_date_millis": 1773993982286,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in ingest pipeline for logs-apm.*-* data streams",
+  "created_date_millis": 1773993982286,
+  "processors": [
+   {
+    "set": {
+     "ignore_empty_value": true,
+     "override": false,
+     "field": "event.dataset",
+     "copy_from": "data_stream.dataset"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "apm@pipeline"
+    }
+   }
+  ],
+  "version": 103
+ },
+ "metrics-apm.service_transaction@default-pipeline": {
+  "modified_date_millis": 1773993979270,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for metrics-apm.service_transaction.*-*\ndata streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipelines.\n",
+  "created_date_millis": 1773993979270,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-apm.service_transaction@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "synthetics-http-1.8.0": {
+  "_meta": {
+   "package": {
+    "name": "synthetics"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-synthetics.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics` defined by the `synthetics` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-http@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `http` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ },
+ "synthetics-browser.screenshot-1.8.0": {
+  "_meta": {
+   "package": {
+    "name": "synthetics"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660383733,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-synthetics.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics` defined by the `synthetics` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-browser.screenshot@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `browser.screenshot` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660383733
+ },
+ "metrics-apm.service_summary@default-pipeline": {
+  "modified_date_millis": 1773993979267,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for metrics-apm.service_summary.*-*\ndata streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipelines.\n",
+  "created_date_millis": 1773993979267,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-apm.service_summary@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "metrics-apm.service_destination@default-pipeline": {
+  "modified_date_millis": 1773993979266,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for metrics-apm.service_destination.*-*\ndata streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipelines.\n",
+  "created_date_millis": 1773993979266,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-apm.service_destination@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "synthetics-browser-1.8.0": {
+  "_meta": {
+   "package": {
+    "name": "synthetics"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660383736,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-synthetics.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics` defined by the `synthetics` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-browser@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `browser` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660383736
+ },
+ "upstream_normalize": {
+  "description": "nginx multi-upstream retry fields: raw comma-separated value -> <field>_raw, original field keeps only the last value (converted to its mapped type), upstream_retry_count records how many retries happened",
+  "created_date_millis": 1789048281677,
+  "processors": [
+   {
+    "script": {
+     "source": "String rawStatus = ctx.upstream_status != null ? ctx.upstream_status.toString() : null;\nint retryCount = 0;\nif (rawStatus != null) {\n  retryCount = rawStatus.splitOnToken(',').length - 1;\n}\nctx['upstream_retry_count'] = retryCount;\n\nMap numericFields = ['upstream_status':'int', 'upstream_response_length':'int', 'upstream_connect_time':'float', 'upstream_header_time':'float', 'upstream_response_time':'float'];\nfor (def entry : numericFields.entrySet()) {\n  String f = entry.getKey();\n  if (ctx.containsKey(f) && ctx[f] != null) {\n    String raw = ctx[f].toString();\n    ctx[f + '_raw'] = raw;\n    def parts = raw.splitOnToken(',');\n    String lastStr = parts[parts.length - 1].trim();\n    try {\n      if (entry.getValue() == 'int') {\n        ctx[f] = Integer.parseInt(lastStr);\n      } else {\n        ctx[f] = Float.parseFloat(lastStr);\n      }\n    } catch (NumberFormatException e) {\n      ctx.remove(f);\n    }\n  }\n}\n\nif (ctx.upstream_addr != null) {\n  String raw = ctx.upstream_addr.toString();\n  ctx['upstream_addr_raw'] = raw;\n  def parts = raw.splitOnToken(',');\n  ctx['upstream_addr'] = parts[parts.length - 1].trim();\n}\n"
+    }
+   }
+  ],
+  "modified_date_millis": 1789048281677
+ },
+ "logs@json-message": {
+  "deprecated": true,
+  "modified_date_millis": 1773993979264,
+  "_meta": {
+   "description": "automatic parsing of JSON log messages",
+   "managed": true
+  },
+  "created_date_millis": 1773993979264,
+  "processors": [
+   {
+    "rename": {
+     "ignore_missing": true,
+     "field": "message",
+     "target_field": "_tmp_json_message",
+     "if": "ctx.message instanceof String && ctx.message.startsWith('{') && ctx.message.endsWith('}')"
+    }
+   },
+   {
+    "json": {
+     "on_failure": [
+      {
+       "rename": {
+        "ignore_missing": true,
+        "field": "_tmp_json_message",
+        "target_field": "message"
+       }
+      }
+     ],
+     "field": "_tmp_json_message",
+     "allow_duplicate_keys": true,
+     "add_to_root": true,
+     "add_to_root_conflict_strategy": "merge",
+     "if": "ctx._tmp_json_message != null"
+    }
+   },
+   {
+    "dot_expander": {
+     "override": true,
+     "field": "*",
+     "if": "ctx._tmp_json_message != null"
+    }
+   },
+   {
+    "remove": {
+     "field": "_tmp_json_message",
+     "ignore_missing": true
+    }
+   }
+  ],
+  "version": 5
+ },
+ "logs.otel@stream.reroutes": {
+  "_meta": {
+   "description": "Reroute pipeline for the logs.otel stream",
+   "managed": true
+  },
+  "created_date_millis": 1787659798216,
+  "processors": [],
+  "version": 1,
+  "modified_date_millis": 1787659798216
+ },
+ "geoip": {
+  "created_date_millis": 1774017344366,
+  "processors": [
+   {
+    "geoip": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "ipAddress"
+    }
+   },
+   {
+    "geoip": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "remote_addr"
+    }
+   },
+   {
+    "geoip": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "requestHeaders.X-Original-Forwarded-For"
+    }
+   },
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "ingestTimestamp",
+     "value": "{{_ingest.timestamp}}"
+    }
+   },
+   {
+    "script": {
+     "ignore_failure": true,
+     "source": "if(ctx.containsKey(\"ingestTimestamp\") && ctx.containsKey(\"@timestamp\")) { \r\n    ctx['ingestDelayMs'] = ChronoUnit.MILLIS.between(ZonedDateTime.parse(ctx['@timestamp']), ZonedDateTime.parse(ctx['ingestTimestamp']));\r\n    if (ctx['ingestDelayMs'] > 2147483647) { \r\n        ctx['ingestDelayMs'] = 2147483647;\r\n    }\r\n} ",
+     "if": "ctx.component == 'Reporting'"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "upstream_normalize",
+     "ignore_missing_pipeline": true,
+     "if": "ctx.upstream_status != null"
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "upstream_header_time",
+     "if": "ctx.upstream_header_time == '-'"
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "upstream_status",
+     "if": "ctx.upstream_status == '-'"
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "upstream_connect_time",
+     "if": "ctx.upstream_connect_time == '-'"
+    }
+   }
+  ],
+  "modified_date_millis": 1789048282198
+ },
+ "logs-endpoint.events.network-9.5.0": {
+  "description": "Pipeline for network events",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384179,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "geoip": {
+     "ignore_missing": true,
+     "field": "source.ip",
+     "target_field": "source.geo",
+     "properties": [
+      "continent_name",
+      "country_name",
+      "country_iso_code",
+      "region_iso_code",
+      "region_name",
+      "city_name",
+      "location"
+     ]
+    }
+   },
+   {
+    "geoip": {
+     "database_file": "GeoLite2-ASN.mmdb",
+     "ignore_missing": true,
+     "field": "source.ip",
+     "target_field": "source.as",
+     "properties": [
+      "asn",
+      "organization_name"
+     ]
+    }
+   },
+   {
+    "geoip": {
+     "ignore_missing": true,
+     "field": "destination.ip",
+     "target_field": "destination.geo",
+     "properties": [
+      "continent_name",
+      "country_name",
+      "country_iso_code",
+      "region_iso_code",
+      "region_name",
+      "city_name",
+      "location"
+     ]
+    }
+   },
+   {
+    "geoip": {
+     "database_file": "GeoLite2-ASN.mmdb",
+     "ignore_missing": true,
+     "field": "destination.ip",
+     "target_field": "destination.as",
+     "properties": [
+      "asn",
+      "organization_name"
+     ]
+    }
+   },
+   {
+    "rename": {
+     "ignore_missing": true,
+     "field": "source.as.asn",
+     "target_field": "source.as.number"
+    }
+   },
+   {
+    "rename": {
+     "ignore_missing": true,
+     "field": "source.as.organization_name",
+     "target_field": "source.as.organization.name"
+    }
+   },
+   {
+    "rename": {
+     "ignore_missing": true,
+     "field": "destination.as.asn",
+     "target_field": "destination.as.number"
+    }
+   },
+   {
+    "rename": {
+     "ignore_missing": true,
+     "field": "destination.as.organization_name",
+     "target_field": "destination.as.organization.name"
+    }
+   },
+   {
+    "grok": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "message",
+     "if": "ctx.network?.protocol == 'dns'",
+     "patterns": [
+      "^DNS query is completed for the name .* type %{WORD:dns.question.Ext_temp.type}"
+     ]
+    }
+   },
+   {
+    "script": {
+     "ignore_failure": true,
+     "source": "Map typeMap = ['1': 'A', '2': 'NS', '3': 'MD', '4': 'MF', '5': 'CNAME', '6': 'SOA', '7': 'MB', '8': 'MG', '9': 'MR',\n  '10': 'NULL', '11': 'WKS', '12': 'PTR', '13': 'HINFO', '14': 'MINFO', '15': 'MX', '16': 'TXT', '17': 'RP', '18': 'AFSDB',\n  '19': 'X25', '20': 'ISDN', '21': 'RT', '22': 'NSAP', '23': 'NSAPPTR', '24': 'SIG', '25': 'KEY', '26': 'PX',\n  '27': 'GPOS', '28': 'AAAA', '29': 'LOC', '30': 'NXT', '31': 'EID', '32': 'NIMLOC', '33': 'SRV', '34': 'ATMA',\n  '35': 'NAPTR', '36': 'KX', '37': 'CERT', '38': 'A6', '39': 'DNAME', '40': 'SINK', '41': 'OPT', '42': 'APL',\n  '43': 'DS', '44': 'SSHFP', '45': 'ISECKEY', '46': 'RRSIG', '47': 'NSEC', '48': 'DNSKEY', '49': 'DHCID',\n  '50': 'NSEC3', '51': 'NSEC3PARAM', '52': 'TLSA', '53': 'SMIMEA', '55': 'HIP', '56': 'NINFO', '57': 'RKEY',\n  '58': 'TALINK', '59': 'CDS', '60': 'CDNSKEY', '61': 'OPENPGPKEY', '62': 'CSYNC', '63': 'ZONEMD', '64': 'SVCB',\n  '65': 'HTTPS', '99': 'SPF', '100': 'UINFO', '101': 'UID', '102': 'GID', '103': 'UNSPEC', '104': 'NID',\n  '105': 'L32', '106': 'L64', '107': 'LP', '108': 'EUI48', '109': 'EUI64', '249': 'TKEY', '250': 'TSIG',\n  '251': 'IXFR', '252': 'AXFR', '253': 'MAILB', '254': 'MAILA', '255': 'ANY','256': 'URI', '257': 'CAA',\n  '258': 'AVC'];\ndef type = typeMap[ctx.dns.question.Ext_temp.type]; if (type != null) {\n  ctx.dns.question.type = type;\n}",
+     "if": "ctx.network?.protocol == 'dns' && ctx.dns?.question?.Ext_temp?.type != null && ctx.dns?.question?.type == null"
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "dns.question.Ext_temp",
+     "if": "ctx.network?.protocol == 'dns'"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.events.network@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.events.network` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384179
+ },
+ "reindex-data-stream-pipeline": {
+  "modified_date_millis": 1773993979264,
+  "description": "This pipeline sanitizes documents that are being reindexed into a data stream using the reindex data stream API. It is an internal pipeline and should not be modified.",
+  "_meta": {
+   "managed": true
+  },
+  "created_date_millis": 1773993979264,
+  "processors": [
+   {
+    "set": {
+     "override": false,
+     "field": "@timestamp",
+     "value": 0
+    }
+   }
+  ],
+  "version": 1
+ },
+ ".fleet_event_ingested_pipeline-1": {
+  "on_failure": [
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "_security"
+    }
+   },
+   {
+    "append": {
+     "field": "error.message",
+     "value": [
+      "failed in Fleet agent event_ingested_pipeline: {{ _ingest.on_failure_message }}"
+     ]
+    }
+   }
+  ],
+  "modified_date_millis": 1773994001528,
+  "_meta": {
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "description": "Pipeline for processing all incoming Fleet Agent documents that adds event.ingested.\n",
+  "created_date_millis": 1773994001528,
+  "processors": [
+   {
+    "script": {
+     "ignore_failure": true,
+     "description": "Add time when event was ingested (and remove sub-seconds to improve storage efficiency)",
+     "tag": "truncate-subseconds-event-ingested",
+     "source": "if (ctx?.event == null) {\n  ctx.event = [:];\n}\n\nctx.event.ingested = metadata().now.withNano(0).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);"
+    }
+   },
+   {
+    "remove": {
+     "description": "Remove any pre-existing untrusted values.",
+     "ignore_missing": true,
+     "field": [
+      "event.agent_id_status",
+      "_security"
+     ]
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "description": "Remove event.original unless the preserve_original_event tag is set",
+     "ignore_missing": true,
+     "field": "event.original",
+     "if": "ctx?.tags == null || !(ctx.tags.contains('preserve_original_event'))"
+    }
+   },
+   {
+    "set_security_user": {
+     "field": "_security",
+     "properties": [
+      "authentication_type",
+      "username",
+      "realm",
+      "api_key"
+     ]
+    }
+   },
+   {
+    "remove": {
+     "field": "_security",
+     "ignore_missing": true
+    }
+   }
+  ],
+  "version": 1
+ },
+ "logs-endpoint.actions-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.actions@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.actions` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ },
+ "metrics-endpoint.metrics-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384179,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `metrics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `metrics` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-endpoint.metrics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.metrics` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384179
+ },
+ "logs-endpoint.action.responses-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.action.responses@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.action.responses` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ },
+ "search-default-ingestion": {
+  "modified_date_millis": 1773993979264,
+  "description": "Default search ingest pipeline",
+  "_meta": {
+   "managed_by": "Search",
+   "managed": true
+  },
+  "created_date_millis": 1773993979264,
+  "processors": [
+   {
+    "attachment": {
+     "on_failure": [
+      {
+       "append": {
+        "description": "Record error information",
+        "field": "_ingestion_errors",
+        "value": "Processor 'attachment' in pipeline '{{ _ingest.on_failure_pipeline }}' failed with message '{{ _ingest.on_failure_message }}'"
+       }
+      }
+     ],
+     "remove_binary": false,
+     "field": "_attachment",
+     "target_field": "_extracted_attachment",
+     "description": "Extract text from binary attachments",
+     "ignore_missing": true,
+     "indexed_chars_field": "_attachment_indexed_chars",
+     "if": "ctx?._extract_binary_content == true"
+    }
+   },
+   {
+    "set": {
+     "ignore_empty_value": true,
+     "on_failure": [
+      {
+       "append": {
+        "description": "Record error information",
+        "field": "_ingestion_errors",
+        "value": "Processor 'set' with tag 'set_body' in pipeline '{{ _ingest.on_failure_pipeline }}' failed with message '{{ _ingest.on_failure_message }}'"
+       }
+      }
+     ],
+     "field": "body",
+     "description": "Set any extracted text on the 'body' field",
+     "tag": "set_body",
+     "copy_from": "_extracted_attachment.content",
+     "if": "ctx?._extract_binary_content == true"
+    }
+   },
+   {
+    "gsub": {
+     "on_failure": [
+      {
+       "append": {
+        "description": "Record error information",
+        "field": "_ingestion_errors",
+        "value": "Processor 'gsub' with tag 'remove_replacement_chars' in pipeline '{{ _ingest.on_failure_pipeline }}' failed with message '{{ _ingest.on_failure_message }}'"
+       }
+      }
+     ],
+     "field": "body",
+     "pattern": "�",
+     "description": "Remove unicode 'replacement' characters",
+     "ignore_missing": true,
+     "tag": "remove_replacement_chars",
+     "replacement": "",
+     "if": "ctx?._extract_binary_content == true"
+    }
+   },
+   {
+    "gsub": {
+     "on_failure": [
+      {
+       "append": {
+        "description": "Record error information",
+        "field": "_ingestion_errors",
+        "value": "Processor 'gsub' with tag 'remove_extra_whitespace' in pipeline '{{ _ingest.on_failure_pipeline }}' failed with message '{{ _ingest.on_failure_message }}'"
+       }
+      }
+     ],
+     "field": "body",
+     "pattern": "\\s+",
+     "description": "Squish whitespace",
+     "ignore_missing": true,
+     "tag": "remove_extra_whitespace",
+     "replacement": " ",
+     "if": "ctx?._reduce_whitespace == true"
+    }
+   },
+   {
+    "trim": {
+     "description": "Trim leading and trailing whitespace",
+     "ignore_missing": true,
+     "on_failure": [
+      {
+       "append": {
+        "description": "Record error information",
+        "field": "_ingestion_errors",
+        "value": "Processor 'trim' in pipeline '{{ _ingest.on_failure_pipeline }}' failed with message '{{ _ingest.on_failure_message }}'"
+       }
+      }
+     ],
+     "field": "body",
+     "if": "ctx?._reduce_whitespace == true"
+    }
+   },
+   {
+    "remove": {
+     "description": "Remove meta fields",
+     "ignore_missing": true,
+     "on_failure": [
+      {
+       "append": {
+        "description": "Record error information",
+        "field": "_ingestion_errors",
+        "value": "Processor 'remove' with tag 'remove_meta_fields' in pipeline '{{ _ingest.on_failure_pipeline }}' failed with message '{{ _ingest.on_failure_message }}'"
+       }
+      }
+     ],
+     "tag": "remove_meta_fields",
+     "field": [
+      "_attachment",
+      "_attachment_indexed_chars",
+      "_extracted_attachment",
+      "_extract_binary_content",
+      "_reduce_whitespace",
+      "_run_ml_inference"
+     ]
+    }
+   }
+  ],
+  "version": 3
+ },
+ "apm@pipeline": {
+  "modified_date_millis": 1773993979269,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in ingest pipeline for all APM data streams.\n",
+  "created_date_millis": 1773993979269,
+  "processors": [
+   {
+    "rename": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "process.ppid",
+     "target_field": "process.parent.pid"
+    }
+   },
+   {
+    "geoip": {
+     "on_failure": [
+      {
+       "remove": {
+        "field": "client.ip"
+       }
+      }
+     ],
+     "download_database_on_pipeline_creation": false,
+     "field": "client.ip",
+     "target_field": "client.geo",
+     "database_file": "GeoLite2-City.mmdb",
+     "ignore_missing": true
+    }
+   },
+   {
+    "user_agent": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "user_agent.original",
+     "target_field": "user_agent"
+    }
+   }
+  ],
+  "version": 103
+ },
+ "logs-apm.error@default-pipeline": {
+  "modified_date_millis": 1773993979266,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for logs-apm.error-* data streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipelines.\n",
+  "created_date_millis": 1773993979266,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-apm.error@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "logs.ecs@stream.reroutes": {
+  "_meta": {
+   "description": "Reroute pipeline for the logs.ecs stream",
+   "managed": true
+  },
+  "created_date_millis": 1787659798216,
+  "processors": [],
+  "version": 1,
+  "modified_date_millis": 1787659798216
+ },
+ "metrics-apm.app@default-pipeline": {
+  "modified_date_millis": 1773993979268,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for metrics-apm.app.*-* data streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipelines.\n",
+  "created_date_millis": 1773993979268,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-apm.app@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "logs-endpoint.diagnostic.collection-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.diagnostic.collection@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.diagnostic.collection` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ },
+ "traces-apm@pipeline": {
+  "modified_date_millis": 1773993982287,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in ingest pipeline for traces-apm-* data streams",
+  "created_date_millis": 1773993982287,
+  "processors": [
+   {
+    "set": {
+     "field": "processor.event",
+     "if": "ctx.transaction?.type != null",
+     "value": "transaction"
+    }
+   },
+   {
+    "set": {
+     "override": false,
+     "field": "processor.event",
+     "value": "span"
+    }
+   },
+   {
+    "script": {
+     "if": "ctx[ctx.processor.event]?.duration == null",
+     "source": "def eventDuration = ctx.event?.duration ?: 0;\ndef rootObjectName = ctx.processor?.event;\ndef rootObject = ctx[rootObjectName];\nif (rootObject == null) {\n  rootObject = [:];\n  ctx[rootObjectName] = rootObject;\n}\nrootObject.duration = [\"us\": (long)(eventDuration/1000)];\n"
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": [
+      "event.duration"
+     ]
+    }
+   },
+   {
+    "set": {
+     "field": "event.success_count",
+     "if": "ctx.event?.outcome == 'failure'",
+     "value": 0
+    }
+   },
+   {
+    "set": {
+     "field": "event.success_count",
+     "if": "ctx.event?.outcome == 'success'",
+     "value": 1
+    }
+   },
+   {
+    "script": {
+     "if": "ctx.event?.outcome == 'success' && ctx[ctx.processor?.event]?.representative_count != null",
+     "source": "ctx.event.success_count = ctx[ctx.processor?.event]?.representative_count;"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "apm@pipeline"
+    }
+   }
+  ],
+  "version": 103
+ },
+ "logs-endpoint.events.file-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384179,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.events.file@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.events.file` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384179
+ },
+ "logs-endpoint.events.device-9.5.0": {
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.events.device@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.events.device` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ },
+ "behavioral_analytics-events-final_pipeline": {
+  "modified_date_millis": 1773993979260,
+  "description": "Built-in ingest pipeline applied by default as final pipeline to behavioral analytics event data streams.",
+  "_meta": {
+   "managed": true
+  },
+  "created_date_millis": 1773993979260,
+  "processors": [
+   {
+    "set": {
+     "field": "_routing",
+     "copy_from": "session.id"
+    }
+   },
+   {
+    "uri_parts": {
+     "ignore_missing": true,
+     "field": "page.url",
+     "target_field": "page.url"
+    }
+   },
+   {
+    "uri_parts": {
+     "ignore_missing": true,
+     "field": "page.referrer",
+     "target_field": "page.referrer"
+    }
+   },
+   {
+    "foreach": {
+     "ignore_missing": true,
+     "field": "search.results.items",
+     "processor": {
+      "uri_parts": {
+       "ignore_missing": true,
+       "field": "_ingest._value.page.url",
+       "target_field": "_ingest._value.page.url"
+      }
+     }
+    }
+   },
+   {
+    "user_agent": {
+     "extract_device_type": true,
+     "ignore_missing": true,
+     "field": "session.user_agent",
+     "target_field": "session.user_agent",
+     "properties": [
+      "name",
+      "version",
+      "os",
+      "device"
+     ]
+    }
+   },
+   {
+    "rename": {
+     "ignore_missing": true,
+     "field": "session.user_agent.name",
+     "target_field": "session.user_agent.browser.name"
+    }
+   },
+   {
+    "rename": {
+     "ignore_missing": true,
+     "field": "session.user_agent.version",
+     "target_field": "session.user_agent.browser.version"
+    }
+   },
+   {
+    "geoip": {
+     "ignore_missing": true,
+     "download_database_on_pipeline_creation": false,
+     "field": "session.ip",
+     "target_field": "session.location"
+    }
+   },
+   {
+    "remove": {
+     "field": "session.ip",
+     "ignore_missing": true
+    }
+   }
+  ],
+  "version": 3
+ },
+ "metrics-apm.internal@default-pipeline": {
+  "modified_date_millis": 1773993982292,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for metrics-apm.internal-* data streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipelines.\n",
+  "created_date_millis": 1773993982292,
+  "processors": [
+   {
+    "set": {
+     "override": false,
+     "field": "metricset.interval",
+     "if": "ctx.metricset?.name == 'transaction' || ctx.metricset?.name == 'service_destination'",
+     "value": "1m"
+    }
+   },
+   {
+    "reroute": {
+     "if": "ctx.metricset?.name == 'transaction'",
+     "dataset": "apm.transaction.1m"
+    }
+   },
+   {
+    "reroute": {
+     "if": "ctx.metricset?.name == 'service_destination'",
+     "dataset": "apm.service_destination.1m"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-apm.internal@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "traces-apm@default-pipeline": {
+  "modified_date_millis": 1773993979269,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for traces-apm-* data streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipeline.\n",
+  "created_date_millis": 1773993979269,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "traces@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "traces-apm@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "metrics-apm.transaction@default-pipeline": {
+  "modified_date_millis": 1773993979268,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for metrics-apm.transaction.*-*\ndata streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipelines.\n",
+  "created_date_millis": 1773993979268,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-apm.transaction@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "synthetics-tcp-1.8.0": {
+  "_meta": {
+   "package": {
+    "name": "synthetics"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660383736,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-synthetics.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics` defined by the `synthetics` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-tcp@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `tcp` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660383736
+ },
+ "logs.ecs@stream.processing": {
+  "_meta": {
+   "description": "Default pipeline for the logs.ecs stream",
+   "managed": true
+  },
+  "created_date_millis": 1787659798216,
+  "processors": [
+   {
+    "set": {
+     "description": "If '@timestamp' is missing, set it with the ingest timestamp",
+     "override": false,
+     "field": "@timestamp",
+     "copy_from": "_ingest.timestamp"
+    }
+   },
+   {
+    "script": {
+     "source": "ctx[\"stream.name\"] = params.field",
+     "lang": "painless",
+     "params": {
+      "field": "logs.ecs"
+     }
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs.ecs@stream.reroutes",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 1,
+  "modified_date_millis": 1787659798216
+ },
+ "traces-apm.rum@default-pipeline": {
+  "modified_date_millis": 1773993979267,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for traces-apm.rum-* data streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipeline.\n",
+  "created_date_millis": 1773993979267,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "traces@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "traces-apm.rum@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ "logs.otel@stream.processing": {
+  "_meta": {
+   "description": "Default pipeline for the logs.otel stream",
+   "managed": true
+  },
+  "created_date_millis": 1787659798216,
+  "processors": [
+   {
+    "set": {
+     "description": "If '@timestamp' is missing, set it with the ingest timestamp",
+     "override": false,
+     "field": "@timestamp",
+     "copy_from": "_ingest.timestamp"
+    }
+   },
+   {
+    "normalize_for_stream": {}
+   },
+   {
+    "script": {
+     "source": "ctx[\"stream.name\"] = params.field",
+     "lang": "painless",
+     "params": {
+      "field": "logs.otel"
+     }
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs.otel@stream.reroutes",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 1,
+  "modified_date_millis": 1787659798216
+ },
+ "metrics-endpoint.policy-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384179,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `metrics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `metrics` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-endpoint.policy@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.policy` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384179
+ },
+ "metrics-endpoint.metadata-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384179,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `metrics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `metrics` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "metrics-endpoint.metadata@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.metadata` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384179
+ },
+ "logs-endpoint.events.registry-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384180,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.events.registry@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.events.registry` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384180
+ },
+ "logs-apm.app@default-pipeline": {
+  "modified_date_millis": 1773993979270,
+  "_meta": {
+   "managed": true
+  },
+  "description": "Built-in default ingest pipeline for logs-apm.app.*-* data streams.\n\nThis pipeline exists purely for routing, which cannot be\nperformed in a final pipeline, and for invoking user-defined\ncustom pipelines. All built-in processing occurs in the final\npipelines.\n",
+  "created_date_millis": 1773993979270,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-apm.app@custom",
+     "ignore_missing_pipeline": true
+    }
+   }
+  ],
+  "version": 103
+ },
+ ".fleet_final_pipeline-1": {
+  "on_failure": [
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "_security"
+    }
+   },
+   {
+    "append": {
+     "field": "error.message",
+     "value": [
+      "failed in Fleet agent final_pipeline: {{ _ingest.on_failure_message }}"
+     ]
+    }
+   }
+  ],
+  "modified_date_millis": 1787660380752,
+  "_meta": {
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "description": "Final pipeline for processing all incoming Fleet Agent documents.\n",
+  "created_date_millis": 1773994001529,
+  "processors": [
+   {
+    "script": {
+     "ignore_failure": true,
+     "description": "Add time when event was ingested (and remove sub-seconds to improve storage efficiency)",
+     "tag": "truncate-subseconds-event-ingested",
+     "source": "if (ctx?.event == null) {\n  ctx.event = [:];\n}\n\nctx.event.ingested = metadata().now.withNano(0).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);"
+    }
+   },
+   {
+    "remove": {
+     "description": "Remove any pre-existing untrusted values.",
+     "ignore_missing": true,
+     "field": [
+      "event.agent_id_status",
+      "_security"
+     ]
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "description": "Remove event.original unless the preserve_original_event tag is set",
+     "ignore_missing": true,
+     "field": "event.original",
+     "if": "ctx?.tags == null || !(ctx.tags.contains('preserve_original_event'))"
+    }
+   },
+   {
+    "set_security_user": {
+     "field": "_security",
+     "properties": [
+      "authentication_type",
+      "username",
+      "realm",
+      "api_key"
+     ]
+    }
+   },
+   {
+    "script": {
+     "description": "Add event.agent_id_status based on the API key metadata and the agent.id contained in the event.\n",
+     "tag": "agent-id-status",
+     "source": "boolean is_user_trusted(def ctx, def users) {\n  if (ctx?._security?.username == null) {\n    return false;\n  }\n\n  def user = null;\n  for (def item : users) {\n    if (item?.username == ctx._security.username) {\n      user = item;\n      break;\n    }\n  }\n\n  if (user == null || user?.realm == null || ctx?._security?.realm?.name == null) {\n    return false;\n  }\n\n  if (ctx._security.realm.name != user.realm) {\n    return false;\n  }\n\n  return true;\n}\n\nString verified(def ctx, def params) {\n  // No agent.id field to validate.\n  if (ctx?.agent?.id == null) {\n    return \"missing\";\n  }\n\n  // Some datasets are written by Kibana rather than agents.\n  // Kibana is trusted to accurately report agent.id for these datasets.\n  if (ctx?._security?.authentication_type != null\n      && params?.kibana_user_allowed_datasets != null\n      && params.kibana_user_allowed_datasets.contains(ctx?.data_stream?.dataset)\n      && is_user_trusted(ctx, params.kibana_trusted_users)) {\n    return \"verified\";\n  }\n\n  // Check auth metadata from API key.\n  if (ctx?._security?.authentication_type == null\n      // Agents only use API keys.\n      || ctx._security.authentication_type != 'API_KEY'\n      // Verify the API key owner before trusting any metadata it contains.\n      || !is_user_trusted(ctx, params.trusted_users)\n      // Verify the API key has metadata indicating the assigned agent ID.\n      || ctx?._security?.api_key?.metadata?.agent_id == null) {\n    return \"auth_metadata_missing\";\n  }\n\n  // The API key can only be used represent the agent.id it was issued to.\n  if (ctx._security.api_key.metadata.agent_id != ctx.agent.id) {\n    // Potential masquerade attempt.\n    return \"mismatch\";\n  }\n\n  return \"verified\";\n}\n\nif (ctx?.event == null) {\n  ctx.event = [:];\n}\n\nctx.event.agent_id_status = verified(ctx, params);",
+     "params": {
+      "trusted_users": [
+       {
+        "realm": "_service_account",
+        "username": "elastic/fleet-server"
+       },
+       {
+        "realm": "found",
+        "username": "cloud-internal-agent-server"
+       },
+       {
+        "realm": "reserved",
+        "username": "elastic"
+       }
+      ],
+      "kibana_trusted_users": [
+       {
+        "realm": "_service_account",
+        "username": "elastic/kibana"
+       },
+       {
+        "realm": "reserved",
+        "username": "kibana_system"
+       }
+      ],
+      "kibana_user_allowed_datasets": [
+       "elastic_agent.status_change"
+      ]
+     }
+    }
+   },
+   {
+    "remove": {
+     "field": "_security",
+     "ignore_missing": true
+    }
+   }
+  ],
+  "version": 5
+ },
+ "logs@default-pipeline": {
+  "deprecated": false,
+  "modified_date_millis": 1787660270293,
+  "_meta": {
+   "description": "default pipeline for the logs index template installed by x-pack",
+   "managed": true
+  },
+  "created_date_millis": 1773993979264,
+  "processors": [
+   {
+    "set": {
+     "description": "If '@timestamp' is missing, set it with the ingest timestamp",
+     "override": false,
+     "field": "@timestamp",
+     "copy_from": "_ingest.timestamp"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "A custom pipeline for logs data streams, which does not exist by default, but can be added if additional processing is required"
+    }
+   }
+  ],
+  "version": 22
+ },
+ "logs-endpoint.alerts-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.alerts@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.alerts` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ },
+ "logs-endpoint.events.security-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384180,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.events.security@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.events.security` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384180
+ },
+ "logs-endpoint.events.library-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384179,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.events.library@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.events.library` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384179
+ },
+ "synthetics-icmp-1.8.0": {
+  "_meta": {
+   "package": {
+    "name": "synthetics"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-synthetics.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics` defined by the `synthetics` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-icmp@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `icmp` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ },
+ "logs-endpoint.heartbeat-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384179,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.heartbeat@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.heartbeat` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384179
+ },
+ ".edr-workflow-insights-ingest-pipeline": {
+  "_meta": {
+   "managed": true
+  },
+  "created_date_millis": 1773994001526,
+  "processors": [],
+  "modified_date_millis": 1773994001526
+ },
+ "synthetics-browser.network-1.8.0": {
+  "_meta": {
+   "package": {
+    "name": "synthetics"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-synthetics.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `synthetics` defined by the `synthetics` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "synthetics-browser.network@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `browser.network` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ },
+ "logs-endpoint.events.process-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384179,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.events.process@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.events.process` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384179
+ },
+ "logs-endpoint.events.api-9.5.0": {
+  "description": "Pipeline for setting event.ingested",
+  "_meta": {
+   "package": {
+    "name": "endpoint"
+   },
+   "managed_by": "fleet",
+   "managed": true
+  },
+  "created_date_millis": 1787660384178,
+  "processors": [
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "event.ingested",
+     "value": "{{ _ingest.timestamp }}"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "global@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Global pipeline for all data streams"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs`"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.integration@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for all data streams of type `logs` defined by the `endpoint` integration"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "logs-endpoint.events.api@custom",
+     "ignore_missing_pipeline": true,
+     "description": "[Fleet] Pipeline for the `endpoint.events.api` dataset"
+    }
+   }
+  ],
+  "modified_date_millis": 1787660384178
+ }
+}

@@ -1,0 +1,3119 @@
+{
+ "index_templates": [
+  {
+   "name": "logs-apm.error@template",
+   "index_template": {
+    "index_patterns": [
+     "logs-apm.error-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "logs-apm.error@default-pipeline",
+       "final_pipeline": "logs-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "logs@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-10d@lifecycle",
+     "logs-apm@settings",
+     "logs-apm.error@mappings",
+     "logs-apm.error-fallback@ilm",
+     "logs@custom",
+     "logs-apm.error@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana-siem-dashboard-migrations-migrations",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-siem-dashboard-migrations-migrations-*"
+    ],
+    "composed_of": [
+     ".kibana-siem-dashboard-migrations-migrations"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.service_destination.1m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_destination.1m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_destination@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-90d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_destination@mappings",
+     "metrics-apm.service_destination.1m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_destination.1m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".edr-workflow-insights-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".edr-workflow-insights-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": ".edr-workflow-insights-ingest-pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     ".edr-workflow-insights-component-template"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-endpoint.metadata",
+   "index_template": {
+    "index_patterns": [
+     "metrics-endpoint.metadata-*"
+    ],
+    "composed_of": [
+     "metrics@settings",
+     "metrics-endpoint.metadata@package",
+     "metrics@custom",
+     "endpoint@custom",
+     "metrics-endpoint.metadata@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "ilm-history-7",
+   "index_template": {
+    "index_patterns": [
+     "ilm-history-7*"
+    ],
+    "composed_of": [],
+    "priority": 2147483647,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".fleet-fileds-tohost-meta",
+   "index_template": {
+    "index_patterns": [
+     ".fleet-fileds-tohost-meta-*"
+    ],
+    "composed_of": [],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-endpoint.metrics",
+   "index_template": {
+    "index_patterns": [
+     "metrics-endpoint.metrics-*"
+    ],
+    "composed_of": [
+     "metrics@settings",
+     "metrics-endpoint.metrics@package",
+     "metrics@custom",
+     "endpoint@custom",
+     "metrics-endpoint.metrics@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".fleet-fileds-fromhost-data",
+   "index_template": {
+    "index_patterns": [
+     ".fleet-fileds-fromhost-data-*"
+    ],
+    "composed_of": [],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-transaction.10m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-transaction.10m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-10m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "traces-otel@template",
+   "index_template": {
+    "index_patterns": [
+     "traces-*.otel-*"
+    ],
+    "composed_of": [
+     "traces@mappings",
+     "traces@settings",
+     "otel@mappings",
+     "otel@settings",
+     "traces-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "traces@custom",
+     "traces-otel@custom",
+     "ecs@mappings"
+    ],
+    "priority": 120,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-observability.metrics.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-observability.metrics.alerts-default-*",
+     ".reindexed-v8-internal.alerts-observability.metrics.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ecs-mappings",
+     ".alerts-observability.metrics.alerts-mappings",
+     ".alerts-legacy-alert-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "logs-tracedrequests",
+   "index_template": {
+    "index_patterns": [
+     "logs-app-tracedrequests",
+     "logs-test-tracedrequests"
+    ],
+    "composed_of": [
+     "app-mappings",
+     "data-streams@mappings",
+     "app-settings",
+     "ilm-app-short"
+    ],
+    "priority": 300,
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana-siem-rule-migrations-integrations",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-siem-rule-migrations-integrations"
+    ],
+    "composed_of": [
+     ".kibana-siem-rule-migrations-integrations"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".significant_events-discoveries",
+   "index_template": {
+    "index_patterns": [
+     ".significant_events-discoveries*"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.events.security",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.events.security-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.events.security@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.events.security@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-otel@template",
+   "index_template": {
+    "index_patterns": [
+     "logs-*.otel-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "otel@mappings",
+     "otel@settings",
+     "logs-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "logs@custom",
+     "logs-otel@custom",
+     "ecs@mappings"
+    ],
+    "priority": 120,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.transaction.60m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.transaction.60m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.transaction@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-390d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.transaction@mappings",
+     "metrics-apm.transaction.60m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.transaction.60m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.events.process",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.events.process-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.events.process@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.events.process@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana-siem-rule-migrations-migrations",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-siem-rule-migrations-migrations-*"
+    ],
+    "composed_of": [
+     ".kibana-siem-rule-migrations-migrations"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".alerts-ml.anomaly-detection.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-ml.anomaly-detection.alerts-default-*",
+     ".reindexed-v8-internal.alerts-ml.anomaly-detection.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ml.anomaly-detection.alerts-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "metrics-service_summary.60m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_summary.60m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-60m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".logs-endpoint.heartbeat",
+   "index_template": {
+    "index_patterns": [
+     ".logs-endpoint.heartbeat-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     ".logs-endpoint.heartbeat@package",
+     "logs@custom",
+     "endpoint@custom",
+     ".logs-endpoint.heartbeat@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.service_summary.10m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_summary.10m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_summary@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-180d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_summary@mappings",
+     "metrics-apm.service_summary.10m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_summary.10m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-security.attack.discovery.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-security.attack.discovery.alerts-default-*",
+     ".reindexed-v8-internal.alerts-security.attack.discovery.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ecs-mappings",
+     ".alerts-security.attack.discovery.alerts-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".workflows-events",
+   "index_template": {
+    "index_patterns": [
+     ".workflows-events*"
+    ],
+    "composed_of": [],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".monitoring-logstash-mb",
+   "index_template": {
+    "index_patterns": [
+     ".monitoring-logstash-8-*"
+    ],
+    "composed_of": [],
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics",
+   "index_template": {
+    "index_patterns": [
+     "metrics-*-*"
+    ],
+    "composed_of": [
+     "metrics@mappings",
+     "data-streams@mappings",
+     "metrics@settings",
+     "metrics@custom"
+    ],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".ml-notifications-000002",
+   "index_template": {
+    "index_patterns": [
+     ".ml-notifications-*"
+    ],
+    "composed_of": [],
+    "priority": 2147483647,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".alerts-security.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-security.alerts-default-*",
+     ".reindexed-v8-internal.alerts-security.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ecs-mappings",
+     ".alerts-security.alerts-mappings",
+     ".alerts-legacy-alert-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "behavioral_analytics-events-default",
+   "index_template": {
+    "index_patterns": [
+     "behavioral_analytics-events-*"
+    ],
+    "composed_of": [
+     "behavioral_analytics-events-settings",
+     "behavioral_analytics-events-mappings"
+    ],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": true
+    }
+   }
+  },
+  {
+   "name": "synthetics-http",
+   "index_template": {
+    "index_patterns": [
+     "synthetics-http-*"
+    ],
+    "composed_of": [
+     "synthetics-http@package",
+     "synthetics@custom",
+     "synthetics-http@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-service_destination.10m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_destination.10m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-10m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 131,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-service_destination.1m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_destination.1m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-1m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 131,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "elastic-connectors",
+   "index_template": {
+    "index_patterns": [
+     ".elastic-connectors-v1"
+    ],
+    "composed_of": [
+     "elastic-connectors-settings",
+     "elastic-connectors-mappings"
+    ],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".kibana-siem-rule-migrations-resources",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-siem-rule-migrations-resources-*"
+    ],
+    "composed_of": [
+     ".kibana-siem-rule-migrations-resources"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".alerts-default.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-default.alerts-default-*",
+     ".reindexed-v8-internal.alerts-default.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "synthetics-tcp",
+   "index_template": {
+    "index_patterns": [
+     "synthetics-tcp-*"
+    ],
+    "composed_of": [
+     "synthetics-tcp@package",
+     "synthetics@custom",
+     "synthetics-tcp@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-deadletters",
+   "index_template": {
+    "index_patterns": [
+     "logs-app-deadletters",
+     "logs-test-deadletters"
+    ],
+    "composed_of": [
+     "app-mappings-deadletters",
+     "data-streams@mappings",
+     "app-settings",
+     "ilm-app-long"
+    ],
+    "priority": 300,
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "elastic-connectors-sync-jobs",
+   "index_template": {
+    "index_patterns": [
+     ".elastic-connectors-sync-jobs-v1"
+    ],
+    "composed_of": [
+     "elastic-connectors-settings",
+     "elastic-connectors-sync-jobs-mappings"
+    ],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".monitoring-es-mb",
+   "index_template": {
+    "index_patterns": [
+     ".monitoring-es-8-*"
+    ],
+    "composed_of": [],
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana_change_history",
+   "index_template": {
+    "index_patterns": [
+     ".kibana_change_history*"
+    ],
+    "composed_of": [],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-observability.logs.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-observability.logs.alerts-default-*",
+     ".reindexed-v8-internal.alerts-observability.logs.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ecs-mappings",
+     ".alerts-observability.logs.alerts-mappings",
+     ".alerts-legacy-alert-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "metrics-service_summary.1m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_summary.1m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-1m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "apm-source-map",
+   "index_template": {
+    "index_patterns": [
+     ".apm-source-map"
+    ],
+    "composed_of": []
+   }
+  },
+  {
+   "name": ".kibana-siem-dashboard-migrations-dashboards",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-siem-dashboard-migrations-dashboards-*"
+    ],
+    "composed_of": [
+     ".kibana-siem-dashboard-migrations-dashboards"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.service_transaction.10m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_transaction.10m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_transaction@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-180d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_transaction@mappings",
+     "metrics-apm.service_transaction.10m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_transaction.10m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".transform-notifications-000002",
+   "index_template": {
+    "index_patterns": [
+     ".transform-notifications-*"
+    ],
+    "composed_of": [],
+    "priority": 9223372036854776000
+   }
+  },
+  {
+   "name": ".alerts-streams.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-streams.alerts-default-*",
+     ".reindexed-v8-internal.alerts-streams.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-streams.alerts-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "logs-apm.app@template",
+   "index_template": {
+    "index_patterns": [
+     "logs-apm.app.*-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "logs-apm.app@default-pipeline",
+       "final_pipeline": "logs-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "logs@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-10d@lifecycle",
+     "logs-apm@settings",
+     "logs-apm.app-fallback@ilm",
+     "logs@custom",
+     "logs-apm.app@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "synthetics",
+   "index_template": {
+    "index_patterns": [
+     "synthetics-*-*"
+    ],
+    "composed_of": [
+     "synthetics@mappings",
+     "data-streams@mappings",
+     "synthetics@settings"
+    ],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-endpoint.policy",
+   "index_template": {
+    "index_patterns": [
+     "metrics-endpoint.policy-*"
+    ],
+    "composed_of": [
+     "metrics@settings",
+     "metrics-endpoint.policy@package",
+     "metrics@custom",
+     "endpoint@custom",
+     "metrics-endpoint.policy@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-observability.threshold.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-observability.threshold.alerts-default-*",
+     ".reindexed-v8-internal.alerts-observability.threshold.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ecs-mappings",
+     ".alerts-observability.threshold.alerts-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "metrics-service_summary.10m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_summary.10m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-10m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-transform.health.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-transform.health.alerts-default-*",
+     ".reindexed-v8-internal.alerts-transform.health.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-transform.health.alerts-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.events.library",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.events.library-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.events.library@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.events.library@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-transaction.60m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-transaction.60m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-60m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana-siem-rule-migrations-prebuiltrules",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-siem-rule-migrations-prebuiltrules"
+    ],
+    "composed_of": [
+     ".kibana-siem-rule-migrations-prebuiltrules"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.events.api",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.events.api-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.events.api@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.events.api@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-observability.apm.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-observability.apm.alerts-default-*",
+     ".reindexed-v8-internal.alerts-observability.apm.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-observability.apm.alerts-mappings",
+     ".alerts-legacy-alert-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "logs.ecs@stream",
+   "index_template": {
+    "index_patterns": [
+     "logs.ecs"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "logs.ecs@stream.processing"
+      }
+     }
+    },
+    "composed_of": [
+     "logs.ecs@stream.layer"
+    ],
+    "priority": 9223372036854776000,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "traces-apm.sampled@template",
+   "index_template": {
+    "index_patterns": [
+     "traces-apm.sampled-*"
+    ],
+    "composed_of": [
+     "traces@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "traces-apm.sampled-fallback@ilm",
+     "traces@custom",
+     "traces-apm.sampled@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana-reporting",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-reporting*"
+    ],
+    "composed_of": [
+     "kibana-reporting@settings",
+     "kibana-reporting@custom"
+    ],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "synthetics-browser.screenshot",
+   "index_template": {
+    "index_patterns": [
+     "synthetics-browser.screenshot-*"
+    ],
+    "composed_of": [
+     "synthetics-browser.screenshot@package",
+     "synthetics@custom",
+     "synthetics-browser.screenshot@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-app",
+   "index_template": {
+    "index_patterns": [
+     "logs-app-*",
+     "logs-test-*"
+    ],
+    "composed_of": [
+     "app-mappings",
+     "data-streams@mappings",
+     "app-settings",
+     "ilm-app-long"
+    ],
+    "priority": 200,
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".monitoring-ent-search-mb",
+   "index_template": {
+    "index_patterns": [
+     ".monitoring-ent-search-8-*"
+    ],
+    "composed_of": [],
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".slo-observability.sli-v3.6",
+   "index_template": {
+    "index_patterns": [
+     ".slo-observability.sli-v3.6*"
+    ],
+    "composed_of": [
+     ".slo-observability.sli-mappings-v3.6",
+     ".slo-observability.sli-settings-v3.6"
+    ],
+    "priority": 600,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".logs-endpoint.actions",
+   "index_template": {
+    "index_patterns": [
+     ".logs-endpoint.actions-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     ".logs-endpoint.actions@package",
+     "logs@custom",
+     "endpoint@custom",
+     ".logs-endpoint.actions@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.service_summary.60m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_summary.60m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_summary@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-390d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_summary@mappings",
+     "metrics-apm.service_summary.60m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_summary.60m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.service_summary.1m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_summary.1m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_summary@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-90d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_summary@mappings",
+     "metrics-apm.service_summary.1m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_summary.1m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-service_transaction.10m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_transaction.10m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-10m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-prometheus@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-*.prometheus-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "metrics-prometheus@mappings",
+     "metrics-prometheus@settings",
+     "metrics@custom",
+     "metrics-prometheus@custom"
+    ],
+    "priority": 140,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.transaction.1m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.transaction.1m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.transaction@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-90d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.transaction@mappings",
+     "metrics-apm.transaction.1m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.transaction.1m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana-event-log-template",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-event-log-ds"
+    ],
+    "composed_of": [],
+    "priority": 50,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.service_transaction.60m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_transaction.60m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_transaction@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-390d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_transaction@mappings",
+     "metrics-apm.service_transaction.60m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_transaction.60m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-metadata-united",
+   "index_template": {
+    "index_patterns": [
+     ".metrics-endpoint.metadata_united_*"
+    ],
+    "composed_of": [],
+    "priority": 200
+   }
+  },
+  {
+   "name": ".kibana-elastic-ai-assistant-index-template-conversations",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-elastic-ai-assistant-conversations-*"
+    ],
+    "composed_of": [
+     ".kibana-elastic-ai-assistant-component-template-conversations"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "synthetics-browser",
+   "index_template": {
+    "index_patterns": [
+     "synthetics-browser-*"
+    ],
+    "composed_of": [
+     "synthetics-browser@package",
+     "synthetics@custom",
+     "synthetics-browser@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".rule-events",
+   "index_template": {
+    "index_patterns": [
+     ".rule-events*"
+    ],
+    "composed_of": [],
+    "priority": 9223372036854776000,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".endpoint-fleetfiles-data",
+   "index_template": {
+    "index_patterns": [
+     ".endpoint-fleetfiles-*-data"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".slo-observability.composite-summary-v1",
+   "index_template": {
+    "index_patterns": [
+     ".slo-observability.composite-summary-v1*"
+    ],
+    "composed_of": [
+     ".slo-observability.composite-summary-mappings-v1",
+     ".slo-observability.summary-settings-v3.6"
+    ],
+    "priority": 600,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".kibana_streams",
+   "index_template": {
+    "index_patterns": [
+     ".kibana_streams-*"
+    ],
+    "composed_of": []
+   }
+  },
+  {
+   "name": ".significant_events-memories",
+   "index_template": {
+    "index_patterns": [
+     ".significant_events-memories*"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-elasticsearch.querylog@template",
+   "index_template": {
+    "index_patterns": [
+     "logs-elasticsearch.querylog-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "ecs@mappings",
+     "logs-elasticsearch.querylog@mappings",
+     "logs-elasticsearch.querylog@settings"
+    ],
+    "priority": 250,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs",
+   "index_template": {
+    "index_patterns": [
+     "logs-*-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs@custom",
+     "ecs@mappings"
+    ],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-accesslogs",
+   "index_template": {
+    "index_patterns": [
+     "logs-app-accesslogs",
+     "logs-test-accesslogs"
+    ],
+    "composed_of": [
+     "app-mappings",
+     "data-streams@mappings",
+     "app-settings",
+     "ilm-app-long"
+    ],
+    "priority": 300,
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.events.network",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.events.network-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.events.network@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.events.network@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana_locks-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".kibana_locks*"
+    ],
+    "composed_of": [
+     ".kibana_locks-component"
+    ],
+    "priority": 500
+   }
+  },
+  {
+   "name": ".monitoring-beats-mb",
+   "index_template": {
+    "index_patterns": [
+     ".monitoring-beats-8-*"
+    ],
+    "composed_of": [],
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".watch-history-17",
+   "index_template": {
+    "index_patterns": [
+     ".watcher-history-17*"
+    ],
+    "composed_of": [],
+    "priority": 2147483647,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.transaction.10m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.transaction.10m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.transaction@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-180d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.transaction@mappings",
+     "metrics-apm.transaction.10m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.transaction.10m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".monitoring-kibana-mb",
+   "index_template": {
+    "index_patterns": [
+     ".monitoring-kibana-8-*"
+    ],
+    "composed_of": [],
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".watch-history-18",
+   "index_template": {
+    "index_patterns": [
+     ".watcher-history-18*"
+    ],
+    "composed_of": [],
+    "priority": 2147483647,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.events.device",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.events.device-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.events.device@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.events.device@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-dataset.quality.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-dataset.quality.alerts-default-*",
+     ".reindexed-v8-internal.alerts-dataset.quality.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ecs-mappings",
+     ".alerts-dataset.quality.alerts-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".alert-actions",
+   "index_template": {
+    "index_patterns": [
+     ".alert-actions*"
+    ],
+    "composed_of": [],
+    "priority": 9223372036854776000,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".significant_events-knowledge_indicators",
+   "index_template": {
+    "index_patterns": [
+     ".significant_events-knowledge_indicators*"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana-data-quality-dashboard-results-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-data-quality-dashboard-results-*"
+    ],
+    "composed_of": [
+     ".kibana-data-quality-dashboard-results-mappings",
+     ".kibana-data-quality-dashboard-ecs-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".ml-state",
+   "index_template": {
+    "index_patterns": [
+     ".ml-state*",
+     ".reindexed-v7-ml-state*",
+     ".reindexed-v8-ml-state*"
+    ],
+    "composed_of": [],
+    "priority": 2147483647,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".logs-endpoint.diagnostic.collection",
+   "index_template": {
+    "index_patterns": [
+     ".logs-endpoint.diagnostic.collection-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     ".logs-endpoint.diagnostic.collection@package",
+     "logs@custom",
+     "endpoint@custom",
+     ".logs-endpoint.diagnostic.collection@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs.otel@stream",
+   "index_template": {
+    "index_patterns": [
+     "logs.otel"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "logs.otel@stream.processing"
+      }
+     }
+    },
+    "composed_of": [
+     "logs.otel@stream.layer"
+    ],
+    "priority": 9223372036854776000,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".deprecation-indexing-template-9",
+   "index_template": {
+    "index_patterns": [
+     ".logs-elasticsearch.deprecation-*"
+    ],
+    "composed_of": [
+     ".deprecation-indexing-mappings",
+     ".deprecation-indexing-settings"
+    ],
+    "priority": 1000,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "agentless",
+   "index_template": {
+    "index_patterns": [
+     "agentless-*-*"
+    ],
+    "composed_of": [
+     "agentless@mappings",
+     "agentless@settings"
+    ],
+    "priority": 100,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".alerts-stack.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-stack.alerts-default-*",
+     ".reindexed-v8-internal.alerts-stack.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ecs-mappings",
+     ".alerts-stack.alerts-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".ml-anomalies-",
+   "index_template": {
+    "index_patterns": [
+     ".ml-anomalies-*",
+     ".reindexed-v7-ml-anomalies-*",
+     ".reindexed-v8-ml-anomalies-*"
+    ],
+    "composed_of": [],
+    "priority": 2147483647,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.service_destination.10m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_destination.10m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_destination@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-180d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_destination@mappings",
+     "metrics-apm.service_destination.10m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_destination.10m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.alerts",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.alerts-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.alerts@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.alerts@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".ml-stats",
+   "index_template": {
+    "index_patterns": [
+     ".ml-stats-*"
+    ],
+    "composed_of": [],
+    "priority": 2147483647,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".slm-history-7",
+   "index_template": {
+    "index_patterns": [
+     ".slm-history-7*"
+    ],
+    "composed_of": [],
+    "priority": 2147483647,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "synthetics-icmp",
+   "index_template": {
+    "index_patterns": [
+     "synthetics-icmp-*"
+    ],
+    "composed_of": [
+     "synthetics-icmp@package",
+     "synthetics@custom",
+     "synthetics-icmp@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "observability-annotations-template",
+   "index_template": {
+    "index_patterns": [
+     "observability-annotations"
+    ],
+    "composed_of": []
+   }
+  },
+  {
+   "name": ".significant_events-detections",
+   "index_template": {
+    "index_patterns": [
+     ".significant_events-detections*"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-observability.slo.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-observability.slo.alerts-default-*",
+     ".reindexed-v8-internal.alerts-observability.slo.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ecs-mappings",
+     ".alerts-observability.slo.alerts-mappings",
+     ".alerts-legacy-alert-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "metrics-otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-*.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 120,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".fleet-fileds-fromhost-meta",
+   "index_template": {
+    "index_patterns": [
+     ".fleet-fileds-fromhost-meta-*"
+    ],
+    "composed_of": [],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".endpoint-fleetfiles-meta",
+   "index_template": {
+    "index_patterns": [
+     ".endpoint-fleetfiles-*-meta"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".kibana-siem-rule-migrations-rules",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-siem-rule-migrations-rules-*"
+    ],
+    "composed_of": [
+     ".kibana-siem-rule-migrations-rules"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "metrics-metadata-current",
+   "index_template": {
+    "index_patterns": [
+     "metrics-endpoint.metadata_current_*"
+    ],
+    "composed_of": [],
+    "priority": 200
+   }
+  },
+  {
+   "name": "metrics-apm.service_destination.60m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_destination.60m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_destination@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-390d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_destination@mappings",
+     "metrics-apm.service_destination.60m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_destination.60m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".significant_events-events",
+   "index_template": {
+    "index_patterns": [
+     ".significant_events-events*"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".logs-endpoint.action.responses",
+   "index_template": {
+    "index_patterns": [
+     ".logs-endpoint.action.responses-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     ".logs-endpoint.action.responses@package",
+     "logs@custom",
+     "endpoint@custom",
+     ".logs-endpoint.action.responses@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".kibana-siem-dashboard-migrations-resources",
+   "index_template": {
+    "index_patterns": [
+     ".kibana-siem-dashboard-migrations-resources-*"
+    ],
+    "composed_of": [
+     ".kibana-siem-dashboard-migrations-resources"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".alerts-ml.anomaly-detection-health.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-ml.anomaly-detection-health.alerts-default-*",
+     ".reindexed-v8-internal.alerts-ml.anomaly-detection-health.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-ml.anomaly-detection-health.alerts-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.events.registry",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.events.registry-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.events.registry@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.events.registry@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-service_transaction.60m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_transaction.60m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-60m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "traces-apm@template",
+   "index_template": {
+    "index_patterns": [
+     "traces-apm-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "traces-apm@default-pipeline",
+       "final_pipeline": "traces-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "traces@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-10d@lifecycle",
+     "traces-apm@mappings",
+     "traces-apm-fallback@ilm",
+     "traces@custom",
+     "traces-apm@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.service_transaction.1m@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.service_transaction.1m-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.service_transaction@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-90d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.service_transaction@mappings",
+     "metrics-apm.service_transaction.1m-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.service_transaction.1m@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".slo-observability.health-v3.6@template",
+   "index_template": {
+    "index_patterns": [
+     ".slo-observability.health-v3.6"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".significant_events-memory-history",
+   "index_template": {
+    "index_patterns": [
+     ".significant_events-memory-history*"
+    ],
+    "composed_of": [],
+    "priority": 500,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.internal@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.internal-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.internal@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-90d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.internal-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.internal@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".alerts-observability.uptime.alerts-default-index-template",
+   "index_template": {
+    "index_patterns": [
+     ".internal.alerts-observability.uptime.alerts-default-*",
+     ".reindexed-v8-internal.alerts-observability.uptime.alerts-default-*"
+    ],
+    "composed_of": [
+     ".alerts-observability.uptime.alerts-mappings",
+     ".alerts-legacy-alert-mappings",
+     ".alerts-framework-mappings"
+    ],
+    "priority": 7,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".slo-observability.summary-v3.6",
+   "index_template": {
+    "index_patterns": [
+     ".slo-observability.summary-v3.6*"
+    ],
+    "composed_of": [
+     ".slo-observability.summary-mappings-v3.6",
+     ".slo-observability.summary-settings-v3.6"
+    ],
+    "priority": 600,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": "synthetics-browser.network",
+   "index_template": {
+    "index_patterns": [
+     "synthetics-browser.network-*"
+    ],
+    "composed_of": [
+     "synthetics-browser.network@package",
+     "synthetics@custom",
+     "synthetics-browser.network@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-service_destination.60m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_destination.60m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-60m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 131,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": ".fleet-fileds-tohost-data",
+   "index_template": {
+    "index_patterns": [
+     ".fleet-fileds-tohost-data-*"
+    ],
+    "composed_of": [],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-transaction.1m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-transaction.1m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-1m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-service_transaction.1m.otel@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-service_transaction.1m.otel-*"
+    ],
+    "composed_of": [
+     "metrics@tsdb-settings",
+     "otel@mappings",
+     "otel@settings",
+     "metrics-otel@mappings",
+     "semconv-resource-to-ecs@mappings",
+     "metrics@custom",
+     "metrics-otel@custom",
+     "metrics-1m.otel@custom",
+     "ecs-tsdb@mappings"
+    ],
+    "priority": 130,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "rps",
+   "index_template": {
+    "index_patterns": [
+     "rpm-*",
+     "rps-*"
+    ],
+    "composed_of": [],
+    "priority": 100
+   }
+  },
+  {
+   "name": "traces-apm.rum@template",
+   "index_template": {
+    "index_patterns": [
+     "traces-apm.rum-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "traces-apm.rum@default-pipeline",
+       "final_pipeline": "traces-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "traces@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-90d@lifecycle",
+     "traces-apm@mappings",
+     "traces-apm.rum@mappings",
+     "traces-apm.rum-fallback@ilm",
+     "traces@custom",
+     "traces-apm.rum@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "search-acl-filter",
+   "index_template": {
+    "index_patterns": [
+     ".search-acl-filter-*"
+    ],
+    "composed_of": [],
+    "priority": 110,
+    "_meta": {
+     "managed": true
+    }
+   }
+  },
+  {
+   "name": ".deprecation-indexing-template",
+   "index_template": {
+    "index_patterns": [
+     ".logs-deprecation.*"
+    ],
+    "composed_of": [
+     ".deprecation-indexing-mappings",
+     ".deprecation-indexing-settings"
+    ],
+    "priority": 1000,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": true,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "metrics-apm.app@template",
+   "index_template": {
+    "index_patterns": [
+     "metrics-apm.app.*-*"
+    ],
+    "template": {
+     "settings": {
+      "index": {
+       "default_pipeline": "metrics-apm.app@default-pipeline",
+       "final_pipeline": "metrics-apm@pipeline"
+      }
+     }
+    },
+    "composed_of": [
+     "metrics@mappings",
+     "apm@mappings",
+     "apm@settings",
+     "apm-90d@lifecycle",
+     "metrics-apm@mappings",
+     "metrics-apm@settings",
+     "metrics-apm.app-fallback@ilm",
+     "metrics@custom",
+     "metrics-apm.app@custom",
+     "ecs@mappings"
+    ],
+    "priority": 210,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  },
+  {
+   "name": "logs-endpoint.events.file",
+   "index_template": {
+    "index_patterns": [
+     "logs-endpoint.events.file-*"
+    ],
+    "composed_of": [
+     "logs@mappings",
+     "logs@settings",
+     "logs-endpoint.events.file@package",
+     "logs@custom",
+     "endpoint@custom",
+     "logs-endpoint.events.file@custom",
+     "ecs@mappings",
+     ".fleet_globals-1",
+     ".fleet_agent_id_verification-1"
+    ],
+    "priority": 200,
+    "_meta": {
+     "managed": true
+    },
+    "data_stream": {
+     "hidden": false,
+     "allow_custom_routing": false
+    }
+   }
+  }
+ ]
+}

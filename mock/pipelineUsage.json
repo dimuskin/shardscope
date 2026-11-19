@@ -1,0 +1,187 @@
+{
+ ".ds-logs-app-unknown-2026.11.17-000057": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-deadletters-2026.09.13-000023": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.17-001299": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-failures-2026.10.07-000026": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.17-001298": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.17-001296": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.17-001294": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.16-001292": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.16-001290": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-accesslogs-2026.11.17-000284": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-reporting-2026.11.17-000237": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-reporting-2026.11.17-000236": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.16-001288": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.16-001285": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.16-001283": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-.edr-workflow-insights-default-2026.03.20-000001": {
+  "settings": {
+   "index.default_pipeline": ".edr-workflow-insights-ingest-pipeline"
+  }
+ },
+ ".ds-logs-app-diagnostics-2026.11.17-000048": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-failures-2026.11.17-000032": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.15-001279": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.15-001275": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-servererrors-2026.11.17-000046": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.15-001277": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-deadletters-2026.11.17-000026": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-diagnostics-2026.10.07-000042": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-reporting-2026.11.18-000240": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-servererrors-2026.10.10-000040": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.18-001303": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.18-001302": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-sdkerrors-2026.11.17-000028": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-sdkerrors-2026.11.17-000029": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.15-001281": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-audit-2026.11.17-000012": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.17-001301": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-tracedrequests-2026.11.17-001300": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-clienterrors-2026.11.17-000062": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-audit-2026.10.05-000006": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ },
+ ".ds-logs-app-accesslogs-2026.11.18-000290": {
+  "settings": {
+   "index.default_pipeline": "geoip"
+  }
+ }
+}

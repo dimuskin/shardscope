@@ -1,0 +1,2152 @@
+{
+ "indices": {
+  ".ds-.kibana-event-log-ds-2026.11.10-000021": {
+   "total": {
+    "indexing": {
+     "index_total": 8230,
+     "index_time_in_millis": 580
+    },
+    "search": {
+     "query_total": 16,
+     "query_time_in_millis": 66
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-hist-2026.09.21-000363": {
+   "total": {
+    "indexing": {
+     "index_total": 10,
+     "index_time_in_millis": 1
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.rule-events-2026.08.25-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 2,
+     "query_time_in_millis": 4
+    }
+   }
+  },
+  ".ds-logs-app-unknown-2026.11.17-000057": {
+   "total": {
+    "indexing": {
+     "index_total": 179260,
+     "index_time_in_millis": 9788
+    },
+    "search": {
+     "query_total": 6,
+     "query_time_in_millis": 4
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.08.24-000014": {
+   "total": {
+    "indexing": {
+     "index_total": 564,
+     "index_time_in_millis": 204
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.09.21-000022": {
+   "total": {
+    "indexing": {
+     "index_total": 614,
+     "index_time_in_millis": 43
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-2026.09.13-000023": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.09.15-000012": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 15,
+     "query_time_in_millis": 100
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.10.13-000017": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 17,
+     "query_time_in_millis": 84
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.09.28-000025": {
+   "total": {
+    "indexing": {
+     "index_total": 179,
+     "index_time_in_millis": 7
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.09.17-000407": {
+   "total": {
+    "indexing": {
+     "index_total": 15002,
+     "index_time_in_millis": 651
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".entity_analytics.watchlists.default": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.10.03-000040": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.11.17-000022": {
+   "total": {
+    "indexing": {
+     "index_total": 135936,
+     "index_time_in_millis": 11398
+    },
+    "search": {
+     "query_total": 19,
+     "query_time_in_millis": 48
+    }
+   }
+  },
+  ".kibana-siem-rule-migrations-integrations": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".apm-custom-link": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-hist-2026.09.28-000367": {
+   "total": {
+    "indexing": {
+     "index_total": 15,
+     "index_time_in_millis": 1
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-failures-2026.10.07-000026": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.17-001299": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.17-001298": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 2,
+     "query_time_in_millis": 308
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.11.02-000396": {
+   "total": {
+    "indexing": {
+     "index_total": 66,
+     "index_time_in_millis": 4
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.17-001296": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 602
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.16-001292": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5602,
+     "query_time_in_millis": 360811
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.17-001294": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 13172,
+     "query_time_in_millis": 814243
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.16-001290": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5602,
+     "query_time_in_millis": 357969
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.10.02-000384": {
+   "total": {
+    "indexing": {
+     "index_total": 352,
+     "index_time_in_millis": 48
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".kibana_alerting_cases_9.3.2_001": {
+   "total": {
+    "indexing": {
+     "index_total": 4,
+     "index_time_in_millis": 2
+    },
+    "search": {
+     "query_total": 1324,
+     "query_time_in_millis": 240
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.09.24-000410": {
+   "total": {
+    "indexing": {
+     "index_total": 18068,
+     "index_time_in_millis": 721
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-servererrors-hist-2026.11.11-000432": {
+   "total": {
+    "indexing": {
+     "index_total": 5691,
+     "index_time_in_millis": 302
+    },
+    "search": {
+     "query_total": 2,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.11.09-000399": {
+   "total": {
+    "indexing": {
+     "index_total": 151,
+     "index_time_in_millis": 9
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".internal.alerts-observability.uptime.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-accesslogs-2026.11.17-000284": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".apm-source-map": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.10.29-000426": {
+   "total": {
+    "indexing": {
+     "index_total": 18200,
+     "index_time_in_millis": 641
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-reporting-2026.11.17-000237": {
+   "total": {
+    "indexing": {
+     "index_total": 45472151,
+     "index_time_in_millis": 3416590
+    },
+    "search": {
+     "query_total": 4729,
+     "query_time_in_millis": 63982
+    }
+   }
+  },
+  ".kibana_streams-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".tasks": {
+   "total": {
+    "indexing": {
+     "index_total": 2,
+     "index_time_in_millis": 1
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.10.26-000037": {
+   "total": {
+    "indexing": {
+     "index_total": 2048,
+     "index_time_in_millis": 192
+    },
+    "search": {
+     "query_total": 5,
+     "query_time_in_millis": 156
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-hist-2026.10.26-000379": {
+   "total": {
+    "indexing": {
+     "index_total": 1080,
+     "index_time_in_millis": 47
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.09.10-000404": {
+   "total": {
+    "indexing": {
+     "index_total": 15714,
+     "index_time_in_millis": 786
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-reporting-2026.11.17-000236": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 717,
+     "query_time_in_millis": 869
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.16-001288": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5600,
+     "query_time_in_millis": 400537
+    }
+   }
+  },
+  ".cases-activity": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.16-001285": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5601,
+     "query_time_in_millis": 369935
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.16-001283": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5601,
+     "query_time_in_millis": 310850
+    }
+   }
+  },
+  ".inference": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 114,
+     "query_time_in_millis": 43
+    }
+   }
+  },
+  ".internal.alerts-transform.health.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.09.14-000020": {
+   "total": {
+    "indexing": {
+     "index_total": 627,
+     "index_time_in_millis": 93
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.edr-workflow-insights-default-2026.03.20-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  "rt": {
+   "total": {
+    "indexing": {
+     "index_total": 93,
+     "index_time_in_millis": 176
+    },
+    "search": {
+     "query_total": 156,
+     "query_time_in_millis": 1173
+    }
+   }
+  },
+  ".ds-logs-app-accesslogs-hist-2026.11.16-001571": {
+   "total": {
+    "indexing": {
+     "index_total": 69750758,
+     "index_time_in_millis": 4852544
+    },
+    "search": {
+     "query_total": 19,
+     "query_time_in_millis": 3952
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.08.27-000398": {
+   "total": {
+    "indexing": {
+     "index_total": 17170,
+     "index_time_in_millis": 637
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.11.03-000020": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 17,
+     "query_time_in_millis": 134
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.09.29-000014": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 15,
+     "query_time_in_millis": 56
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.09.08-000011": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 14,
+     "query_time_in_millis": 59
+    }
+   }
+  },
+  ".ds-logs-app-diagnostics-2026.11.17-000048": {
+   "total": {
+    "indexing": {
+     "index_total": 1464,
+     "index_time_in_millis": 786
+    },
+    "search": {
+     "query_total": 6,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".internal.alerts-observability.apm.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-failures-2026.11.17-000032": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".geoip_databases": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.09.22-000013": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 14,
+     "query_time_in_millis": 43
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.15-001279": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5601,
+     "query_time_in_millis": 274626
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.10.08-000416": {
+   "total": {
+    "indexing": {
+     "index_total": 21928,
+     "index_time_in_millis": 792
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".kibana_usage_counters_9.3.2_001": {
+   "total": {
+    "indexing": {
+     "index_total": 23875,
+     "index_time_in_millis": 15935
+    },
+    "search": {
+     "query_total": 778,
+     "query_time_in_millis": 178
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.15-001275": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5600,
+     "query_time_in_millis": 308426
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.15-001277": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 2448,
+     "query_time_in_millis": 123532
+    }
+   }
+  },
+  ".ds-logs-app-servererrors-2026.11.17-000046": {
+   "total": {
+    "indexing": {
+     "index_total": 1406,
+     "index_time_in_millis": 771
+    },
+    "search": {
+     "query_total": 6,
+     "query_time_in_millis": 6
+    }
+   }
+  },
+  ".ds-logs-app-reporting-hist-2026.11.07-000530": {
+   "total": {
+    "indexing": {
+     "index_total": 187468339,
+     "index_time_in_millis": 22948083
+    },
+    "search": {
+     "query_total": 75,
+     "query_time_in_millis": 563
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-2026.11.17-000026": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-diagnostics-2026.10.07-000042": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-security.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 74,
+     "query_time_in_millis": 20
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.10.27-000019": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 17,
+     "query_time_in_millis": 145
+    }
+   }
+  },
+  ".ds-.logs-elasticsearch.deprecation-default-2026.10.16-000013": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".transform-notifications-000002": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-reporting-2026.11.18-000240": {
+   "total": {
+    "indexing": {
+     "index_total": 474093,
+     "index_time_in_millis": 31038
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.11.14-000052": {
+   "total": {
+    "indexing": {
+     "index_total": 1684,
+     "index_time_in_millis": 226
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-servererrors-2026.10.10-000040": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 2,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-observability.logs.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".transform-internal-008": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 63,
+     "query_time_in_millis": 35
+    }
+   }
+  },
+  ".transform-internal-007": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 43,
+     "query_time_in_millis": 4
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.11.07-000050": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.alert-actions-2026.08.25-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.10.15-000419": {
+   "total": {
+    "indexing": {
+     "index_total": 16030,
+     "index_time_in_millis": 794
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.18-001302": {
+   "total": {
+    "indexing": {
+     "index_total": 8350064,
+     "index_time_in_millis": 1672000
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-accesslogs-hist-2026.11.15-001567": {
+   "total": {
+    "indexing": {
+     "index_total": 70221142,
+     "index_time_in_millis": 5041979
+    },
+    "search": {
+     "query_total": 19,
+     "query_time_in_millis": 18396
+    }
+   }
+  },
+  ".security-7": {
+   "total": {
+    "indexing": {
+     "index_total": 22,
+     "index_time_in_millis": 18
+    },
+    "search": {
+     "query_total": 131,
+     "query_time_in_millis": 161
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.10.22-000422": {
+   "total": {
+    "indexing": {
+     "index_total": 15922,
+     "index_time_in_millis": 607
+    },
+    "search": {
+     "query_total": 8,
+     "query_time_in_millis": 21
+    }
+   }
+  },
+  ".kibana-siem-rule-migrations-prebuiltrules": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.09.07-000018": {
+   "total": {
+    "indexing": {
+     "index_total": 1122,
+     "index_time_in_millis": 100
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-2026.11.17-000028": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 2,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.08.22-000028": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-2026.11.17-000029": {
+   "total": {
+    "indexing": {
+     "index_total": 624,
+     "index_time_in_millis": 339
+    },
+    "search": {
+     "query_total": 6,
+     "query_time_in_millis": 5
+    }
+   }
+  },
+  ".async-search": {
+   "total": {
+    "indexing": {
+     "index_total": 608,
+     "index_time_in_millis": 872
+    },
+    "search": {
+     "query_total": 35,
+     "query_time_in_millis": 15
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.08.15-000026": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.15-001281": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 5602,
+     "query_time_in_millis": 258985
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.10.12-000031": {
+   "total": {
+    "indexing": {
+     "index_total": 477,
+     "index_time_in_millis": 48
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-hist-2026.11.09-000385": {
+   "total": {
+    "indexing": {
+     "index_total": 142,
+     "index_time_in_millis": 22
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".slo-observability.sli-v3.6": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.08.13-000392": {
+   "total": {
+    "indexing": {
+     "index_total": 18626,
+     "index_time_in_millis": 792
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.10.26-000393": {
+   "total": {
+    "indexing": {
+     "index_total": 390,
+     "index_time_in_millis": 100
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-clienterrors-hist-2026.11.11-000432": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-ml.anomaly-detection.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-observability.slo.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".kibana_security_session_1": {
+   "total": {
+    "indexing": {
+     "index_total": 4,
+     "index_time_in_millis": 2
+    },
+    "search": {
+     "query_total": 29,
+     "query_time_in_millis": 5
+    }
+   }
+  },
+  ".ds-logs-app-reporting-hist-2026.11.14-000533": {
+   "total": {
+    "indexing": {
+     "index_total": 151112108,
+     "index_time_in_millis": 29683569
+    },
+    "search": {
+     "query_total": 597,
+     "query_time_in_millis": 304257
+    }
+   }
+  },
+  ".internal.alerts-security.attack.discovery.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-observability.metrics.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.08.29-000030": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.10.24-000046": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.07.08-000006": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 15,
+     "query_time_in_millis": 25
+    }
+   }
+  },
+  ".ds-logs-app-audit-2026.11.17-000012": {
+   "total": {
+    "indexing": {
+     "index_total": 44,
+     "index_time_in_millis": 11
+    },
+    "search": {
+     "query_total": 8,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.09.24-000381": {
+   "total": {
+    "indexing": {
+     "index_total": 11,
+     "index_time_in_millis": 3
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-hist-2026.11.02-000382": {
+   "total": {
+    "indexing": {
+     "index_total": 2,
+     "index_time_in_millis": 3
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".slo-observability.composite-summary-v1": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.10.05-000028": {
+   "total": {
+    "indexing": {
+     "index_total": 419,
+     "index_time_in_millis": 31
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-hist-2026.10.05-000370": {
+   "total": {
+    "indexing": {
+     "index_total": 40,
+     "index_time_in_millis": 8
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".security-profile-8": {
+   "total": {
+    "indexing": {
+     "index_total": 4,
+     "index_time_in_millis": 6
+    },
+    "search": {
+     "query_total": 8,
+     "query_time_in_millis": 5
+    }
+   }
+  },
+  ".kibana_locks-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 6,
+     "index_time_in_millis": 2
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-stack.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.09.26-000038": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".apm-agent-configuration": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.slo-observability.health-v3.6-2026.08.25-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".kibana_analytics_9.3.2_001": {
+   "total": {
+    "indexing": {
+     "index_total": 206,
+     "index_time_in_millis": 141
+    },
+    "search": {
+     "query_total": 112,
+     "query_time_in_millis": 103
+    }
+   }
+  },
+  ".ds-logs-app-accesslogs-hist-2026.11.14-001563": {
+   "total": {
+    "indexing": {
+     "index_total": 75594968,
+     "index_time_in_millis": 5429475
+    },
+    "search": {
+     "query_total": 32,
+     "query_time_in_millis": 49543
+    }
+   }
+  },
+  ".slo-observability.summary-v3.6.temp": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.09.17-000378": {
+   "total": {
+    "indexing": {
+     "index_total": 648,
+     "index_time_in_millis": 87
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  "rt_raw": {
+   "total": {
+    "indexing": {
+     "index_total": 1690,
+     "index_time_in_millis": 81
+    },
+    "search": {
+     "query_total": 147,
+     "query_time_in_millis": 323
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.11.16-000046": {
+   "total": {
+    "indexing": {
+     "index_total": 163,
+     "index_time_in_millis": 13
+    },
+    "search": {
+     "query_total": 5,
+     "query_time_in_millis": 693
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.17-001301": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-tracedrequests-2026.11.17-001300": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-observability.threshold.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.09.19-000036": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".kibana_security_solution_9.3.2_001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1619,
+     "query_time_in_millis": 260
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.11.09-000043": {
+   "total": {
+    "indexing": {
+     "index_total": 934,
+     "index_time_in_millis": 69
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.10.19-000034": {
+   "total": {
+    "indexing": {
+     "index_total": 1034,
+     "index_time_in_millis": 114
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-.logs-elasticsearch.deprecation-default-2026.11.15-000015": {
+   "total": {
+    "indexing": {
+     "index_total": 28,
+     "index_time_in_millis": 50
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.09.03-000401": {
+   "total": {
+    "indexing": {
+     "index_total": 16862,
+     "index_time_in_millis": 712
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.08.20-000395": {
+   "total": {
+    "indexing": {
+     "index_total": 15175,
+     "index_time_in_millis": 696
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.09.01-000009": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 13,
+     "query_time_in_millis": 74
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.10.06-000016": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 15,
+     "query_time_in_millis": 41
+    }
+   }
+  },
+  ".secrets-inference": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-clienterrors-2026.11.17-000062": {
+   "total": {
+    "indexing": {
+     "index_total": 163728,
+     "index_time_in_millis": 48106
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".cases": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-hist-2026.10.19-000376": {
+   "total": {
+    "indexing": {
+     "index_total": 40,
+     "index_time_in_millis": 7
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.08.31-000016": {
+   "total": {
+    "indexing": {
+     "index_total": 350,
+     "index_time_in_millis": 32
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-streams.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".internal.alerts-default.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".kibana_ingest_9.3.2_001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 16442,
+     "query_time_in_millis": 1854
+    }
+   }
+  },
+  ".ds-logs-app-accesslogs-hist-2026.11.17-001575": {
+   "total": {
+    "indexing": {
+     "index_total": 2654352,
+     "index_time_in_millis": 168972
+    },
+    "search": {
+     "query_total": 19,
+     "query_time_in_millis": 1300
+    }
+   }
+  },
+  ".ds-logs-app-deadletters-hist-2026.10.12-000373": {
+   "total": {
+    "indexing": {
+     "index_total": 9,
+     "index_time_in_millis": 1
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-unknown-hist-2026.11.11-000432": {
+   "total": {
+    "indexing": {
+     "index_total": 3681404,
+     "index_time_in_millis": 110017
+    },
+    "search": {
+     "query_total": 2,
+     "query_time_in_millis": 2
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.10.31-000048": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.10.10-000042": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.08.25-000007": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 13,
+     "query_time_in_millis": 62
+    }
+   }
+  },
+  ".internal.alerts-ml.anomaly-detection-health.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.kibana-event-log-ds-2026.10.20-000018": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 17,
+     "query_time_in_millis": 124
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.10.17-000044": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-audit-2026.10.05-000006": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.08.17-000012": {
+   "total": {
+    "indexing": {
+     "index_total": 702,
+     "index_time_in_millis": 59
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.10.01-000413": {
+   "total": {
+    "indexing": {
+     "index_total": 15674,
+     "index_time_in_millis": 769
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.09.05-000032": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".kibana_search_solution_9.3.2_001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 12,
+     "query_time_in_millis": 9
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.10.09-000387": {
+   "total": {
+    "indexing": {
+     "index_total": 1014,
+     "index_time_in_millis": 166
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".kibana_task_manager_9.3.2_001": {
+   "total": {
+    "indexing": {
+     "index_total": 163000,
+     "index_time_in_millis": 51559
+    },
+    "search": {
+     "query_total": 92459,
+     "query_time_in_millis": 48588
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.09.10-000375": {
+   "total": {
+    "indexing": {
+     "index_total": 94,
+     "index_time_in_millis": 12
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.11.05-000429": {
+   "total": {
+    "indexing": {
+     "index_total": 17398,
+     "index_time_in_millis": 735
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".slo-observability.summary-v3.6": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.workflows-events-2026.08.25-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".kibana_9.3.2_001": {
+   "total": {
+    "indexing": {
+     "index_total": 1339,
+     "index_time_in_millis": 1544
+    },
+    "search": {
+     "query_total": 3644,
+     "query_time_in_millis": 521
+    }
+   }
+  },
+  ".ds-logs-app-accesslogs-2026.11.18-000290": {
+   "total": {
+    "indexing": {
+     "index_total": 15820660,
+     "index_time_in_millis": 1156690
+    },
+    "search": {
+     "query_total": 2,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-accesslogs-hist-2026.11.13-001559": {
+   "total": {
+    "indexing": {
+     "index_total": 78386798,
+     "index_time_in_millis": 5381833
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 5
+    }
+   }
+  },
+  ".ds-logs-app-sdkerrors-hist-2026.11.12-000432": {
+   "total": {
+    "indexing": {
+     "index_total": 14405,
+     "index_time_in_millis": 842
+    },
+    "search": {
+     "query_total": 5,
+     "query_time_in_millis": 13
+    }
+   }
+  },
+  ".ds-logs-app-diagnostics-hist-2026.11.13-000432": {
+   "total": {
+    "indexing": {
+     "index_total": 14519,
+     "index_time_in_millis": 504
+    },
+    "search": {
+     "query_total": 6,
+     "query_time_in_millis": 3
+    }
+   }
+  },
+  ".internal.alerts-dataset.quality.alerts-default-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 1,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-.kibana_change_history-2026.08.25-000001": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 2,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-audit-hist-2026.11.02-000040": {
+   "total": {
+    "indexing": {
+     "index_total": 279,
+     "index_time_in_millis": 15
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.09.03-000372": {
+   "total": {
+    "indexing": {
+     "index_total": 51,
+     "index_time_in_millis": 5
+    },
+    "search": {
+     "query_total": 3,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-logs-app-failures-hist-2026.10.16-000390": {
+   "total": {
+    "indexing": {
+     "index_total": 15,
+     "index_time_in_millis": 2
+    },
+    "search": {
+     "query_total": 4,
+     "query_time_in_millis": 1
+    }
+   }
+  },
+  ".ds-ilm-history-7-2026.09.12-000034": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  },
+  ".cases-attachments": {
+   "total": {
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0
+    }
+   }
+  }
+ }
+}

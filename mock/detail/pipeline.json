@@ -1,0 +1,74 @@
+{
+ "geoip": {
+  "created_date_millis": 1774017344366,
+  "processors": [
+   {
+    "geoip": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "ipAddress"
+    }
+   },
+   {
+    "geoip": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "remote_addr"
+    }
+   },
+   {
+    "geoip": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "requestHeaders.X-Original-Forwarded-For"
+    }
+   },
+   {
+    "set": {
+     "ignore_failure": true,
+     "field": "ingestTimestamp",
+     "value": "{{_ingest.timestamp}}"
+    }
+   },
+   {
+    "script": {
+     "ignore_failure": true,
+     "source": "if(ctx.containsKey(\"ingestTimestamp\") && ctx.containsKey(\"@timestamp\")) { \r\n    ctx['ingestDelayMs'] = ChronoUnit.MILLIS.between(ZonedDateTime.parse(ctx['@timestamp']), ZonedDateTime.parse(ctx['ingestTimestamp']));\r\n    if (ctx['ingestDelayMs'] > 2147483647) { \r\n        ctx['ingestDelayMs'] = 2147483647;\r\n    }\r\n} ",
+     "if": "ctx.component == 'Reporting'"
+    }
+   },
+   {
+    "pipeline": {
+     "name": "upstream_normalize",
+     "ignore_missing_pipeline": true,
+     "if": "ctx.upstream_status != null"
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "upstream_header_time",
+     "if": "ctx.upstream_header_time == '-'"
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "upstream_status",
+     "if": "ctx.upstream_status == '-'"
+    }
+   },
+   {
+    "remove": {
+     "ignore_failure": true,
+     "ignore_missing": true,
+     "field": "upstream_connect_time",
+     "if": "ctx.upstream_connect_time == '-'"
+    }
+   }
+  ],
+  "modified_date_millis": 1789048282198
+ }
+}

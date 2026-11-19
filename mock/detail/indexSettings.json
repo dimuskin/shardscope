@@ -1,0 +1,18 @@
+{
+ ".ds-logs-app-reporting-hist-2026.11.14-000533": {
+  "settings": {
+   "index.creation_date": "1794941481875",
+   "index.hidden": "true",
+   "index.lifecycle.indexing_complete": "true",
+   "index.lifecycle.name": "app-long",
+   "index.lifecycle.origination_date": "1794938783163",
+   "index.number_of_replicas": "1",
+   "index.number_of_shards": "1",
+   "index.provided_name": ".ds-logs-app-reporting-hist-2026.11.14-000533",
+   "index.refresh_interval": "30s",
+   "index.routing.allocation.include._tier_preference": "data_warm,data_hot",
+   "index.uuid": "yKa2ewyDR-ygW1grUiL4Kw",
+   "index.version.created": "9111000"
+  }
+ }
+}

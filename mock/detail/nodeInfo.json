@@ -1,0 +1,107 @@
+{
+ "nodes": {
+  "2-fX5AYhSmWUUmO1l4HsHg": {
+   "transport_address": "10.0.0.5:9300",
+   "version": "9.5.3",
+   "build_flavor": "default",
+   "settings": {
+    "node": {
+     "attr": {
+      "k8s_node_name": "k8s-worker-1",
+      "box": "zone1",
+      "transform": {
+       "config_version": "10.0.0"
+      },
+      "xpack": {
+       "installed": "true"
+      },
+      "ml": {
+       "config_version": "12.0.0"
+      }
+     }
+    }
+   },
+   "os": {
+    "name": "Linux",
+    "pretty_name": "Red Hat Enterprise Linux 9.8 (Plow)",
+    "arch": "amd64",
+    "available_processors": 3,
+    "allocated_processors": 3
+   },
+   "process": {
+    "mlockall": false
+   },
+   "jvm": {
+    "version": "26.0.2",
+    "vm_name": "OpenJDK 64-Bit Server VM",
+    "mem": {
+     "heap_init_in_bytes": 6442450944,
+     "heap_max_in_bytes": 6442450944,
+     "non_heap_init_in_bytes": 7667712,
+     "non_heap_max_in_bytes": 0,
+     "direct_max_in_bytes": 3221225472
+    },
+    "gc_collectors": [
+     "G1 Young Generation",
+     "G1 Concurrent GC",
+     "G1 Old Generation"
+    ],
+    "input_arguments": [
+     "-Des.networkaddress.cache.ttl=60",
+     "-Des.networkaddress.cache.negative.ttl=10",
+     "-XX:+AlwaysPreTouch",
+     "-Xss1m",
+     "-Djava.awt.headless=true",
+     "-Dfile.encoding=UTF-8",
+     "-Djna.nosys=true",
+     "-XX:-OmitStackTraceInFastThrow",
+     "-Dio.netty.noUnsafe=true",
+     "-Dio.netty.noKeySetOptimization=true",
+     "-Dio.netty.recycler.maxCapacityPerThread=0",
+     "--add-opens=org.apache.lucene.core/org.apache.lucene.codecs.lucene99=org.elasticsearch.server",
+     "--add-opens=org.apache.lucene.core/org.apache.lucene.codecs.hnsw=org.elasticsearch.server",
+     "--add-opens=org.apache.lucene.core/org.apache.lucene.internal.vectorization=org.elasticsearch.server",
+     "-Dlog4j.shutdownHookEnabled=false",
+     "-Dlog4j2.disable.jmx=true",
+     "-Dlog4j2.formatMsgNoLookups=true",
+     "-Djava.locale.providers=CLDR",
+     "-Dorg.apache.lucene.vectorization.upperJavaFeatureVersion=26",
+     "-Des.path.home=/usr/share/elasticsearch",
+     "-Des.distribution.type=docker",
+     "-Des.java.type=bundled JDK",
+     "--enable-native-access=org.elasticsearch.nativeaccess,org.elasticsearch.foreign,org.apache.lucene.core",
+     "--enable-native-access=ALL-UNNAMED",
+     "--illegal-native-access=deny",
+     "-Des.cgroups.hierarchy.override=/",
+     "-XX:ReplayDataFile=logs/replay_pid%p.log",
+     "-XX:+EnableDynamicAgentLoading",
+     "-Djdk.attach.allowAttachSelf=true",
+     "--patch-module=java.base=/usr/share/elasticsearch/lib/entitlement-bridge/elasticsearch-entitlement-bridge-9.5.3.jar",
+     "--add-exports=java.base/org.elasticsearch.entitlement.bridge=org.elasticsearch.entitlement,java.logging,java.net.http,java.naming,jdk.net,jdk.zipfs,jdk.management.agent",
+     "-XX:+UseG1GC",
+     "-Djava.io.tmpdir=/tmp/elasticsearch-6812548863099201396",
+     "--add-modules=jdk.incubator.vector",
+     "-Dorg.apache.lucene.store.defaultReadAdvice=normal",
+     "-Dorg.apache.lucene.store.MMapDirectory.sharedArenaMaxPermits=1",
+     "--add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED",
+     "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
+     "-XX:+HeapDumpOnOutOfMemoryError",
+     "-XX:+ExitOnOutOfMemoryError",
+     "-XX:ErrorFile=hs_err_pid%p.log",
+     "-Xlog:gc*,gc+age=trace,safepoint:file=gc.log:utctime,level,pid,tags:filecount=32,filesize=64m",
+     "-Xms6144m",
+     "-Xmx6144m",
+     "-XX:MaxDirectMemorySize=3221225472",
+     "-XX:G1HeapRegionSize=4m",
+     "-XX:InitiatingHeapOccupancyPercent=30",
+     "-XX:G1ReservePercent=15",
+     "--module-path=/usr/share/elasticsearch/lib",
+     "--add-modules=jdk.net",
+     "--add-modules=jdk.management.agent",
+     "--add-modules=ALL-MODULE-PATH",
+     "-Djdk.module.main=org.elasticsearch.server"
+    ]
+   }
+  }
+ }
+}

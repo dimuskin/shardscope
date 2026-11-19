@@ -1,0 +1,3 @@
+::: {elasticsearch-cluster-es-warm-zone1-0}{2-fX5AYhSmWUUmO1l4HsHg}{3-nZuJBoTtec6mMCFupdEw}{elasticsearch-cluster-es-warm-zone1-0}{10.0.0.5}{10.0.0.5:9300}{w}{9.5.3}{8000099-9111000}{ml.config_version=12.0.0, transform.config_version=10.0.0, box=zone1, k8s_node_name=k8s-worker-1, xpack.installed=true}
+   Hot threads at 2026-11-18T13:03:21.865Z, interval=500ms, busiestThreads=5, ignoreIdleThreads=true:
+

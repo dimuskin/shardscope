@@ -1,0 +1,1048 @@
+{
+ "nodes": {
+  "cURl5-QISsKfA3uuKgm8EQ": {
+   "name": "elasticsearch-cluster-es-hot-zone3-0",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 22697130,
+      "time_in_millis": 422510,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 97183368278,
+      "produced_as_first_pipeline_in_bytes": 104679821637,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22697130,
+          "time_in_millis": 100005,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22697130,
+          "time_in_millis": 99299,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22697130,
+          "time_in_millis": 76320,
+          "current": 0,
+          "failed": 4189437
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 22697130,
+          "time_in_millis": 49135,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 8439812,
+          "time_in_millis": 27724,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "O4AFEZk_SDe4bfs4QspGBg": {
+   "name": "elasticsearch-cluster-es-hot-zone3-1",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 22723100,
+      "time_in_millis": 440069,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 97179446658,
+      "produced_as_first_pipeline_in_bytes": 104682766796,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22723100,
+          "time_in_millis": 103444,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22723100,
+          "time_in_millis": 103800,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22723100,
+          "time_in_millis": 80933,
+          "current": 0,
+          "failed": 4213266
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 22723100,
+          "time_in_millis": 49713,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 8439269,
+          "time_in_millis": 28525,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "lvg2upwORQSx1aW9sUGXPw": {
+   "name": "elasticsearch-cluster-es-master-0",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 0,
+      "produced_as_first_pipeline_in_bytes": 0,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "C1RNECfvQQiXgVAgG5xRiQ": {
+   "name": "elasticsearch-cluster-es-warm-zone2-0",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 0,
+      "produced_as_first_pipeline_in_bytes": 0,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "VpfQAIrlR2-V7YXj-tto3w": {
+   "name": "elasticsearch-cluster-es-warm-zone2-1",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 0,
+      "produced_as_first_pipeline_in_bytes": 0,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "v4BwKrjgROG2BXtCBoEn1w": {
+   "name": "elasticsearch-cluster-es-master-1",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 0,
+      "produced_as_first_pipeline_in_bytes": 0,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "8xPsi3W_TTa9K_a1-6pfcw": {
+   "name": "elasticsearch-cluster-es-hot-zone1-0",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 22634868,
+      "time_in_millis": 426572,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 96778817664,
+      "produced_as_first_pipeline_in_bytes": 104254816228,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22634868,
+          "time_in_millis": 100808,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22634868,
+          "time_in_millis": 98863,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 22634868,
+          "time_in_millis": 77148,
+          "current": 0,
+          "failed": 4187610
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 22634868,
+          "time_in_millis": 50563,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 8421960,
+          "time_in_millis": 30296,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "eN5X30PnSau5NCpAIhvXLQ": {
+   "name": "elasticsearch-cluster-es-master-2",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 0,
+      "produced_as_first_pipeline_in_bytes": 0,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "2-fX5AYhSmWUUmO1l4HsHg": {
+   "name": "elasticsearch-cluster-es-warm-zone1-0",
+   "ingest": {
+    "pipelines": {
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0,
+      "ingested_as_first_pipeline_in_bytes": 0,
+      "produced_as_first_pipeline_in_bytes": 0,
+      "processors": [
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "geoip": {
+         "type": "geoip",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "set": {
+         "type": "set",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "script": {
+         "type": "script",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "pipeline:upstream_normalize": {
+         "type": "pipeline",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       },
+       {
+        "remove": {
+         "type": "remove",
+         "stats": {
+          "count": 0,
+          "time_in_millis": 0,
+          "current": 0,
+          "failed": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

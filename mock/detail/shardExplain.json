@@ -1,0 +1,140 @@
+{
+ "index": "X",
+ "shard": 0,
+ "primary": false,
+ "current_state": "unassigned",
+ "unassigned_info": {
+  "reason": "NODE_LEFT",
+  "at": "2026-11-19T10:00:00.000Z",
+  "details": "node_left [Xq3lJ8m2Qe6wQd0f1Yp9Zw]",
+  "last_allocation_status": "no_attempt",
+  "delayed": false
+ },
+ "can_allocate": "no",
+ "allocate_explanation": "Elasticsearch isn't allowed to allocate this shard to any of the nodes in the cluster. Choose a node to which you expect this shard to be allocated, find this node in the node-by-node explanation, and address the reasons which prevent Elasticsearch from allocating this shard there.",
+ "node_allocation_decisions": [
+  {
+   "node_id": "id-warm-zone1-0",
+   "node_name": "elasticsearch-cluster-es-warm-zone1-0",
+   "transport_address": "10.0.0.0:9300",
+   "node_attributes": {},
+   "roles": [
+    "data_warm",
+    "remote_cluster_client"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 1,
+   "deciders": [
+    {
+     "decider": "disk_threshold",
+     "decision": "NO",
+     "explanation": "the node is above the high watermark cluster setting [cluster.routing.allocation.disk.watermark.high.max_headroom=150gb], having less than the minimum required [150gb] free space, actual free: [131gb], actual used: [98.9%]"
+    }
+   ]
+  },
+  {
+   "node_id": "id-warm-zone2-0",
+   "node_name": "elasticsearch-cluster-es-warm-zone2-0",
+   "transport_address": "10.0.0.0:9300",
+   "node_attributes": {},
+   "roles": [
+    "data_warm",
+    "remote_cluster_client"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 2,
+   "deciders": [
+    {
+     "decider": "disk_threshold",
+     "decision": "NO",
+     "explanation": "the node is above the high watermark cluster setting [cluster.routing.allocation.disk.watermark.high.max_headroom=150gb], having less than the minimum required [150gb] free space, actual free: [97gb], actual used: [98.9%]"
+    }
+   ]
+  },
+  {
+   "node_id": "id-warm-zone2-1",
+   "node_name": "elasticsearch-cluster-es-warm-zone2-1",
+   "transport_address": "10.0.0.0:9300",
+   "node_attributes": {},
+   "roles": [
+    "data_warm",
+    "remote_cluster_client"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 3,
+   "deciders": [
+    {
+     "decider": "same_shard",
+     "decision": "NO",
+     "explanation": "a copy of this shard is already allocated to this node [[.ds-logs-app][0], node[id-warm-zone2-1], [P], s[STARTED], a[id=abc]]"
+    }
+   ]
+  },
+  {
+   "node_id": "id-hot-zone1-0",
+   "node_name": "elasticsearch-cluster-es-hot-zone1-0",
+   "transport_address": "10.0.0.0:9300",
+   "node_attributes": {},
+   "roles": [
+    "data_content",
+    "data_hot",
+    "ingest",
+    "remote_cluster_client",
+    "transform"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 4,
+   "deciders": [
+    {
+     "decider": "data_tier",
+     "decision": "NO",
+     "explanation": "index has a preference for tiers [data_warm,data_hot] and node does not meet the required [data_warm] tier"
+    }
+   ]
+  },
+  {
+   "node_id": "id-hot-zone3-0",
+   "node_name": "elasticsearch-cluster-es-hot-zone3-0",
+   "transport_address": "10.0.0.0:9300",
+   "node_attributes": {},
+   "roles": [
+    "data_content",
+    "data_hot",
+    "ingest",
+    "remote_cluster_client",
+    "transform"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 5,
+   "deciders": [
+    {
+     "decider": "data_tier",
+     "decision": "NO",
+     "explanation": "index has a preference for tiers [data_warm,data_hot] and node does not meet the required [data_warm] tier"
+    }
+   ]
+  },
+  {
+   "node_id": "id-hot-zone3-1",
+   "node_name": "elasticsearch-cluster-es-hot-zone3-1",
+   "transport_address": "10.0.0.0:9300",
+   "node_attributes": {},
+   "roles": [
+    "data_content",
+    "data_hot",
+    "ingest",
+    "remote_cluster_client",
+    "transform"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 6,
+   "deciders": [
+    {
+     "decider": "data_tier",
+     "decision": "NO",
+     "explanation": "index has a preference for tiers [data_warm,data_hot] and node does not meet the required [data_warm] tier"
+    }
+   ]
+  }
+ ]
+}

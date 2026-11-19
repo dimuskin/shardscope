@@ -1,0 +1,703 @@
+{
+ "nodes": {
+  "2-fX5AYhSmWUUmO1l4HsHg": {
+   "timestamp": 1795007001788,
+   "name": "elasticsearch-cluster-es-warm-zone1-0",
+   "host": "10.0.0.5",
+   "roles": [
+    "data_warm"
+   ],
+   "attributes": {
+    "ml.config_version": "12.0.0",
+    "transform.config_version": "10.0.0",
+    "box": "zone1",
+    "k8s_node_name": "k8s-worker-1",
+    "xpack.installed": "true"
+   },
+   "indices": {
+    "docs": {
+     "count": 311238535,
+     "deleted": 0,
+     "total_size_in_bytes": 668636834692
+    },
+    "store": {
+     "size_in_bytes": 668636869945,
+     "total_data_set_size_in_bytes": 668636869945,
+     "reserved_in_bytes": 0
+    },
+    "indexing": {
+     "index_total": 225836806,
+     "index_time_in_millis": 17132480,
+     "index_current": 0,
+     "index_failed": 1,
+     "index_failed_due_to_version_conflict": 1,
+     "delete_total": 0,
+     "delete_time_in_millis": 0,
+     "delete_current": 0,
+     "noop_update_total": 0,
+     "is_throttled": false,
+     "throttle_time_in_millis": 0,
+     "write_load": 0.004696643972487964,
+     "recent_write_load": 1.1876753281678914e-7,
+     "peak_write_load": 0.0709403791388629
+    },
+    "search": {
+     "open_contexts": 0,
+     "scroll_current": 0
+    },
+    "merges": {
+     "current": 0,
+     "current_docs": 0,
+     "current_size_in_bytes": 0,
+     "total": 250,
+     "total_time_in_millis": 57682532,
+     "total_docs": 642467053,
+     "total_size_in_bytes": 732109624367,
+     "total_stopped_time_in_millis": 0,
+     "total_throttled_time_in_millis": 17843961,
+     "total_auto_throttle_in_bytes": 728760320
+    },
+    "refresh": {
+     "total": 3048,
+     "total_time_in_millis": 2011248,
+     "external_total": 1925,
+     "external_total_time_in_millis": 1853535,
+     "listeners": 0
+    },
+    "flush": {
+     "total": 911,
+     "periodic": 879,
+     "total_time_in_millis": 6581853,
+     "total_time_excluding_waiting_on_lock_in_millis": 6876485
+    },
+    "query_cache": {
+     "memory_size_in_bytes": 0,
+     "total_count": 1086616,
+     "hit_count": 12116,
+     "miss_count": 1074500,
+     "cache_size": 0,
+     "cache_count": 159,
+     "evictions": 159
+    },
+    "fielddata": {
+     "memory_size_in_bytes": 0,
+     "evictions": 0,
+     "global_ordinals": {
+      "build_time_in_millis": 0
+     }
+    },
+    "segments": {
+     "count": 137
+    },
+    "translog": {
+     "operations": 0,
+     "size_in_bytes": 4345,
+     "uncommitted_operations": 0,
+     "uncommitted_size_in_bytes": 4345,
+     "earliest_last_modified_age": 15293352
+    },
+    "request_cache": {
+     "memory_size_in_bytes": 97520,
+     "evictions": 0,
+     "hit_count": 39,
+     "miss_count": 103
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 1,
+     "load_average": {
+      "1m": 4.42,
+      "5m": 2.64,
+      "15m": 1.78
+     },
+     "available_processors": 3
+    },
+    "mem": {
+     "total_in_bytes": 12884901888,
+     "adjusted_total_in_bytes": 12884901888,
+     "free_in_bytes": 2973822976,
+     "used_in_bytes": 9911078912,
+     "free_percent": 23,
+     "used_percent": 77
+    },
+    "swap": {
+     "total_in_bytes": 0,
+     "free_in_bytes": 0,
+     "used_in_bytes": 0
+    },
+    "cgroup": {
+     "memory": {
+      "control_group": "/",
+      "limit_in_bytes": "12884901888",
+      "usage_in_bytes": "9911078912"
+     }
+    }
+   },
+   "process": {
+    "open_file_descriptors": 1482,
+    "max_file_descriptors": 1048576,
+    "cpu": {
+     "percent": 0,
+     "total_in_millis": 33596770
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106092398,
+    "mem": {
+     "heap_used_in_bytes": 2831830456,
+     "heap_used_percent": 43,
+     "heap_committed_in_bytes": 6442450944,
+     "heap_max_in_bytes": 6442450944,
+     "non_heap_used_in_bytes": 269383864,
+     "non_heap_committed_in_bytes": 323747840,
+     "pools": {
+      "CodeHeap 'non-nmethods'": {
+       "used_in_bytes": 3125376,
+       "max_in_bytes": 5828608,
+       "peak_used_in_bytes": 3284096,
+       "peak_max_in_bytes": 5828608
+      },
+      "Metaspace": {
+       "used_in_bytes": 204987032,
+       "max_in_bytes": 0,
+       "peak_used_in_bytes": 204987032,
+       "peak_max_in_bytes": 0
+      },
+      "CodeHeap 'profiled nmethods'": {
+       "used_in_bytes": 13281920,
+       "max_in_bytes": 122916864,
+       "peak_used_in_bytes": 46512000,
+       "peak_max_in_bytes": 122916864
+      },
+      "Compressed Class Space": {
+       "used_in_bytes": 28299040,
+       "max_in_bytes": 1073741824,
+       "peak_used_in_bytes": 28303592,
+       "peak_max_in_bytes": 1073741824
+      },
+      "young": {
+       "used_in_bytes": 2592079872,
+       "max_in_bytes": 0,
+       "peak_used_in_bytes": 3858759680,
+       "peak_max_in_bytes": 0
+      },
+      "old": {
+       "used_in_bytes": 236696008,
+       "max_in_bytes": 6442450944,
+       "peak_used_in_bytes": 1489940696,
+       "peak_max_in_bytes": 6442450944
+      },
+      "survivor": {
+       "used_in_bytes": 3054576,
+       "max_in_bytes": 0,
+       "peak_used_in_bytes": 432013312,
+       "peak_max_in_bytes": 0
+      },
+      "CodeHeap 'non-profiled nmethods'": {
+       "used_in_bytes": 19690496,
+       "max_in_bytes": 122916864,
+       "peak_used_in_bytes": 35741952,
+       "peak_max_in_bytes": 122916864
+      }
+     }
+    },
+    "threads": {
+     "count": 73,
+     "peak_count": 75
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 1522,
+       "collection_time_in_millis": 18644
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 62,
+       "collection_time_in_millis": 497
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "analyze": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "auto_complete": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "azure_event_loop": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "ccr": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "cluster_coordination": {
+     "threads": 1,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 1,
+     "completed": 10777
+    },
+    "dlm_frozen_transition": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "downsample_indexing": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "esql_external_io": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "esql_worker": {
+     "threads": 5,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 5,
+     "completed": 28
+    },
+    "fetch_shard_started": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "fetch_shard_store": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "flush": {
+     "threads": 2,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 2,
+     "completed": 341630
+    },
+    "force_merge": {
+     "threads": 1,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 1,
+     "completed": 77
+    },
+    "generic": {
+     "threads": 13,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 13,
+     "completed": 2409451
+    },
+    "get": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "inference_response": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "inference_utility": {
+     "threads": 3,
+     "queue": 0,
+     "active": 1,
+     "rejected": 0,
+     "largest": 3,
+     "completed": 2117323
+    },
+    "management": {
+     "threads": 3,
+     "queue": 0,
+     "active": 1,
+     "rejected": 0,
+     "largest": 3,
+     "completed": 375622
+    },
+    "merge": {
+     "threads": 1,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 3,
+     "completed": 250
+    },
+    "ml_datafeed": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "ml_job_comms": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "ml_native_inference_comms": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "ml_utility": {
+     "threads": 2,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 2,
+     "completed": 212092
+    },
+    "model_download": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "profiling": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "refresh": {
+     "threads": 2,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 2,
+     "completed": 122130
+    },
+    "repository_azure": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "rollup_indexing": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "search": {
+     "threads": 5,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 5,
+     "completed": 25698
+    },
+    "search_coordination": {
+     "threads": 2,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 2,
+     "completed": 943
+    },
+    "searchable_snapshots_cache_fetch_async": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "searchable_snapshots_cache_prewarming": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "security-crypto": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "security-token-key": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "snapshot": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "snapshot_meta": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "system_critical_read": {
+     "threads": 2,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 2,
+     "completed": 7
+    },
+    "system_critical_write": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "system_read": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "system_write": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "system_write_coordination": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "warmer": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "watcher": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    },
+    "write": {
+     "threads": 3,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 3,
+     "completed": 137765
+    },
+    "write_coordination": {
+     "threads": 0,
+     "queue": 0,
+     "active": 0,
+     "rejected": 0,
+     "largest": 0,
+     "completed": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 15397329829888,
+     "free_in_bytes": 14433819541504,
+     "available_in_bytes": 14433819541504
+    },
+    "data": [
+     {
+      "path": "/usr/share/elasticsearch/data",
+      "mount": "/usr/share/elasticsearch/data (/dev/mapper/vg_hdd-warm)",
+      "type": "xfs",
+      "total_in_bytes": 15397329829888,
+      "free_in_bytes": 14433819541504,
+      "available_in_bytes": 14433819541504,
+      "low_watermark_free_space_in_bytes": 214748364800,
+      "high_watermark_free_space_in_bytes": 161061273600,
+      "flood_stage_free_space_in_bytes": 107374182400
+     }
+    ],
+    "io_stats": {
+     "total": {
+      "operations": 93792476,
+      "read_operations": 90133794,
+      "write_operations": 3658682,
+      "read_kilobytes": 1354420204,
+      "write_kilobytes": 1991029448,
+      "io_time_in_millis": 43464044
+     }
+    }
+   },
+   "transport": {
+    "server_open": 93,
+    "rx_size_in_bytes": 660333882780,
+    "tx_size_in_bytes": 205067586021
+   },
+   "http": {
+    "current_open": 1,
+    "total_opened": 143
+   },
+   "breakers": {
+    "model_inference": {
+     "limit_size_in_bytes": 3221225472,
+     "limit_size": "3gb",
+     "estimated_size_in_bytes": 0,
+     "estimated_size": "0b",
+     "overhead": 1,
+     "tripped": 0
+    },
+    "eql_sequence": {
+     "limit_size_in_bytes": 3221225472,
+     "limit_size": "3gb",
+     "estimated_size_in_bytes": 0,
+     "estimated_size": "0b",
+     "overhead": 1,
+     "tripped": 0
+    },
+    "fielddata": {
+     "limit_size_in_bytes": 2576980377,
+     "limit_size": "2.3gb",
+     "estimated_size_in_bytes": 0,
+     "estimated_size": "0b",
+     "overhead": 1.03,
+     "tripped": 0
+    },
+    "request": {
+     "limit_size_in_bytes": 3865470566,
+     "limit_size": "3.5gb",
+     "estimated_size_in_bytes": 0,
+     "estimated_size": "0b",
+     "overhead": 1,
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "limit_size_in_bytes": 6442450944,
+     "limit_size": "6gb",
+     "estimated_size_in_bytes": 62,
+     "estimated_size": "62b",
+     "overhead": 2,
+     "tripped": 0
+    },
+    "parent": {
+     "limit_size_in_bytes": 6120328396,
+     "limit_size": "5.6gb",
+     "estimated_size_in_bytes": 2836024760,
+     "estimated_size": "2.6gb",
+     "overhead": 1,
+     "tripped": 0
+    }
+   },
+   "indexing_pressure": {
+    "memory": {
+     "current": {
+      "combined_coordinating_and_primary_in_bytes": 0,
+      "coordinating_in_bytes": 0,
+      "primary_in_bytes": 0,
+      "replica_in_bytes": 0,
+      "all_in_bytes": 0
+     },
+     "total": {
+      "combined_coordinating_and_primary_in_bytes": 636271,
+      "coordinating_in_bytes": 0,
+      "primary_in_bytes": 636271,
+      "replica_in_bytes": 461775555029,
+      "all_in_bytes": 461776191300,
+      "coordinating_rejections": 0,
+      "primary_rejections": 0,
+      "replica_rejections": 0,
+      "primary_document_rejections": 0,
+      "large_operation_rejections": 0
+     },
+     "limit_in_bytes": 644245094
+    }
+   }
+  }
+ }
+}

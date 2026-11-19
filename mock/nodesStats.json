@@ -1,0 +1,3995 @@
+{
+ "cluster_name": "elasticsearch-cluster",
+ "nodes": {
+  "lvg2upwORQSx1aW9sUGXPw": {
+   "timestamp": 1795007001065,
+   "name": "elasticsearch-cluster-es-master-0",
+   "host": "10.0.0.1",
+   "ip": "10.0.0.1:9300",
+   "roles": [
+    "master"
+   ],
+   "attributes": {
+    "transform.config_version": "10.0.0",
+    "xpack.installed": "true",
+    "k8s_node_name": "k8s-worker-3",
+    "ml.config_version": "12.0.0"
+   },
+   "indices": {
+    "docs": {
+     "count": 0
+    },
+    "store": {
+     "size_in_bytes": 0
+    },
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 0
+    },
+    "segments": {
+     "count": 0
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 1,
+     "load_average": {
+      "1m": 5.18,
+      "5m": 3.16,
+      "15m": 2.57
+     }
+    },
+    "mem": {
+     "total_in_bytes": 2147483648,
+     "used_percent": 84
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 2
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106087343,
+    "mem": {
+     "heap_used_in_bytes": 245685072,
+     "heap_used_percent": 19,
+     "heap_max_in_bytes": 1287651328,
+     "pools": {
+      "old": {
+       "used_in_bytes": 127055872,
+       "max_in_bytes": 1287651328
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 158,
+       "collection_time_in_millis": 2805
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 118,
+       "collection_time_in_millis": 2045
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 63055900672,
+     "free_in_bytes": 55022862336,
+     "available_in_bytes": 51786592256
+    }
+   },
+   "breakers": {
+    "fielddata": {
+     "tripped": 0
+    },
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "model_inference": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  },
+  "eN5X30PnSau5NCpAIhvXLQ": {
+   "timestamp": 1795007001066,
+   "name": "elasticsearch-cluster-es-master-2",
+   "host": "10.0.0.2",
+   "ip": "10.0.0.2:9300",
+   "roles": [
+    "master"
+   ],
+   "attributes": {
+    "xpack.installed": "true",
+    "transform.config_version": "10.0.0",
+    "k8s_node_name": "k8s-worker-1",
+    "ml.config_version": "12.0.0"
+   },
+   "indices": {
+    "docs": {
+     "count": 0
+    },
+    "store": {
+     "size_in_bytes": 0
+    },
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 0
+    },
+    "segments": {
+     "count": 0
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 4,
+     "load_average": {
+      "1m": 4.42,
+      "5m": 2.64,
+      "15m": 1.78
+     }
+    },
+    "mem": {
+     "total_in_bytes": 2147483648,
+     "used_percent": 81
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 1
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106089903,
+    "mem": {
+     "heap_used_in_bytes": 243292608,
+     "heap_used_percent": 18,
+     "heap_max_in_bytes": 1287651328,
+     "pools": {
+      "old": {
+       "used_in_bytes": 120503856,
+       "max_in_bytes": 1287651328
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 118,
+       "collection_time_in_millis": 2201
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 12,
+       "collection_time_in_millis": 220
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 63055900672,
+     "free_in_bytes": 54987694080,
+     "available_in_bytes": 51751424000
+    }
+   },
+   "breakers": {
+    "model_inference": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "fielddata": {
+     "tripped": 0
+    },
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  },
+  "cURl5-QISsKfA3uuKgm8EQ": {
+   "timestamp": 1795007001065,
+   "name": "elasticsearch-cluster-es-hot-zone3-0",
+   "host": "10.0.0.3",
+   "ip": "10.0.0.3:9300",
+   "roles": [
+    "data_content",
+    "data_hot",
+    "ingest"
+   ],
+   "attributes": {
+    "ml.config_version": "12.0.0",
+    "transform.config_version": "10.0.0",
+    "box": "zone3",
+    "k8s_node_name": "k8s-worker-3",
+    "xpack.installed": "true"
+   },
+   "indices": {
+    "docs": {
+     "count": 70049492
+    },
+    "store": {
+     "size_in_bytes": 93864018705
+    },
+    "indexing": {
+     "index_total": 93115485,
+     "index_time_in_millis": 12555692
+    },
+    "search": {
+     "query_total": 19781,
+     "query_time_in_millis": 186391,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 1
+    },
+    "segments": {
+     "count": 363
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 5,
+     "load_average": {
+      "1m": 5.18,
+      "5m": 3.16,
+      "15m": 2.57
+     }
+    },
+    "mem": {
+     "total_in_bytes": 17179869184,
+     "used_percent": 97
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 5
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106089819,
+    "mem": {
+     "heap_used_in_bytes": 1267272704,
+     "heap_used_percent": 14,
+     "heap_max_in_bytes": 8589934592,
+     "pools": {
+      "old": {
+       "used_in_bytes": 639582080,
+       "max_in_bytes": 8589934592
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 1070,
+       "collection_time_in_millis": 10022
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 22,
+       "collection_time_in_millis": 231
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 446458494976,
+     "free_in_bytes": 343758553088,
+     "available_in_bytes": 343758553088
+    }
+   },
+   "breakers": {
+    "model_inference": {
+     "tripped": 0
+    },
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "fielddata": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 8439581,
+      "time_in_millis": 24024,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 22696547,
+      "time_in_millis": 422501,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  },
+  "O4AFEZk_SDe4bfs4QspGBg": {
+   "timestamp": 1795007001065,
+   "name": "elasticsearch-cluster-es-hot-zone3-1",
+   "host": "10.0.0.4",
+   "ip": "10.0.0.4:9300",
+   "roles": [
+    "data_content",
+    "data_hot",
+    "ingest"
+   ],
+   "attributes": {
+    "ml.config_version": "12.0.0",
+    "transform.config_version": "10.0.0",
+    "box": "zone3",
+    "xpack.installed": "true",
+    "k8s_node_name": "k8s-worker-3"
+   },
+   "indices": {
+    "docs": {
+     "count": 153431151
+    },
+    "store": {
+     "size_in_bytes": 156475849982
+    },
+    "indexing": {
+     "index_total": 169615671,
+     "index_time_in_millis": 20230898
+    },
+    "search": {
+     "query_total": 47383,
+     "query_time_in_millis": 52294,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 2
+    },
+    "segments": {
+     "count": 416
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 12,
+     "load_average": {
+      "1m": 5.18,
+      "5m": 3.16,
+      "15m": 2.57
+     }
+    },
+    "mem": {
+     "total_in_bytes": 17179869184,
+     "used_percent": 100
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 12
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106089827,
+    "mem": {
+     "heap_used_in_bytes": 2555266384,
+     "heap_used_percent": 29,
+     "heap_max_in_bytes": 8589934592,
+     "pools": {
+      "old": {
+       "used_in_bytes": 576626336,
+       "max_in_bytes": 8589934592
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 1400,
+       "collection_time_in_millis": 22522
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 298,
+       "collection_time_in_millis": 2264
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 446458494976,
+     "free_in_bytes": 276780134400,
+     "available_in_bytes": 276780134400
+    }
+   },
+   "breakers": {
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "model_inference": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "fielddata": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 8439125,
+      "time_in_millis": 23721,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 22722775,
+      "time_in_millis": 440062,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  },
+  "2-fX5AYhSmWUUmO1l4HsHg": {
+   "timestamp": 1795007001066,
+   "name": "elasticsearch-cluster-es-warm-zone1-0",
+   "host": "10.0.0.5",
+   "ip": "10.0.0.5:9300",
+   "roles": [
+    "data_warm"
+   ],
+   "attributes": {
+    "ml.config_version": "12.0.0",
+    "transform.config_version": "10.0.0",
+    "box": "zone1",
+    "k8s_node_name": "k8s-worker-1",
+    "xpack.installed": "true"
+   },
+   "indices": {
+    "docs": {
+     "count": 311238535
+    },
+    "store": {
+     "size_in_bytes": 668636869945
+    },
+    "indexing": {
+     "index_total": 225836806,
+     "index_time_in_millis": 17132480
+    },
+    "search": {
+     "query_total": 22469,
+     "query_time_in_millis": 1385310,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 0
+    },
+    "segments": {
+     "count": 137
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 1,
+     "load_average": {
+      "1m": 4.42,
+      "5m": 2.64,
+      "15m": 1.78
+     }
+    },
+    "mem": {
+     "total_in_bytes": 12884901888,
+     "used_percent": 77
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 0
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106092398,
+    "mem": {
+     "heap_used_in_bytes": 2831830456,
+     "heap_used_percent": 43,
+     "heap_max_in_bytes": 6442450944,
+     "pools": {
+      "old": {
+       "used_in_bytes": 236696008,
+       "max_in_bytes": 6442450944
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 1522,
+       "collection_time_in_millis": 18644
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 62,
+       "collection_time_in_millis": 497
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 15397329829888,
+     "free_in_bytes": 14433819541504,
+     "available_in_bytes": 14433819541504
+    }
+   },
+   "breakers": {
+    "model_inference": {
+     "tripped": 0
+    },
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "fielddata": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  },
+  "v4BwKrjgROG2BXtCBoEn1w": {
+   "timestamp": 1795007001069,
+   "name": "elasticsearch-cluster-es-master-1",
+   "host": "10.0.0.6",
+   "ip": "10.0.0.6:9300",
+   "roles": [
+    "master"
+   ],
+   "attributes": {
+    "transform.config_version": "10.0.0",
+    "xpack.installed": "true",
+    "k8s_node_name": "k8s-worker-2",
+    "ml.config_version": "12.0.0"
+   },
+   "indices": {
+    "docs": {
+     "count": 0
+    },
+    "store": {
+     "size_in_bytes": 0
+    },
+    "indexing": {
+     "index_total": 0,
+     "index_time_in_millis": 0
+    },
+    "search": {
+     "query_total": 0,
+     "query_time_in_millis": 0,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 0
+    },
+    "segments": {
+     "count": 0
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 1,
+     "load_average": {
+      "1m": 1.87,
+      "5m": 1.31,
+      "15m": 1.11
+     }
+    },
+    "mem": {
+     "total_in_bytes": 2147483648,
+     "used_percent": 82
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 1
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106074689,
+    "mem": {
+     "heap_used_in_bytes": 291392784,
+     "heap_used_percent": 22,
+     "heap_max_in_bytes": 1287651328,
+     "pools": {
+      "old": {
+       "used_in_bytes": 126743144,
+       "max_in_bytes": 1287651328
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 121,
+       "collection_time_in_millis": 2109
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 12,
+       "collection_time_in_millis": 191
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 63055900672,
+     "free_in_bytes": 55001653248,
+     "available_in_bytes": 51765383168
+    }
+   },
+   "breakers": {
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "model_inference": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "fielddata": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  },
+  "VpfQAIrlR2-V7YXj-tto3w": {
+   "timestamp": 1795007001069,
+   "name": "elasticsearch-cluster-es-warm-zone2-1",
+   "host": "10.0.0.7",
+   "ip": "10.0.0.7:9300",
+   "roles": [
+    "data_warm"
+   ],
+   "attributes": {
+    "ml.config_version": "12.0.0",
+    "transform.config_version": "10.0.0",
+    "box": "zone2",
+    "xpack.installed": "true",
+    "k8s_node_name": "k8s-worker-2"
+   },
+   "indices": {
+    "docs": {
+     "count": 194135142
+    },
+    "store": {
+     "size_in_bytes": 326131013729
+    },
+    "indexing": {
+     "index_total": 149706814,
+     "index_time_in_millis": 28796767
+    },
+    "search": {
+     "query_total": 23305,
+     "query_time_in_millis": 1547523,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 0
+    },
+    "segments": {
+     "count": 81
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 1,
+     "load_average": {
+      "1m": 1.87,
+      "5m": 1.31,
+      "15m": 1.11
+     }
+    },
+    "mem": {
+     "total_in_bytes": 12884901888,
+     "used_percent": 77
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 0
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106076864,
+    "mem": {
+     "heap_used_in_bytes": 3915839712,
+     "heap_used_percent": 60,
+     "heap_max_in_bytes": 6442450944,
+     "pools": {
+      "old": {
+       "used_in_bytes": 264348480,
+       "max_in_bytes": 6442450944
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 1413,
+       "collection_time_in_millis": 32358
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 68,
+       "collection_time_in_millis": 624
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 7332630433792,
+     "free_in_bytes": 6866053038080,
+     "available_in_bytes": 6866053038080
+    }
+   },
+   "breakers": {
+    "fielddata": {
+     "tripped": 0
+    },
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "model_inference": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  },
+  "C1RNECfvQQiXgVAgG5xRiQ": {
+   "timestamp": 1795007001069,
+   "name": "elasticsearch-cluster-es-warm-zone2-0",
+   "host": "10.0.0.8",
+   "ip": "10.0.0.8:9300",
+   "roles": [
+    "data_warm"
+   ],
+   "attributes": {
+    "ml.config_version": "12.0.0",
+    "transform.config_version": "10.0.0",
+    "box": "zone2",
+    "k8s_node_name": "k8s-worker-2",
+    "xpack.installed": "true"
+   },
+   "indices": {
+    "docs": {
+     "count": 117103393
+    },
+    "store": {
+     "size_in_bytes": 342792784616
+    },
+    "indexing": {
+     "index_total": 76149542,
+     "index_time_in_millis": 4754485
+    },
+    "search": {
+     "query_total": 19504,
+     "query_time_in_millis": 1192173,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 0
+    },
+    "segments": {
+     "count": 58
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 1,
+     "load_average": {
+      "1m": 1.87,
+      "5m": 1.31,
+      "15m": 1.11
+     }
+    },
+    "mem": {
+     "total_in_bytes": 12884901888,
+     "used_percent": 77
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 0
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106076813,
+    "mem": {
+     "heap_used_in_bytes": 1145044232,
+     "heap_used_percent": 17,
+     "heap_max_in_bytes": 6442450944,
+     "pools": {
+      "old": {
+       "used_in_bytes": 203161592,
+       "max_in_bytes": 6442450944
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 569,
+       "collection_time_in_millis": 7839
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 20,
+       "collection_time_in_millis": 257
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 7332630433792,
+     "free_in_bytes": 6849391763456,
+     "available_in_bytes": 6849391763456
+    }
+   },
+   "breakers": {
+    "model_inference": {
+     "tripped": 0
+    },
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "fielddata": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  },
+  "8xPsi3W_TTa9K_a1-6pfcw": {
+   "timestamp": 1795007001065,
+   "name": "elasticsearch-cluster-es-hot-zone1-0",
+   "host": "10.0.0.9",
+   "ip": "10.0.0.9:9300",
+   "roles": [
+    "data_content",
+    "data_hot",
+    "ingest"
+   ],
+   "attributes": {
+    "ml.config_version": "12.0.0",
+    "transform.config_version": "10.0.0",
+    "box": "zone1",
+    "xpack.installed": "true",
+    "k8s_node_name": "k8s-worker-1"
+   },
+   "indices": {
+    "docs": {
+     "count": 36028264
+    },
+    "store": {
+     "size_in_bytes": 57451812470
+    },
+    "indexing": {
+     "index_total": 75224936,
+     "index_time_in_millis": 9303517
+    },
+    "search": {
+     "query_total": 66764,
+     "query_time_in_millis": 234162,
+     "query_current": 0
+    },
+    "merges": {
+     "current": 2
+    },
+    "segments": {
+     "count": 618
+    }
+   },
+   "os": {
+    "cpu": {
+     "percent": 7,
+     "load_average": {
+      "1m": 4.42,
+      "5m": 2.64,
+      "15m": 1.78
+     }
+    },
+    "mem": {
+     "total_in_bytes": 17179869184,
+     "used_percent": 100
+    }
+   },
+   "process": {
+    "cpu": {
+     "percent": 6
+    }
+   },
+   "jvm": {
+    "uptime_in_millis": 106092608,
+    "mem": {
+     "heap_used_in_bytes": 4993097088,
+     "heap_used_percent": 58,
+     "heap_max_in_bytes": 8589934592,
+     "pools": {
+      "old": {
+       "used_in_bytes": 492608896,
+       "max_in_bytes": 8589934592
+      }
+     }
+    },
+    "gc": {
+     "collectors": {
+      "young": {
+       "collection_count": 1041,
+       "collection_time_in_millis": 12645
+      },
+      "G1 Concurrent GC": {
+       "collection_count": 310,
+       "collection_time_in_millis": 2238
+      },
+      "old": {
+       "collection_count": 0,
+       "collection_time_in_millis": 0
+      }
+     }
+    }
+   },
+   "thread_pool": {
+    "search": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    },
+    "write": {
+     "queue": 0,
+     "active": 0,
+     "rejected": 0
+    }
+   },
+   "fs": {
+    "total": {
+     "total_in_bytes": 446256549888,
+     "free_in_bytes": 379755708416,
+     "available_in_bytes": 379755708416
+    }
+   },
+   "breakers": {
+    "model_inference": {
+     "tripped": 0
+    },
+    "inflight_requests": {
+     "tripped": 0
+    },
+    "request": {
+     "tripped": 0
+    },
+    "fielddata": {
+     "tripped": 0
+    },
+    "eql_sequence": {
+     "tripped": 0
+    },
+    "parent": {
+     "tripped": 0
+    }
+   },
+   "ingest": {
+    "pipelines": {
+     "logs-endpoint.diagnostic.collection-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-http-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metrics-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.internal@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.action.responses-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_summary@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.file-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.api-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.network-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.actions-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "search-default-ingestion": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_event_ingested_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.device-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-browser.screenshot-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.registry-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.policy-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm.rum@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-endpoint.metadata-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-message": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.security-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.process-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.app@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.ecs@stream.processing": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs.otel@stream.reroutes": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".edr-workflow-insights-ingest-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.heartbeat-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-apm.error@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "behavioral_analytics-events-final_pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.network-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs@json-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "reindex-data-stream-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.alerts-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "traces-apm@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_transaction@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-tcp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "logs-endpoint.events.library-9.5.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "metrics-apm.service_destination@default-pipeline": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     ".fleet_final_pipeline-1": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "synthetics-icmp-1.8.0": {
+      "count": 0,
+      "time_in_millis": 0,
+      "current": 0,
+      "failed": 0
+     },
+     "upstream_normalize": {
+      "count": 8421698,
+      "time_in_millis": 26057,
+      "current": 0,
+      "failed": 0
+     },
+     "geoip": {
+      "count": 22634192,
+      "time_in_millis": 426559,
+      "current": 0,
+      "failed": 0
+     }
+    }
+   }
+  }
+ }
+}

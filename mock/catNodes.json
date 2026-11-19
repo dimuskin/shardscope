@@ -1,0 +1,65 @@
+[
+ {
+  "id": "O4AFEZk_SDe4bfs4QspGBg",
+  "name": "elasticsearch-cluster-es-hot-zone3-1",
+  "version": "9.5.3",
+  "master": "-",
+  "node.role": "his"
+ },
+ {
+  "id": "eN5X30PnSau5NCpAIhvXLQ",
+  "name": "elasticsearch-cluster-es-master-2",
+  "version": "9.5.3",
+  "master": "-",
+  "node.role": "m"
+ },
+ {
+  "id": "8xPsi3W_TTa9K_a1-6pfcw",
+  "name": "elasticsearch-cluster-es-hot-zone1-0",
+  "version": "9.5.3",
+  "master": "-",
+  "node.role": "his"
+ },
+ {
+  "id": "C1RNECfvQQiXgVAgG5xRiQ",
+  "name": "elasticsearch-cluster-es-warm-zone2-0",
+  "version": "9.5.3",
+  "master": "-",
+  "node.role": "w"
+ },
+ {
+  "id": "lvg2upwORQSx1aW9sUGXPw",
+  "name": "elasticsearch-cluster-es-master-0",
+  "version": "9.5.3",
+  "master": "*",
+  "node.role": "m"
+ },
+ {
+  "id": "2-fX5AYhSmWUUmO1l4HsHg",
+  "name": "elasticsearch-cluster-es-warm-zone1-0",
+  "version": "9.5.3",
+  "master": "-",
+  "node.role": "w"
+ },
+ {
+  "id": "v4BwKrjgROG2BXtCBoEn1w",
+  "name": "elasticsearch-cluster-es-master-1",
+  "version": "9.5.3",
+  "master": "-",
+  "node.role": "m"
+ },
+ {
+  "id": "VpfQAIrlR2-V7YXj-tto3w",
+  "name": "elasticsearch-cluster-es-warm-zone2-1",
+  "version": "9.5.3",
+  "master": "-",
+  "node.role": "w"
+ },
+ {
+  "id": "cURl5-QISsKfA3uuKgm8EQ",
+  "name": "elasticsearch-cluster-es-hot-zone3-0",
+  "version": "9.5.3",
+  "master": "-",
+  "node.role": "his"
+ }
+]

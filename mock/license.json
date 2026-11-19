@@ -1,0 +1,14 @@
+{
+ "license": {
+  "status": "active",
+  "uid": "00000000-0000-0000-0000-000000000000",
+  "type": "basic",
+  "issue_date": "2026-03-20T08:06:20.852Z",
+  "issue_date_in_millis": 1773993980852,
+  "max_nodes": 1000,
+  "max_resource_units": null,
+  "issued_to": "elasticsearch-cluster",
+  "issuer": "elasticsearch",
+  "start_date_in_millis": -1
+ }
+}

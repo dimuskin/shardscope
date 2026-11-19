@@ -1,0 +1,132 @@
+{
+ "_shards": {
+  "total": 240,
+  "successful": 240,
+  "failed": 0
+ },
+ "data_stream_count": 20,
+ "backing_indices": 120,
+ "total_store_size_bytes": 1372741549160,
+ "data_streams": [
+  {
+   "data_stream": "logs-app-clienterrors",
+   "backing_indices": 1,
+   "store_size_bytes": 2085430735,
+   "maximum_timestamp": 1795006997336
+  },
+  {
+   "data_stream": "logs-app-accesslogs",
+   "backing_indices": 6,
+   "store_size_bytes": 194214699958,
+   "maximum_timestamp": 1795006976747
+  },
+  {
+   "data_stream": "logs-app-diagnostics",
+   "backing_indices": 2,
+   "store_size_bytes": 1736417,
+   "maximum_timestamp": 1795006814791
+  },
+  {
+   "data_stream": ".alert-actions",
+   "backing_indices": 1,
+   "store_size_bytes": 498,
+   "maximum_timestamp": 0
+  },
+  {
+   "data_stream": "logs-app-tracedrequests",
+   "backing_indices": 16,
+   "store_size_bytes": 1015012818928,
+   "maximum_timestamp": 1795006982509
+  },
+  {
+   "data_stream": "ilm-history-7",
+   "backing_indices": 14,
+   "store_size_bytes": 11117019,
+   "maximum_timestamp": 1795006133776
+  },
+  {
+   "data_stream": "logs-app-sdkerrors",
+   "backing_indices": 16,
+   "store_size_bytes": 110072088,
+   "maximum_timestamp": 1795006815645
+  },
+  {
+   "data_stream": "logs-app-audit",
+   "backing_indices": 16,
+   "store_size_bytes": 25190958,
+   "maximum_timestamp": 1794998322797
+  },
+  {
+   "data_stream": ".workflows-events",
+   "backing_indices": 1,
+   "store_size_bytes": 500,
+   "maximum_timestamp": 0
+  },
+  {
+   "data_stream": "logs-app-deadletters",
+   "backing_indices": 9,
+   "store_size_bytes": 761247,
+   "maximum_timestamp": 1794820296572
+  },
+  {
+   "data_stream": ".kibana_change_history",
+   "backing_indices": 1,
+   "store_size_bytes": 500,
+   "maximum_timestamp": 0
+  },
+  {
+   "data_stream": ".rule-events",
+   "backing_indices": 1,
+   "store_size_bytes": 498,
+   "maximum_timestamp": 0
+  },
+  {
+   "data_stream": ".logs-elasticsearch.deprecation-default",
+   "backing_indices": 2,
+   "store_size_bytes": 769062,
+   "maximum_timestamp": 1795002050515
+  },
+  {
+   "data_stream": "logs-app-reporting",
+   "backing_indices": 4,
+   "store_size_bytes": 159079928647,
+   "maximum_timestamp": 1795006998996
+  },
+  {
+   "data_stream": "logs-app-unknown",
+   "backing_indices": 1,
+   "store_size_bytes": 26588396,
+   "maximum_timestamp": 1795006975308
+  },
+  {
+   "data_stream": "logs-app-failures",
+   "backing_indices": 11,
+   "store_size_bytes": 3096302,
+   "maximum_timestamp": 1794821349496
+  },
+  {
+   "data_stream": ".slo-observability.health-v3.6",
+   "backing_indices": 1,
+   "store_size_bytes": 498,
+   "maximum_timestamp": 0
+  },
+  {
+   "data_stream": ".kibana-event-log-ds",
+   "backing_indices": 14,
+   "store_size_bytes": 2165472901,
+   "maximum_timestamp": 1795006999428
+  },
+  {
+   "data_stream": "logs-app-servererrors",
+   "backing_indices": 2,
+   "store_size_bytes": 3863508,
+   "maximum_timestamp": 1795006808475
+  },
+  {
+   "data_stream": ".edr-workflow-insights-default",
+   "backing_indices": 1,
+   "store_size_bytes": 500,
+   "maximum_timestamp": 0
+  }
+ ]
+}

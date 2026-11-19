@@ -1,0 +1,15 @@
+{
+ "index": null,
+ "shard": null,
+ "primary": false,
+ "current_state": "unassigned",
+ "unassigned_info": {
+  "reason": "NODE_LEFT",
+  "at": "2026-11-19T10:00:00.000Z",
+  "details": "node_left [Xq3lJ8m2Qe6wQd0f1Yp9Zw]",
+  "last_allocation_status": "no_attempt",
+  "delayed": false
+ },
+ "allocate_explanation": "Elasticsearch isn't allowed to allocate this shard to any of the nodes in the cluster. Choose a node to which you expect this shard to be allocated, find this node in the node-by-node explanation, and address the reasons which prevent Elasticsearch from allocating this shard there.",
+ "can_allocate": "no"
+}

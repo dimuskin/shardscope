@@ -1,0 +1,57 @@
+{
+ ".ds-logs-app-accesslogs-2026.11.19-000292": {
+  "shards": [
+   {
+    "id": 0,
+    "type": "EMPTY_STORE",
+    "stage": "DONE",
+    "primary": true,
+    "start_time_in_millis": 1795077344675,
+    "stop_time_in_millis": 1795077344741,
+    "total_time_in_millis": 66,
+    "target": {
+     "name": "elasticsearch-cluster-es-hot-zone3-0"
+    },
+    "index": {
+     "size": {
+      "total_in_bytes": 0,
+      "reused_in_bytes": 0,
+      "recovered_in_bytes": 0,
+      "recovered_from_snapshot_in_bytes": 0,
+      "percent": "0.0%"
+     }
+    },
+    "translog": {
+     "recovered": 0
+    }
+   },
+   {
+    "id": 0,
+    "type": "PEER",
+    "stage": "DONE",
+    "primary": false,
+    "start_time_in_millis": 1795077345810,
+    "stop_time_in_millis": 1795077346304,
+    "total_time_in_millis": 493,
+    "source": {
+     "name": "elasticsearch-cluster-es-hot-zone3-0"
+    },
+    "target": {
+     "name": "elasticsearch-cluster-es-hot-zone1-0"
+    },
+    "index": {
+     "size": {
+      "total_in_bytes": 227,
+      "reused_in_bytes": 0,
+      "recovered_in_bytes": 227,
+      "recovered_from_snapshot_in_bytes": 0,
+      "percent": "100.0%"
+     }
+    },
+    "translog": {
+     "recovered": 461
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "cluster_name": "elasticsearch-cluster",
+ "cluster_uuid": "I5wmya_OQeWJESY8OMz0iQ",
+ "status": "green",
+ "indices": {
+  "count": 179,
+  "shards": {
+   "total": 361
+  },
+  "docs": {
+   "count": 534713282,
+   "deleted": 125307,
+   "total_size_in_bytes": 898211999675
+  },
+  "store": {
+   "size_in_bytes": 1645352349447
+  },
+  "segments": {
+   "count": 1673
+  },
+  "mappings": {
+   "total_field_count": 32313
+  }
+ },
+ "nodes": {
+  "count": {
+   "total": 9,
+   "coordinating_only": 0,
+   "data": 0,
+   "data_cold": 0,
+   "data_content": 3,
+   "data_frozen": 0,
+   "data_hot": 3,
+   "data_warm": 3,
+   "index": 0,
+   "ingest": 3,
+   "master": 3,
+   "ml": 0,
+   "remote_cluster_client": 0,
+   "search": 0,
+   "transform": 0,
+   "voting_only": 0
+  },
+  "versions": [
+   "9.5.3"
+  ]
+ }
+}

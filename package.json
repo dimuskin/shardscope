@@ -1,0 +1,33 @@
+{
+  "name": "shardscope",
+  "version": "0.5.1",
+  "description": "Read-only Elasticsearch cluster dashboard that goes down to the shard: why it is unassigned, what blocks it, and how its copies compare.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dimuskin/shardscope.git"
+  },
+  "homepage": "https://github.com/dimuskin/shardscope#readme",
+  "bugs": "https://github.com/dimuskin/shardscope/issues",
+  "keywords": [
+    "elasticsearch",
+    "dashboard",
+    "monitoring",
+    "eck",
+    "kubernetes",
+    "shards",
+    "ilm",
+    "observability"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "mock": "node --env-file=.env.mock src/server.js",
+    "capture": "node scripts/capture.js",
+    "test": "node --test test/*.test.js"
+  }
+}

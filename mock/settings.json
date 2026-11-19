@@ -1,0 +1,23 @@
+{
+ "defaults": {
+  "cluster": {
+   "routing": {
+    "allocation": {
+     "disk": {
+      "watermark": {
+       "flood_stage.frozen.max_headroom": "20GB",
+       "flood_stage": "95%",
+       "high": "90%",
+       "low": "85%",
+       "flood_stage.frozen": "95%",
+       "flood_stage.max_headroom": "100GB",
+       "low.max_headroom": "200GB",
+       "high.max_headroom": "150GB"
+      }
+     }
+    }
+   },
+   "max_shards_per_node": "1000"
+  }
+ }
+}

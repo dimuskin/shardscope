@@ -1,0 +1,2477 @@
+{
+ ".alerts-ilm-policy": {
+  "version": 8,
+  "modified_date": "2026-11-18T06:57:18.230Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [
+    ".internal.alerts-transform.health.alerts-default-000001",
+    ".internal.alerts-observability.logs.alerts-default-000001",
+    ".internal.alerts-observability.uptime.alerts-default-000001",
+    ".internal.alerts-ml.anomaly-detection.alerts-default-000001",
+    ".internal.alerts-observability.slo.alerts-default-000001",
+    ".internal.alerts-default.alerts-default-000001",
+    ".internal.alerts-observability.apm.alerts-default-000001",
+    ".internal.alerts-streams.alerts-default-000001",
+    ".internal.alerts-security.attack.discovery.alerts-default-000001",
+    ".internal.alerts-observability.metrics.alerts-default-000001",
+    ".internal.alerts-observability.threshold.alerts-default-000001",
+    ".internal.alerts-ml.anomaly-detection-health.alerts-default-000001",
+    ".internal.alerts-dataset.quality.alerts-default-000001",
+    ".internal.alerts-security.alerts-default-000001",
+    ".internal.alerts-stack.alerts-default-000001"
+   ],
+   "data_streams": [],
+   "composable_templates": [
+    ".alerts-ml.anomaly-detection.alerts-default-index-template",
+    ".alerts-observability.slo.alerts-default-index-template",
+    ".alerts-observability.uptime.alerts-default-index-template",
+    ".alerts-dataset.quality.alerts-default-index-template",
+    ".alerts-default.alerts-default-index-template",
+    ".alerts-observability.metrics.alerts-default-index-template",
+    ".alerts-observability.threshold.alerts-default-index-template",
+    ".alerts-security.attack.discovery.alerts-default-index-template",
+    ".alerts-transform.health.alerts-default-index-template",
+    ".alerts-ml.anomaly-detection-health.alerts-default-index-template",
+    ".alerts-observability.logs.alerts-default-index-template",
+    ".alerts-stack.alerts-default-index-template",
+    ".alerts-security.alerts-default-index-template",
+    ".alerts-streams.alerts-default-index-template",
+    ".alerts-observability.apm.alerts-default-index-template"
+   ]
+  }
+ },
+ ".deprecation-indexing-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.724Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "30d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "ILM policy used for deprecation logs",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [
+    ".ds-.logs-elasticsearch.deprecation-default-2026.10.16-000013",
+    ".ds-.logs-elasticsearch.deprecation-default-2026.11.15-000015"
+   ],
+   "data_streams": [
+    ".logs-elasticsearch.deprecation-default"
+   ],
+   "composable_templates": [
+    ".deprecation-indexing-template-9",
+    ".deprecation-indexing-template"
+   ]
+  }
+ },
+ ".fleet-actions-results-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.724Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "300gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for fleet action results indices",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ ".fleet-file-fromhost-data-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.724Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "7d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "policy for fleet uploaded files",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".fleet-fileds-fromhost-data"
+   ]
+  }
+ },
+ ".fleet-file-fromhost-meta-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.724Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "policy for fleet uploaded file metadata",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".fleet-fileds-fromhost-meta"
+   ]
+  }
+ },
+ ".fleet-file-tohost-data-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.724Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "24d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "policy for fleet deliverable files",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".fleet-fileds-tohost-data"
+   ]
+  }
+ },
+ ".fleet-file-tohost-meta-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.724Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "policy for fleet deliverable file metadata",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".fleet-fileds-tohost-meta"
+   ]
+  }
+ },
+ ".monitoring-8-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.717Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "3d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "0ms",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "3d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "defaults": {
+     "delete_min_age": "Using value of [3d] based on the monitoring plugin default"
+    },
+    "description": "Index lifecycle policy generated for [monitoring-*-8] data streams"
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".monitoring-beats-mb",
+    ".monitoring-es-mb",
+    ".monitoring-ent-search-mb",
+    ".monitoring-kibana-mb",
+    ".monitoring-logstash-mb"
+   ]
+  }
+ },
+ ".preview.alerts-security.alerts-policy": {
+  "version": 6,
+  "modified_date": "2026-11-18T06:57:19.259Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "1d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "180-days-default": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.719Z",
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot, warm, and cold phases with a retention of 180 days",
+    "managed": true
+   },
+   "deprecated": true
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "180-days@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.722Z",
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot, warm, and cold phases with a retention of 180 days",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "30-days-default": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.719Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "30d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot and warm phases with a retention of 30 days",
+    "managed": true
+   },
+   "deprecated": true
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "30-days@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.722Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "30d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot and warm phases with a retention of 30 days",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "365-days-default": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.719Z",
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot, warm, and cold phases with a retention of 365 days",
+    "managed": true
+   },
+   "deprecated": true
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "365-days@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.722Z",
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot, warm, and cold phases with a retention of 365 days",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "7-days-default": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.721Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "7d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot and warm phases with a retention of 7 days",
+    "managed": true
+   },
+   "deprecated": true
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "7-days@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.722Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "7d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot and warm phases with a retention of 7 days",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "90-days-default": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.720Z",
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot, warm, and cold phases with a retention of 90 days",
+    "managed": true
+   },
+   "deprecated": true
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "90-days@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.722Z",
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "built-in ILM policy using the hot, warm, and cold phases with a retention of 90 days",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "app-long": {
+  "version": 24,
+  "modified_date": "2026-11-18T06:56:03.124Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2h",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "All logs-app-* streams except tracedrequests (2026-11-17): rollover 7d/10 GB on hot, warm (HDD) after 2h and force-merged to 1 segment, deleted after 90 days (same retention as Elastic Cloud)."
+   }
+  },
+  "in_use_by": {
+   "indices": [
+    ".ds-logs-app-deadletters-hist-2026.11.09-000385",
+    ".ds-logs-app-unknown-2026.11.17-000057",
+    ".ds-logs-app-audit-hist-2026.08.24-000014",
+    ".ds-logs-app-sdkerrors-hist-2026.08.13-000392",
+    ".ds-logs-app-failures-hist-2026.10.26-000393",
+    ".ds-logs-app-audit-hist-2026.09.21-000022",
+    ".ds-logs-app-deadletters-2026.09.13-000023",
+    ".ds-logs-app-audit-hist-2026.09.28-000025",
+    ".ds-logs-app-reporting-hist-2026.11.14-000533",
+    ".ds-logs-app-sdkerrors-hist-2026.09.17-000407",
+    ".ds-logs-app-audit-2026.11.17-000012",
+    ".ds-logs-app-failures-hist-2026.09.24-000381",
+    ".ds-logs-app-deadletters-hist-2026.09.28-000367",
+    ".ds-logs-app-deadletters-hist-2026.11.02-000382",
+    ".ds-logs-app-failures-2026.10.07-000026",
+    ".ds-logs-app-failures-hist-2026.11.02-000396",
+    ".ds-logs-app-audit-hist-2026.10.05-000028",
+    ".ds-logs-app-deadletters-hist-2026.10.05-000370",
+    ".ds-logs-app-failures-hist-2026.10.02-000384",
+    ".ds-logs-app-sdkerrors-hist-2026.09.24-000410",
+    ".ds-logs-app-failures-hist-2026.11.09-000399",
+    ".ds-logs-app-accesslogs-2026.11.17-000284",
+    ".ds-logs-app-reporting-2026.11.17-000237",
+    ".ds-logs-app-sdkerrors-hist-2026.10.29-000426",
+    ".ds-logs-app-accesslogs-hist-2026.11.14-001563",
+    ".ds-logs-app-failures-hist-2026.09.17-000378",
+    ".ds-logs-app-audit-hist-2026.10.26-000037",
+    ".ds-logs-app-audit-hist-2026.11.16-000046",
+    ".ds-logs-app-deadletters-hist-2026.10.26-000379",
+    ".ds-logs-app-reporting-2026.11.17-000236",
+    ".ds-logs-app-sdkerrors-hist-2026.09.10-000404",
+    ".ds-logs-app-audit-hist-2026.11.09-000043",
+    ".ds-logs-app-audit-hist-2026.10.19-000034",
+    ".ds-logs-app-sdkerrors-hist-2026.09.03-000401",
+    ".ds-logs-app-sdkerrors-hist-2026.08.20-000395",
+    ".ds-logs-app-audit-hist-2026.09.14-000020",
+    ".ds-logs-app-sdkerrors-hist-2026.08.27-000398",
+    ".ds-logs-app-accesslogs-hist-2026.11.16-001571",
+    ".ds-logs-app-clienterrors-2026.11.17-000062",
+    ".ds-logs-app-diagnostics-2026.11.17-000048",
+    ".ds-logs-app-deadletters-hist-2026.10.19-000376",
+    ".ds-logs-app-audit-hist-2026.08.31-000016",
+    ".ds-logs-app-failures-2026.11.17-000032",
+    ".ds-logs-app-accesslogs-hist-2026.11.17-001575",
+    ".ds-logs-app-deadletters-hist-2026.10.12-000373",
+    ".ds-logs-app-sdkerrors-hist-2026.10.08-000416",
+    ".ds-logs-app-servererrors-2026.11.17-000046",
+    ".ds-logs-app-deadletters-2026.11.17-000026",
+    ".ds-logs-app-diagnostics-2026.10.07-000042",
+    ".ds-logs-app-audit-2026.10.05-000006",
+    ".ds-logs-app-reporting-2026.11.18-000240",
+    ".ds-logs-app-audit-hist-2026.08.17-000012",
+    ".ds-logs-app-sdkerrors-hist-2026.10.01-000413",
+    ".ds-logs-app-servererrors-2026.10.10-000040",
+    ".ds-logs-app-failures-hist-2026.10.09-000387",
+    ".ds-logs-app-failures-hist-2026.09.10-000375",
+    ".ds-logs-app-sdkerrors-hist-2026.11.05-000429",
+    ".ds-logs-app-sdkerrors-hist-2026.10.15-000419",
+    ".ds-logs-app-accesslogs-hist-2026.11.15-001567",
+    ".ds-logs-app-accesslogs-2026.11.18-000290",
+    ".ds-logs-app-sdkerrors-hist-2026.10.22-000422",
+    ".ds-logs-app-sdkerrors-hist-2026.11.12-000432",
+    ".ds-logs-app-audit-hist-2026.09.07-000018",
+    ".ds-logs-app-sdkerrors-2026.11.17-000028",
+    ".ds-logs-app-sdkerrors-2026.11.17-000029",
+    ".ds-logs-app-audit-hist-2026.11.02-000040",
+    ".ds-logs-app-failures-hist-2026.10.16-000390",
+    ".ds-logs-app-audit-hist-2026.10.12-000031"
+   ],
+   "data_streams": [
+    "logs-app-audit",
+    "logs-app-clienterrors",
+    "logs-app-accesslogs",
+    "logs-app-deadletters",
+    "logs-app-reporting",
+    "logs-app-diagnostics",
+    "logs-app-failures",
+    "logs-app-unknown",
+    "logs-app-sdkerrors",
+    "logs-app-servererrors"
+   ],
+   "composable_templates": [
+    "logs-app",
+    "logs-accesslogs",
+    "logs-deadletters"
+   ]
+  }
+ },
+ "app-short": {
+  "version": 24,
+  "modified_date": "2026-11-17T18:07:30.113Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "7d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "1h",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1d",
+       "max_primary_shard_size": "30gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "logs-app-tracedrequests on the Robot nodes (2026-11-17): write index on hot (NVMe), moved to warm (HDD) 1 hour after rollover and force-merged there to 1 segment, deleted 7 days after rollover."
+   }
+  },
+  "in_use_by": {
+   "indices": [
+    ".ds-logs-app-tracedrequests-2026.11.18-001302",
+    ".ds-logs-app-tracedrequests-2026.11.15-001279",
+    ".ds-logs-app-tracedrequests-2026.11.15-001275",
+    ".ds-logs-app-tracedrequests-2026.11.17-001301",
+    ".ds-logs-app-tracedrequests-2026.11.17-001300",
+    ".ds-logs-app-tracedrequests-2026.11.17-001299",
+    ".ds-logs-app-tracedrequests-2026.11.15-001277",
+    ".ds-logs-app-tracedrequests-2026.11.16-001288",
+    ".ds-logs-app-tracedrequests-2026.11.16-001285",
+    ".ds-logs-app-tracedrequests-2026.11.17-001298",
+    ".ds-logs-app-tracedrequests-2026.11.17-001296",
+    ".ds-logs-app-tracedrequests-2026.11.16-001283",
+    ".ds-logs-app-tracedrequests-2026.11.17-001294",
+    ".ds-logs-app-tracedrequests-2026.11.16-001292",
+    ".ds-logs-app-tracedrequests-2026.11.15-001281",
+    ".ds-logs-app-tracedrequests-2026.11.16-001290"
+   ],
+   "data_streams": [
+    "logs-app-tracedrequests"
+   ],
+   "composable_templates": [
+    "logs-tracedrequests"
+   ]
+  }
+ },
+ "entities_v1_history_ilm_policy": {
+  "version": 8,
+  "modified_date": "2026-11-18T06:57:16.301Z",
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "365d",
+     "actions": {}
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {}
+    }
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "ilm-history-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.723Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the ILM history indices",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "kibana-reporting": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:34.319Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {}
+    }
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".kibana-reporting"
+   ]
+  }
+ },
+ "logs": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.720Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the logs index template installed by x-pack",
+    "managed": true
+   },
+   "deprecated": true
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "logs-otel@template",
+    "logs-elasticsearch.querylog@template",
+    "logs"
+   ]
+  }
+ },
+ "logs-apm.app_logs-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.725Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "10d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "logs-apm.app@template"
+   ]
+  }
+ },
+ "logs-apm.error_logs-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.725Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "10d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "logs-apm.error@template"
+   ]
+  }
+ },
+ "logs-endpoint.collection-diagnostic": {
+  "version": 1,
+  "modified_date": "2026-08-25T12:19:42.471Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "10m",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_docs": 10000,
+       "max_size": "1gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "package": {
+     "name": "endpoint"
+    },
+    "managed_by": "fleet",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".logs-endpoint.diagnostic.collection"
+   ]
+  }
+ },
+ "logs@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.721Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the logs index template installed by x-pack",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "logs-endpoint.events.process",
+    ".logs-endpoint.action.responses",
+    "logs-endpoint.events.library",
+    ".logs-endpoint.heartbeat",
+    ".logs-endpoint.actions",
+    "logs-endpoint.events.device",
+    "logs-endpoint.events.api",
+    "logs-endpoint.events.security",
+    "logs-endpoint.events.registry",
+    "logs-endpoint.alerts",
+    "logs-endpoint.events.network",
+    "logs-endpoint.events.file"
+   ]
+  }
+ },
+ "metrics": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.719Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the metrics index template installed by x-pack",
+    "managed": true
+   },
+   "deprecated": true
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-service_summary.60m.otel@template",
+    "metrics-otel@template",
+    "metrics-service_destination.10m.otel@template",
+    "metrics-service_destination.1m.otel@template",
+    "metrics-service_transaction.10m.otel@template",
+    "metrics-prometheus@template",
+    "metrics-transaction.10m.otel@template",
+    "metrics-service_summary.10m.otel@template",
+    "metrics-service_destination.60m.otel@template",
+    "metrics-transaction.60m.otel@template",
+    "metrics-transaction.1m.otel@template",
+    "metrics-service_transaction.1m.otel@template",
+    "metrics-service_summary.1m.otel@template",
+    "metrics",
+    "metrics-service_transaction.60m.otel@template"
+   ]
+  }
+ },
+ "metrics-apm.app_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.726Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.app@template"
+   ]
+  }
+ },
+ "metrics-apm.internal_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.725Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.internal@template"
+   ]
+  }
+ },
+ "metrics-apm.service_destination_10m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.725Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_destination.10m@template"
+   ]
+  }
+ },
+ "metrics-apm.service_destination_1m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.725Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_destination.1m@template"
+   ]
+  }
+ },
+ "metrics-apm.service_destination_60m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.726Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "390d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_destination.60m@template"
+   ]
+  }
+ },
+ "metrics-apm.service_summary_10m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.727Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_summary.10m@template"
+   ]
+  }
+ },
+ "metrics-apm.service_summary_1m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.727Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_summary.1m@template"
+   ]
+  }
+ },
+ "metrics-apm.service_summary_60m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.728Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "390d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_summary.60m@template"
+   ]
+  }
+ },
+ "metrics-apm.service_transaction_10m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.728Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_transaction.10m@template"
+   ]
+  }
+ },
+ "metrics-apm.service_transaction_1m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.728Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_transaction.1m@template"
+   ]
+  }
+ },
+ "metrics-apm.service_transaction_60m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.727Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "390d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.service_transaction.60m@template"
+   ]
+  }
+ },
+ "metrics-apm.transaction_10m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.727Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.transaction.10m@template"
+   ]
+  }
+ },
+ "metrics-apm.transaction_1m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.728Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.transaction.1m@template"
+   ]
+  }
+ },
+ "metrics-apm.transaction_60m_metrics-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.728Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "390d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-apm.transaction.60m@template"
+   ]
+  }
+ },
+ "metrics@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.721Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the metrics index template installed by x-pack",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "metrics-endpoint.metadata",
+    "metrics-endpoint.policy",
+    "metrics-endpoint.metrics"
+   ]
+  }
+ },
+ "ml-size-based-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.718Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for machine learning state and stats indices",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".ml-stats"
+   ]
+  }
+ },
+ "slm-history-ilm-policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.723Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the SLM history indices",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "synthetics": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.720Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the synthetics index template installed by x-pack",
+    "managed": true
+   },
+   "deprecated": true
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "synthetics"
+   ]
+  }
+ },
+ "synthetics-synthetics.browser-default_policy": {
+  "version": 1,
+  "modified_date": "2026-08-25T12:19:42.357Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "package": {
+     "name": "synthetics"
+    },
+    "managed_by": "fleet",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "synthetics-browser"
+   ]
+  }
+ },
+ "synthetics-synthetics.browser_network-default_policy": {
+  "version": 1,
+  "modified_date": "2026-08-25T12:19:42.357Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "14d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "package": {
+     "name": "synthetics"
+    },
+    "managed_by": "fleet",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "synthetics-browser.network"
+   ]
+  }
+ },
+ "synthetics-synthetics.browser_screenshot-default_policy": {
+  "version": 1,
+  "modified_date": "2026-08-25T12:19:42.357Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "14d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "package": {
+     "name": "synthetics"
+    },
+    "managed_by": "fleet",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "synthetics-browser.screenshot"
+   ]
+  }
+ },
+ "synthetics-synthetics.http-default_policy": {
+  "version": 1,
+  "modified_date": "2026-08-25T12:19:42.358Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "package": {
+     "name": "synthetics"
+    },
+    "managed_by": "fleet",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "synthetics-http"
+   ]
+  }
+ },
+ "synthetics-synthetics.icmp-default_policy": {
+  "version": 1,
+  "modified_date": "2026-08-25T12:19:42.357Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "package": {
+     "name": "synthetics"
+    },
+    "managed_by": "fleet",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "synthetics-icmp"
+   ]
+  }
+ },
+ "synthetics-synthetics.tcp-default_policy": {
+  "version": 1,
+  "modified_date": "2026-08-25T12:19:42.356Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "package": {
+     "name": "synthetics"
+    },
+    "managed_by": "fleet",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "synthetics-tcp"
+   ]
+  }
+ },
+ "synthetics@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.723Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the synthetics index template installed by x-pack",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": []
+  }
+ },
+ "traces-apm.rum_traces-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.726Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "traces-apm.rum@template"
+   ]
+  }
+ },
+ "traces-apm.sampled_traces-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.727Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "1h",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1h"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "traces-apm.sampled@template"
+   ]
+  }
+ },
+ "traces-apm.traces-default_policy": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.726Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "10d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "Default ILM policy for APM managed datastreams",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "traces-apm@template"
+   ]
+  }
+ },
+ "traces@lifecycle": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.721Z",
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the traces index template installed by x-pack",
+    "managed": true
+   },
+   "deprecated": false
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    "traces-otel@template"
+   ]
+  }
+ },
+ "watch-history-ilm-policy-16": {
+  "version": 1,
+  "modified_date": "2026-03-20T08:06:13.723Z",
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "4d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "3d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   },
+   "_meta": {
+    "description": "default policy for the watcher history indices",
+    "managed": true
+   }
+  },
+  "in_use_by": {
+   "indices": [],
+   "data_streams": [],
+   "composable_templates": [
+    ".watch-history-17",
+    ".watch-history-18"
+   ]
+  }
+ }
+}

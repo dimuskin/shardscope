@@ -1,0 +1,11 @@
+{
+ "capturedAt": 1795007002504,
+ "source": "a real 7-node ECK cluster, names anonymized",
+ "mockGrowth": {
+  "_comment": "docs/s added to these indices in mock mode",
+  ".ds-logs-app-reporting-hist-2026.11.07-000530": 1990,
+  ".ds-logs-app-tracedrequests-2026.11.18-001302": 1500,
+  ".ds-logs-app-accesslogs-2026.11.18-000290": 740,
+  ".ds-logs-app-reporting-2026.11.18-000240": 480
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "indices": {
+  ".ds-logs-app-reporting-hist-2026.11.14-000533": {
+   "primaries": {
+    "docs": {
+     "count": 75556054,
+     "deleted": 0,
+     "total_size_in_bytes": 68952569702
+    },
+    "shard_stats": {
+     "total_count": 1
+    },
+    "store": {
+     "size_in_bytes": 68952570100,
+     "total_data_set_size_in_bytes": 68952570100,
+     "reserved_in_bytes": 0
+    },
+    "indexing": {
+     "index_total": 75556054,
+     "index_time_in_millis": 24370453,
+     "index_current": 0,
+     "index_failed": 130001,
+     "index_failed_due_to_version_conflict": 130001,
+     "delete_total": 0,
+     "delete_time_in_millis": 0,
+     "delete_current": 0,
+     "noop_update_total": 0,
+     "is_throttled": false,
+     "throttle_time_in_millis": 0,
+     "write_load": 0.3719587053696326,
+     "recent_write_load": 8.055045628258202e-52,
+     "peak_write_load": 2.8396786676697054
+    },
+    "get": {
+     "total": 0,
+     "time_in_millis": 0,
+     "exists_total": 0,
+     "exists_time_in_millis": 0,
+     "missing_total": 0,
+     "missing_time_in_millis": 0,
+     "current": 0
+    },
+    "search": {
+     "open_contexts": 0,
+     "query_total": 569,
+     "query_time_in_millis": 193994,
+     "query_current": 0,
+     "query_failure": 1,
+     "fetch_total": 537,
+     "fetch_time_in_millis": 99667,
+     "fetch_current": 0,
+     "fetch_failure": 0,
+     "scroll_total": 0,
+     "scroll_time_in_millis": 0,
+     "scroll_current": 0,
+     "suggest_total": 0,
+     "suggest_time_in_millis": 0,
+     "suggest_current": 0,
+     "recent_search_load": 1.4205470207069336e-33
+    },
+    "merges": {
+     "current": 0,
+     "current_docs": 0,
+     "current_size_in_bytes": 0,
+     "total": 89,
+     "total_time_in_millis": 18537760,
+     "total_docs": 250569870,
+     "total_size_in_bytes": 238696202662,
+     "total_stopped_time_in_millis": 0,
+     "total_throttled_time_in_millis": 2585148,
+     "total_auto_throttle_in_bytes": 24239601
+    },
+    "refresh": {
+     "total": 753,
+     "total_time_in_millis": 631420,
+     "external_total": 482,
+     "external_total_time_in_millis": 559401,
+     "listeners": 0
+    },
+    "flush": {
+     "total": 258,
+     "periodic": 258,
+     "total_time_in_millis": 5140501,
+     "total_time_excluding_waiting_on_lock_in_millis": 5143466
+    },
+    "warmer": {
+     "current": 0,
+     "total": 476,
+     "total_time_in_millis": 28
+    },
+    "query_cache": {
+     "memory_size_in_bytes": 26,
+     "total_count": 2122,
+     "hit_count": 24,
+     "miss_count": 2098,
+     "cache_size": 0,
+     "cache_count": 8,
+     "evictions": 8
+    },
+    "fielddata": {
+     "memory_size_in_bytes": 0,
+     "evictions": 0,
+     "global_ordinals": {
+      "build_time_in_millis": 0
+     }
+    },
+    "completion": {
+     "size_in_bytes": 0
+    },
+    "segments": {
+     "count": 1,
+     "memory_in_bytes": 0,
+     "terms_memory_in_bytes": 0,
+     "stored_fields_memory_in_bytes": 0,
+     "term_vectors_memory_in_bytes": 0,
+     "norms_memory_in_bytes": 0,
+     "points_memory_in_bytes": 0,
+     "doc_values_memory_in_bytes": 0,
+     "index_writer_memory_in_bytes": 0,
+     "version_map_memory_in_bytes": 0,
+     "fixed_bit_set_memory_in_bytes": 0,
+     "max_unsafe_auto_id_timestamp": -1,
+     "file_sizes": {}
+    },
+    "translog": {
+     "operations": 0,
+     "size_in_bytes": 55,
+     "uncommitted_operations": 0,
+     "uncommitted_size_in_bytes": 55,
+     "earliest_last_modified_age": 50416054
+    },
+    "request_cache": {
+     "memory_size_in_bytes": 0,
+     "evictions": 0,
+     "hit_count": 50,
+     "miss_count": 44
+    },
+    "recovery": {
+     "current_as_source": 0,
+     "current_as_source_queued": 0,
+     "current_as_target": 0,
+     "current_as_target_queued": 0,
+     "current_from_store": 0,
+     "current_from_store_queued": 0,
+     "throttle_time_in_millis": 0
+    },
+    "bulk": {
+     "total_operations": 37854,
+     "total_time_in_millis": 24537862,
+     "total_size_in_bytes": 118493736014,
+     "avg_time_in_millis": 148,
+     "avg_size_in_bytes": 3065907
+    },
+    "dense_vector": {
+     "value_count": 0,
+     "off_heap": {
+      "total_size_bytes": 0,
+      "total_veb_size_bytes": 0,
+      "total_vec_size_bytes": 0,
+      "total_veq_size_bytes": 0,
+      "total_vex_size_bytes": 0,
+      "total_cenivf_size_bytes": 0,
+      "total_clivf_size_bytes": 0
+     }
+    },
+    "sparse_vector": {
+     "value_count": 0
+    }
+   },
+   "total": {
+    "docs": {
+     "count": 151112108,
+     "deleted": 0,
+     "total_size_in_bytes": 137213704925
+    },
+    "shard_stats": {
+     "total_count": 2
+    },
+    "store": {
+     "size_in_bytes": 137213705721,
+     "total_data_set_size_in_bytes": 137213705721,
+     "reserved_in_bytes": 0
+    },
+    "indexing": {
+     "index_total": 151112108,
+     "index_time_in_millis": 29683569,
+     "index_current": 0,
+     "index_failed": 130001,
+     "index_failed_due_to_version_conflict": 130001,
+     "delete_total": 0,
+     "delete_time_in_millis": 0,
+     "delete_current": 0,
+     "noop_update_total": 0,
+     "is_throttled": false,
+     "throttle_time_in_millis": 0,
+     "write_load": 0.22652813953468018,
+     "recent_write_load": 5.2844292741011495e-52,
+     "peak_write_load": 1.8622904620108964
+    },
+    "get": {
+     "total": 0,
+     "time_in_millis": 0,
+     "exists_total": 0,
+     "exists_time_in_millis": 0,
+     "missing_total": 0,
+     "missing_time_in_millis": 0,
+     "current": 0
+    },
+    "search": {
+     "open_contexts": 0,
+     "query_total": 597,
+     "query_time_in_millis": 304257,
+     "query_current": 0,
+     "query_failure": 1,
+     "fetch_total": 559,
+     "fetch_time_in_millis": 196124,
+     "fetch_current": 0,
+     "fetch_failure": 0,
+     "scroll_total": 0,
+     "scroll_time_in_millis": 0,
+     "scroll_current": 0,
+     "suggest_total": 0,
+     "suggest_time_in_millis": 0,
+     "suggest_current": 0,
+     "recent_search_load": 2.1450769049129692e-33
+    },
+    "merges": {
+     "current": 0,
+     "current_docs": 0,
+     "current_size_in_bytes": 0,
+     "total": 153,
+     "total_time_in_millis": 38567616,
+     "total_docs": 467237534,
+     "total_size_in_bytes": 443750215794,
+     "total_stopped_time_in_millis": 0,
+     "total_throttled_time_in_millis": 11440868,
+     "total_auto_throttle_in_bytes": 29482481
+    },
+    "refresh": {
+     "total": 1508,
+     "total_time_in_millis": 1288361,
+     "external_total": 968,
+     "external_total_time_in_millis": 1169315,
+     "listeners": 0
+    },
+    "flush": {
+     "total": 511,
+     "periodic": 511,
+     "total_time_in_millis": 6870691,
+     "total_time_excluding_waiting_on_lock_in_millis": 7085041
+    },
+    "warmer": {
+     "current": 0,
+     "total": 956,
+     "total_time_in_millis": 53
+    },
+    "query_cache": {
+     "memory_size_in_bytes": 26,
+     "total_count": 2750,
+     "hit_count": 24,
+     "miss_count": 2726,
+     "cache_size": 0,
+     "cache_count": 8,
+     "evictions": 8
+    },
+    "fielddata": {
+     "memory_size_in_bytes": 0,
+     "evictions": 0,
+     "global_ordinals": {
+      "build_time_in_millis": 0
+     }
+    },
+    "completion": {
+     "size_in_bytes": 0
+    },
+    "segments": {
+     "count": 2,
+     "memory_in_bytes": 0,
+     "terms_memory_in_bytes": 0,
+     "stored_fields_memory_in_bytes": 0,
+     "term_vectors_memory_in_bytes": 0,
+     "norms_memory_in_bytes": 0,
+     "points_memory_in_bytes": 0,
+     "doc_values_memory_in_bytes": 0,
+     "index_writer_memory_in_bytes": 0,
+     "version_map_memory_in_bytes": 0,
+     "fixed_bit_set_memory_in_bytes": 0,
+     "max_unsafe_auto_id_timestamp": -1,
+     "file_sizes": {}
+    },
+    "translog": {
+     "operations": 0,
+     "size_in_bytes": 110,
+     "uncommitted_operations": 0,
+     "uncommitted_size_in_bytes": 110,
+     "earliest_last_modified_age": 50415603
+    },
+    "request_cache": {
+     "memory_size_in_bytes": 0,
+     "evictions": 0,
+     "hit_count": 53,
+     "miss_count": 52
+    },
+    "recovery": {
+     "current_as_source": 0,
+     "current_as_source_queued": 0,
+     "current_as_target": 0,
+     "current_as_target_queued": 0,
+     "current_from_store": 0,
+     "current_from_store_queued": 0,
+     "throttle_time_in_millis": 0
+    },
+    "bulk": {
+     "total_operations": 75708,
+     "total_time_in_millis": 29911657,
+     "total_size_in_bytes": 236987472028,
+     "avg_time_in_millis": 119,
+     "avg_size_in_bytes": 3065907
+    },
+    "dense_vector": {
+     "value_count": 0,
+     "off_heap": {
+      "total_size_bytes": 0,
+      "total_veb_size_bytes": 0,
+      "total_vec_size_bytes": 0,
+      "total_veq_size_bytes": 0,
+      "total_vex_size_bytes": 0,
+      "total_cenivf_size_bytes": 0,
+      "total_clivf_size_bytes": 0
+     }
+    },
+    "sparse_vector": {
+     "value_count": 0
+    }
+   }
+  }
+ }
+}

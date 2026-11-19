@@ -1,0 +1,103 @@
+{
+ "status": "green",
+ "cluster_name": "elasticsearch-cluster",
+ "indicators": {
+  "master_is_stable": {
+   "status": "green",
+   "symptom": "The cluster has a stable master node",
+   "details": {
+    "current_master": {
+     "node_id": "lvg2upwORQSx1aW9sUGXPw",
+     "name": "elasticsearch-cluster-es-master-0"
+    },
+    "recent_masters": [
+     {
+      "node_id": "lvg2upwORQSx1aW9sUGXPw",
+      "name": "elasticsearch-cluster-es-master-0"
+     }
+    ]
+   }
+  },
+  "repository_integrity": {
+   "status": "green",
+   "symptom": "No snapshot repositories configured."
+  },
+  "disk": {
+   "status": "green",
+   "symptom": "The cluster has enough available disk space.",
+   "details": {
+    "indices_with_readonly_block": 0,
+    "nodes_with_enough_disk_space": 9,
+    "nodes_with_unknown_disk_status": 0,
+    "nodes_over_high_watermark": 0,
+    "nodes_over_flood_stage_watermark": 0
+   }
+  },
+  "shards_capacity": {
+   "status": "green",
+   "symptom": "The cluster has enough room to add new shards.",
+   "details": {
+    "data": {
+     "max_shards_in_cluster": 6000
+    },
+    "frozen": {
+     "max_shards_in_cluster": 0
+    }
+   }
+  },
+  "file_settings": {
+   "status": "green",
+   "symptom": "The most recent file-based settings were applied successfully"
+  },
+  "cluster_state_encryption": {
+   "status": "green",
+   "symptom": "Cluster state encryption is not configured.",
+   "details": {
+    "encryption_required": true,
+    "state": "disabled",
+    "active_password_id": "(unset)"
+   }
+  },
+  "data_stream_lifecycle": {
+   "status": "green",
+   "symptom": "Data streams are executing their lifecycles without issues",
+   "details": {
+    "stagnating_backing_indices_count": 0,
+    "total_backing_indices_in_error": 0
+   }
+  },
+  "slm": {
+   "status": "green",
+   "symptom": "No Snapshot Lifecycle Management policies configured",
+   "details": {
+    "slm_status": "RUNNING",
+    "policies": 0
+   }
+  },
+  "shards_availability": {
+   "status": "green",
+   "symptom": "This cluster has all shards available.",
+   "details": {
+    "unassigned_primaries": 0,
+    "initializing_primaries": 0,
+    "creating_primaries": 0,
+    "restarting_primaries": 0,
+    "started_primaries": 182,
+    "unassigned_replicas": 0,
+    "initializing_replicas": 0,
+    "creating_replicas": 0,
+    "restarting_replicas": 0,
+    "started_replicas": 179
+   }
+  },
+  "ilm": {
+   "status": "green",
+   "symptom": "Index Lifecycle Management is running",
+   "details": {
+    "policies": 60,
+    "stagnating_indices": 0,
+    "ilm_status": "RUNNING"
+   }
+  }
+ }
+}

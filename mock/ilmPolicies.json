@@ -1,0 +1,1728 @@
+{
+ ".alerts-ilm-policy": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ ".deprecation-indexing-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "30d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": [
+    ".logs-elasticsearch.deprecation-default"
+   ]
+  }
+ },
+ ".fleet-actions-results-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "300gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ ".fleet-file-fromhost-data-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "7d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ ".fleet-file-fromhost-meta-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ ".fleet-file-tohost-data-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "24d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ ".fleet-file-tohost-meta-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ ".monitoring-8-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "3d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "0ms",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "3d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ ".preview.alerts-security.alerts-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "1d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "180-days-default": {
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "180-days@lifecycle": {
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "30-days-default": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "30d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "30-days@lifecycle": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "30d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "365-days-default": {
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "365-days@lifecycle": {
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "7-days-default": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "7d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "7-days@lifecycle": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "7d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "90-days-default": {
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "90-days@lifecycle": {
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "30d",
+     "actions": {}
+    },
+    "warm": {
+     "min_age": "2d",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "shrink": {
+       "number_of_shards": 1,
+       "allow_write_after_shrink": false
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    },
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "app-long": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "2h",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "10gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": [
+    "logs-app-audit",
+    "logs-app-clienterrors",
+    "logs-app-accesslogs",
+    "logs-app-deadletters",
+    "logs-app-reporting",
+    "logs-app-diagnostics",
+    "logs-app-failures",
+    "logs-app-unknown",
+    "logs-app-sdkerrors",
+    "logs-app-servererrors"
+   ]
+  }
+ },
+ "app-short": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "7d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "warm": {
+     "min_age": "1h",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1d",
+       "max_primary_shard_size": "30gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": [
+    "logs-app-tracedrequests"
+   ]
+  }
+ },
+ "entities_v1_history_ilm_policy": {
+  "policy": {
+   "phases": {
+    "cold": {
+     "min_age": "365d",
+     "actions": {}
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {}
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "ilm-history-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "kibana-reporting": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {}
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "logs": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "logs-apm.app_logs-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "10d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "logs-apm.error_logs-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "10d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "logs-endpoint.collection-diagnostic": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "10m",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_docs": 10000,
+       "max_size": "1gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "logs@lifecycle": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.app_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.internal_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_destination_10m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_destination_1m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_destination_60m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "390d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_summary_10m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_summary_1m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_summary_60m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "390d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_transaction_10m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_transaction_1m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.service_transaction_60m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "390d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.transaction_10m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "180d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "14d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.transaction_1m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "7d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics-apm.transaction_60m_metrics-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "390d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "metrics@lifecycle": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "ml-size-based-ilm-policy": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "slm-history-ilm-policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      },
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "synthetics": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "synthetics-synthetics.browser-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "synthetics-synthetics.browser_network-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "14d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "synthetics-synthetics.browser_screenshot-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "14d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "synthetics-synthetics.http-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "synthetics-synthetics.icmp-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "synthetics-synthetics.tcp-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "365d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "synthetics@lifecycle": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "traces-apm.rum_traces-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "90d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "traces-apm.sampled_traces-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "1h",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "1h"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "traces-apm.traces-default_policy": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "10d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      },
+      "set_priority": {
+       "priority": 100
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "traces@lifecycle": {
+  "policy": {
+   "phases": {
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "30d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ },
+ "watch-history-ilm-policy-16": {
+  "policy": {
+   "phases": {
+    "delete": {
+     "min_age": "4d",
+     "actions": {
+      "delete": {
+       "delete_searchable_snapshot": true
+      }
+     }
+    },
+    "hot": {
+     "min_age": "0ms",
+     "actions": {
+      "rollover": {
+       "max_age": "3d",
+       "max_primary_shard_size": "50gb"
+      }
+     }
+    }
+   }
+  },
+  "in_use_by": {
+   "data_streams": []
+  }
+ }
+}

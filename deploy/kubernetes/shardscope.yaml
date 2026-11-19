@@ -1,0 +1,105 @@
+# shardscope next to an ECK-managed cluster.
+#
+# Assumes the Elasticsearch resource is named "elasticsearch" in namespace
+# "elastic-system"; ECK then creates the service "elasticsearch-es-http" and the
+# CA secret "elasticsearch-es-http-certs-public". Adjust both names to yours.
+#
+# The pod must run in the cluster's namespace to mount ECK's CA secret
+# (ECK rotates it; secrets can't be mounted across namespaces).
+#
+# Create the read-only API key first (see README, "Read-only API key"), then:
+#
+#   kubectl -n elastic-system create secret generic shardscope-api-key \
+#     --from-literal=ES_API_KEY='<encoded>'
+#   kubectl apply -f shardscope.yaml
+#   kubectl -n elastic-system port-forward svc/shardscope 8080:80
+#
+# Single replica on purpose: rates and history live in the pod's memory.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shardscope
+  namespace: elastic-system
+  labels:
+    app.kubernetes.io/name: shardscope
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: shardscope
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: shardscope
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: shardscope
+          image: ghcr.io/dimuskin/shardscope:0.5.1
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ES_URL
+              value: https://elasticsearch-es-http.elastic-system.svc:9200
+            - name: ES_CA_FILE
+              value: /etc/es-ca/ca.crt
+            - name: ES_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: shardscope-api-key
+                  key: ES_API_KEY
+          volumeMounts:
+            - name: es-ca
+              mountPath: /etc/es-ca
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            # 503 until the first successful _cluster/health
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi
+      volumes:
+        - name: es-ca
+          secret:
+            secretName: elasticsearch-es-http-certs-public
+            items:
+              - key: ca.crt
+                path: ca.crt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shardscope
+  namespace: elastic-system
+  labels:
+    app.kubernetes.io/name: shardscope
+spec:
+  selector:
+    app.kubernetes.io/name: shardscope
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

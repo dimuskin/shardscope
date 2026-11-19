@@ -1,0 +1,34 @@
+{
+ "indices": {
+  ".ds-logs-app-reporting-hist-2026.11.14-000533": {
+   "index": ".ds-logs-app-reporting-hist-2026.11.14-000533",
+   "managed": true,
+   "policy": "app-long",
+   "index_creation_date_millis": 1794941481875,
+   "time_since_index_creation": "18.2h",
+   "lifecycle_date_millis": 1794938783163,
+   "age": "18.94h",
+   "age_in_millis": 68219468,
+   "phase": "warm",
+   "phase_time_millis": 1794974821986,
+   "action": "complete",
+   "action_time_millis": 1794979426432,
+   "step": "complete",
+   "step_time_millis": 1794979426432,
+   "phase_execution": {
+    "policy": "app-long",
+    "phase_definition": {
+     "min_age": "2h",
+     "actions": {
+      "forcemerge": {
+       "max_num_segments": 1
+      }
+     }
+    },
+    "version": 23,
+    "modified_date_in_millis": 1794973540150
+   },
+   "skip": false
+  }
+ }
+}

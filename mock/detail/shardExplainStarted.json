@@ -1,0 +1,109 @@
+{
+ "index": ".ds-logs-app-accesslogs-2026.11.18-000291",
+ "shard": 0,
+ "primary": false,
+ "current_state": "started",
+ "current_node": {
+  "id": "cURl5-QISsKfA3uuKgm8EQ",
+  "name": "elasticsearch-cluster-es-hot-zone3-0",
+  "roles": [
+   "data_content",
+   "data_hot",
+   "ingest"
+  ],
+  "weight_ranking": 1
+ },
+ "can_remain_on_current_node": "yes",
+ "can_rebalance_cluster": "yes",
+ "can_rebalance_to_other_node": "no",
+ "rebalance_explanation": "This shard is in a well-balanced location and satisfies all allocation rules so it will remain on this node. Elasticsearch cannot improve the cluster balance by moving it to another node. If you expect this shard to be rebalanced to another node, find the other node in the node-by-node explanation and address the reasons which prevent Elasticsearch from rebalancing this shard there.",
+ "node_allocation_decisions": [
+  {
+   "node_id": "C1RNECfvQQiXgVAgG5xRiQ",
+   "node_name": "elasticsearch-cluster-es-warm-zone2-0",
+   "roles": [
+    "data_warm"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 2,
+   "deciders": [
+    {
+     "decider": "data_tier",
+     "decision": "NO",
+     "explanation": "index has a preference for tiers [data_hot] and node does not meet the required [data_hot] tier"
+    }
+   ]
+  },
+  {
+   "node_id": "VpfQAIrlR2-V7YXj-tto3w",
+   "node_name": "elasticsearch-cluster-es-warm-zone2-1",
+   "roles": [
+    "data_warm"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 3,
+   "deciders": [
+    {
+     "decider": "data_tier",
+     "decision": "NO",
+     "explanation": "index has a preference for tiers [data_hot] and node does not meet the required [data_hot] tier"
+    }
+   ]
+  },
+  {
+   "node_id": "8xPsi3W_TTa9K_a1-6pfcw",
+   "node_name": "elasticsearch-cluster-es-hot-zone1-0",
+   "roles": [
+    "data_content",
+    "data_hot",
+    "ingest"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 4,
+   "deciders": [
+    {
+     "decider": "same_shard",
+     "decision": "NO",
+     "explanation": "a copy of this shard is already allocated to this node [[.ds-logs-app-accesslogs-2026.11.18-000291][0], node[8xPsi3W_TTa9K_a1-6pfcw], [P], s[STARTED], a[id=z2z-fmueT8GksbRNKt0IWA], failed_attempts[0]]"
+    },
+    {
+     "decider": "awareness",
+     "decision": "NO",
+     "explanation": "there are [2] copies of this shard and [3] values for attribute [box] ([zone1, zone2, zone3] from nodes in the cluster and [zone1, zone2, zone3] from forced awareness) so there may be at most [1] copies of this shard allocated to nodes with each value, but (including this copy) there would be [2] copies allocated to nodes with [node.attr.box: zone1]"
+    }
+   ]
+  },
+  {
+   "node_id": "2-fX5AYhSmWUUmO1l4HsHg",
+   "node_name": "elasticsearch-cluster-es-warm-zone1-0",
+   "roles": [
+    "data_warm"
+   ],
+   "node_decision": "no",
+   "weight_ranking": 5,
+   "deciders": [
+    {
+     "decider": "awareness",
+     "decision": "NO",
+     "explanation": "there are [2] copies of this shard and [3] values for attribute [box] ([zone1, zone2, zone3] from nodes in the cluster and [zone1, zone2, zone3] from forced awareness) so there may be at most [1] copies of this shard allocated to nodes with each value, but (including this copy) there would be [2] copies allocated to nodes with [node.attr.box: zone1]"
+    },
+    {
+     "decider": "data_tier",
+     "decision": "NO",
+     "explanation": "index has a preference for tiers [data_hot] and node does not meet the required [data_hot] tier"
+    }
+   ]
+  },
+  {
+   "node_id": "O4AFEZk_SDe4bfs4QspGBg",
+   "node_name": "elasticsearch-cluster-es-hot-zone3-1",
+   "roles": [
+    "data_content",
+    "data_hot",
+    "ingest"
+   ],
+   "node_decision": "worse_balance",
+   "weight_ranking": 1
+  }
+ ]
+}

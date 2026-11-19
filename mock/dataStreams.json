@@ -1,0 +1,1538 @@
+{
+ "data_streams": [
+  {
+   "name": ".alert-actions",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-.alert-actions-2026.08.25-000001",
+     "index_uuid": "trj1sjl3Sk2tNlI_qmWDlA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": false,
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 1,
+   "_meta": {
+    "description": ".alert-actions index template",
+    "userAgent": "@kbn/data-streams",
+    "previousVersions": [],
+    "version": 4,
+    "managed": true
+   },
+   "status": "GREEN",
+   "template": ".alert-actions",
+   "lifecycle": {
+    "enabled": true
+   },
+   "next_generation_managed_by": "Data stream lifecycle",
+   "prefer_ilm": false,
+   "hidden": true,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": ".edr-workflow-insights-default",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-.edr-workflow-insights-default-2026.03.20-000001",
+     "index_uuid": "PEHg7bvBSJ-7dp4gWJg7yQ",
+     "managed_by": "Unmanaged",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 1,
+   "_meta": {
+    "namespace": "default",
+    "kibana": {
+     "version": "9.3.2"
+    },
+    "managed": true
+   },
+   "status": "GREEN",
+   "template": ".edr-workflow-insights-index-template",
+   "next_generation_managed_by": "Unmanaged",
+   "prefer_ilm": true,
+   "hidden": true,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": ".kibana-event-log-ds",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.07.08-000006",
+     "index_uuid": "donfiHt4QwSwud6wPGDO8Q",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.08.25-000007",
+     "index_uuid": "geis-qBDTOSr1r_2vKDZOA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.09.01-000009",
+     "index_uuid": "m2MJa-kxQFmc-H7VNygYfQ",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.09.08-000011",
+     "index_uuid": "A6_lznsDSOm9v72ZZAI-Zw",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.09.15-000012",
+     "index_uuid": "aZ1CQOuoRV-e2DJ2gkjqqA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.09.22-000013",
+     "index_uuid": "7K9mZPvmRSKepUlM3kycNg",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.09.29-000014",
+     "index_uuid": "ONtp2MGaQ8udoSzpcwWRZw",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.10.06-000016",
+     "index_uuid": "-Zpm9DaXSZ6vdjYtn31PFA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.10.13-000017",
+     "index_uuid": "mnxyBxDUTz-Rvy9WdaVEHQ",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.10.20-000018",
+     "index_uuid": "11h8v-UJQJinmO3kqzsmnQ",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.10.27-000019",
+     "index_uuid": "scKuzsmWQDCwqYibuZflSA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.11.03-000020",
+     "index_uuid": "T8LUppWiTTW0RQ6HKIy9AA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.11.10-000021",
+     "index_uuid": "_An91zorQNi9wGoHQ8xtLQ",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.kibana-event-log-ds-2026.11.17-000022",
+     "index_uuid": "R1IaJCePSDmG7iAPraKe4Q",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 22,
+   "_meta": {
+    "description": "index template for the Kibana event log",
+    "managed": true
+   },
+   "status": "GREEN",
+   "template": ".kibana-event-log-template",
+   "lifecycle": {
+    "enabled": true,
+    "data_retention": "90d",
+    "effective_retention": "90d",
+    "retention_determined_by": "data_stream_configuration"
+   },
+   "next_generation_managed_by": "Data stream lifecycle",
+   "prefer_ilm": true,
+   "hidden": true,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": ".kibana_change_history",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-.kibana_change_history-2026.08.25-000001",
+     "index_uuid": "jE1dBEntSsu8Qnw-J6SmyA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 1,
+   "status": "GREEN",
+   "template": ".kibana_change_history",
+   "lifecycle": {
+    "enabled": true
+   },
+   "next_generation_managed_by": "Data stream lifecycle",
+   "prefer_ilm": true,
+   "hidden": true,
+   "system": true,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": ".logs-elasticsearch.deprecation-default",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-.logs-elasticsearch.deprecation-default-2026.10.16-000013",
+     "index_uuid": "sKyztcbhSH6m-EjDnDMuPw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": ".deprecation-indexing-ilm-policy",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-.logs-elasticsearch.deprecation-default-2026.11.15-000015",
+     "index_uuid": "BmPrfttsQXWNIusZ2cHHbA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": ".deprecation-indexing-ilm-policy",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 16,
+   "_meta": {
+    "description": "default template for Stack deprecation logs index template installed by x-pack",
+    "managed": true
+   },
+   "status": "GREEN",
+   "template": ".deprecation-indexing-template-9",
+   "ilm_policy": ".deprecation-indexing-ilm-policy",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": true,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": ".rule-events",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-.rule-events-2026.08.25-000001",
+     "index_uuid": "UUhlg60wSAe8YpSQgqDeTg",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": false,
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 1,
+   "_meta": {
+    "description": ".rule-events index template",
+    "userAgent": "@kbn/data-streams",
+    "previousVersions": [],
+    "version": 5,
+    "managed": true
+   },
+   "status": "GREEN",
+   "template": ".rule-events",
+   "lifecycle": {
+    "enabled": true
+   },
+   "next_generation_managed_by": "Data stream lifecycle",
+   "prefer_ilm": false,
+   "hidden": true,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": ".slo-observability.health-v3.6",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-.slo-observability.health-v3.6-2026.08.25-000001",
+     "index_uuid": "DnZYqf6mSuudiUHrAppAMg",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 1,
+   "_meta": {
+    "description": "Index template for SLO health datastream",
+    "managed_by": "observability",
+    "version": 3.6,
+    "managed": true
+   },
+   "status": "GREEN",
+   "template": ".slo-observability.health-v3.6@template",
+   "lifecycle": {
+    "enabled": true,
+    "data_retention": "7d",
+    "effective_retention": "7d",
+    "retention_determined_by": "data_stream_configuration"
+   },
+   "next_generation_managed_by": "Data stream lifecycle",
+   "prefer_ilm": true,
+   "hidden": true,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": ".workflows-events",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-.workflows-events-2026.08.25-000001",
+     "index_uuid": "luyZ0dZ5SuOzUSvtqEqW5g",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 1,
+   "_meta": {
+    "description": "Workflows events",
+    "managed": true
+   },
+   "status": "GREEN",
+   "template": ".workflows-events",
+   "lifecycle": {
+    "enabled": true,
+    "data_retention": "90d",
+    "effective_retention": "90d",
+    "retention_determined_by": "data_stream_configuration"
+   },
+   "next_generation_managed_by": "Data stream lifecycle",
+   "prefer_ilm": true,
+   "hidden": true,
+   "system": true,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "ilm-history-7",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-ilm-history-7-2026.08.15-000026",
+     "index_uuid": "j-tUSk8bTW6DqWhGDVk9QA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.08.22-000028",
+     "index_uuid": "hh5BJjA2Q-2McSt_hUV0BA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.08.29-000030",
+     "index_uuid": "ROzUCG3xT_CurrFRGpOU4A",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.09.05-000032",
+     "index_uuid": "boJgG_PpRcu5xRmcpGMG2A",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.09.12-000034",
+     "index_uuid": "U-E0sNrHSN60CrPoXHQKWw",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.09.19-000036",
+     "index_uuid": "VYzUnGU7Qcy6viyRNP7tdg",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.09.26-000038",
+     "index_uuid": "2bWKUbpFQYCEV_OjoVIADw",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.10.03-000040",
+     "index_uuid": "S-CtK0fMTT-N74s0bVXPuQ",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.10.10-000042",
+     "index_uuid": "1rayN5biS1Kc-h3osRYmsg",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.10.17-000044",
+     "index_uuid": "ytjvjc9GTl-IqIdDSe17ig",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.10.24-000046",
+     "index_uuid": "aooTFpYES0e699UYMhHdqA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.10.31-000048",
+     "index_uuid": "R0CcHj0qShSZ3-LOHLOAQQ",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.11.07-000050",
+     "index_uuid": "fuMfxVSJS7-GO8eg5gMxnA",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-ilm-history-7-2026.11.14-000052",
+     "index_uuid": "hUASfs3pToKb86CbCFR3lQ",
+     "managed_by": "Data stream lifecycle",
+     "prefer_ilm": true,
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 52,
+   "_meta": {
+    "description": "index template for ILM history indices",
+    "managed": true
+   },
+   "status": "GREEN",
+   "template": "ilm-history-7",
+   "lifecycle": {
+    "enabled": true,
+    "data_retention": "90d",
+    "effective_retention": "90d",
+    "retention_determined_by": "data_stream_configuration"
+   },
+   "next_generation_managed_by": "Data stream lifecycle",
+   "prefer_ilm": true,
+   "hidden": true,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-accesslogs",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-accesslogs-hist-2026.11.14-001563",
+     "index_uuid": "sYrO4OGHQGKYC2rk_14BVQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-accesslogs-hist-2026.11.15-001567",
+     "index_uuid": "AQpkBAlfStK_GmMo2Qiipg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-accesslogs-hist-2026.11.16-001571",
+     "index_uuid": "IYSkm02-Q7K3yCs5UrBLBw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-accesslogs-hist-2026.11.17-001575",
+     "index_uuid": "qoVM6H5LQF-B93GI93CHPQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-accesslogs-2026.11.17-000284",
+     "index_uuid": "uFRPzgAsTKm5p1MIarBvuQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-accesslogs-2026.11.18-000290",
+     "index_uuid": "lC3EIq7FQSytIRZoI1KPug",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 290,
+   "status": "GREEN",
+   "template": "logs-accesslogs",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-audit",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.08.17-000012",
+     "index_uuid": "JXL9ADZjRr-0pzhFq4VwhQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.08.24-000014",
+     "index_uuid": "PyH47hFlSIGqOJzprX5Cyg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.08.31-000016",
+     "index_uuid": "xdFBFlffSgOg8r9_ea8lFw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.09.07-000018",
+     "index_uuid": "Orwb2QOXS5G3etLd4VZ1nA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.09.14-000020",
+     "index_uuid": "ztZeHIFrQZ-72AE2_Dvckw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.09.21-000022",
+     "index_uuid": "Pj9ZzhZZSwmYX1DF0AqtPA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.09.28-000025",
+     "index_uuid": "tAid4gytQSWy6MDM0En8ww",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.10.05-000028",
+     "index_uuid": "2avxA391RZanUMVteofluA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.10.12-000031",
+     "index_uuid": "_i1T1U-lSnWcpZcZt45HJw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.10.19-000034",
+     "index_uuid": "NdLZLGH1TjawDNQ7Qg2mNw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.10.26-000037",
+     "index_uuid": "19IMWYrpQhCQsBrZtx8sig",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.11.02-000040",
+     "index_uuid": "t2mFx1mzRjOJ2oIBNUgSDQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.11.09-000043",
+     "index_uuid": "7KQLFfv4RhCn2CgRToOhtA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-hist-2026.11.16-000046",
+     "index_uuid": "ThH7i6YlSE631Xboh5JyDw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-2026.10.05-000006",
+     "index_uuid": "s5MVt5k3TWmj4D2tqt7zpw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-audit-2026.11.17-000012",
+     "index_uuid": "94mbMu0OQqaLPObfxVdwVQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 54,
+   "status": "GREEN",
+   "template": "logs-app",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-clienterrors",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-clienterrors-2026.11.17-000062",
+     "index_uuid": "aRlSe0y6SyaJYL6WmNUR6Q",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 63,
+   "status": "GREEN",
+   "template": "logs-app",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-deadletters",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-deadletters-hist-2026.09.28-000367",
+     "index_uuid": "Vw3VtS1jS1-hoeZWKPHY9Q",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-deadletters-hist-2026.10.05-000370",
+     "index_uuid": "9YWxB-_NQsSPAc5H2v1a7w",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-deadletters-hist-2026.10.12-000373",
+     "index_uuid": "3Yx5JOvpQ1SvEaEDtwCBag",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-deadletters-hist-2026.10.19-000376",
+     "index_uuid": "r7i2A7dwSiyjgBsLFJ45Iw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-deadletters-hist-2026.10.26-000379",
+     "index_uuid": "1IkSWCntTVeIasnKgwwsUA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-deadletters-hist-2026.11.02-000382",
+     "index_uuid": "aZh9KadUQXWZ1ZTtYvS_mw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-deadletters-hist-2026.11.09-000385",
+     "index_uuid": "FizQt37CTk6UbZwcWO0z_A",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-deadletters-2026.09.13-000023",
+     "index_uuid": "2FJd2bPnRheRhOUFRxgPAg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-deadletters-2026.11.17-000026",
+     "index_uuid": "K5agKxO7RJ-zGURLLxmKlw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 33,
+   "status": "GREEN",
+   "template": "logs-deadletters",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-diagnostics",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-diagnostics-2026.10.07-000042",
+     "index_uuid": "iG74d4sJQUaHLEPVamAWVQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-diagnostics-2026.11.17-000048",
+     "index_uuid": "aNwKxWsuQzqX8PUOn0ofMg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 48,
+   "status": "GREEN",
+   "template": "logs-app",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-failures",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.09.10-000375",
+     "index_uuid": "OYVqtRqTQ3yhyy5YN_PtMg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.09.17-000378",
+     "index_uuid": "OcceXqTeSIOIAQ3bHe_rfw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.09.24-000381",
+     "index_uuid": "bfBAVwzGR6aaiyxwlqJx4Q",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.10.02-000384",
+     "index_uuid": "udJ2HWmoSKWWVSqNesTOsg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.10.09-000387",
+     "index_uuid": "KpmWifHIR5m43Idc2GHSng",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.10.16-000390",
+     "index_uuid": "QZdOcVYfQmCcAeeK_chlmg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.10.26-000393",
+     "index_uuid": "9r6rzLpDRJaoSDeleDvEyw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.11.02-000396",
+     "index_uuid": "CSZ9uQV8Q_6tXnSXmBaIqg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-hist-2026.11.09-000399",
+     "index_uuid": "Xzz_GvMFS2KnZM2MLgHwuw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-2026.10.07-000026",
+     "index_uuid": "XQbhAsdZSMeF7VHvA_JBMw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-failures-2026.11.17-000032",
+     "index_uuid": "zLbx2oPpRA64SW-7v_KX-g",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 41,
+   "status": "GREEN",
+   "template": "logs-app",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-sdkerrors",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.08.13-000392",
+     "index_uuid": "cxngNRP6Th2e7JvfkL7Drw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.08.20-000395",
+     "index_uuid": "sM-v9_7mTnOzE6ajS8LH3g",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.08.27-000398",
+     "index_uuid": "TrvqOJxRTSy8WavBz-SzOw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.09.03-000401",
+     "index_uuid": "wmSbkTyIT6-jwfHb4B_TvA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.09.10-000404",
+     "index_uuid": "noqMrEHhTGCeZhJynFAWiQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.09.17-000407",
+     "index_uuid": "9wbD_DKzT8COwK6aQ9GmJQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.09.24-000410",
+     "index_uuid": "qZtcwz4ITNyQ3Qf7An9l9A",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.10.01-000413",
+     "index_uuid": "GuaspfhBR1y5e8UPTIaKQQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.10.08-000416",
+     "index_uuid": "5IIytjwnTia8SaAuShvJmA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.10.15-000419",
+     "index_uuid": "KMXm_1j_Qw28WPo2pZgOxw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.10.22-000422",
+     "index_uuid": "qBIYQwTnTba6XLzaS5_QIA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.10.29-000426",
+     "index_uuid": "B5K14NqTSpCWdlSSMvucIQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.11.05-000429",
+     "index_uuid": "FT1Fdpt1QF2SMLfmAbZKlw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-hist-2026.11.12-000432",
+     "index_uuid": "HEtGkZ1vS-GxAJOrGFi7kQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-2026.11.17-000028",
+     "index_uuid": "siOMrAHjSqaeCOona98mrg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-sdkerrors-2026.11.17-000029",
+     "index_uuid": "eLuoWUyrRj6eGEAN_Ef_uw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 44,
+   "status": "GREEN",
+   "template": "logs-app",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-reporting",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-reporting-hist-2026.11.14-000533",
+     "index_uuid": "yKa2ewyDR-ygW1grUiL4Kw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-reporting-2026.11.17-000236",
+     "index_uuid": "uNY5lbbeRcupvZ796XAy1w",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-reporting-2026.11.17-000237",
+     "index_uuid": "gertOGRITZemnQrjnkCBOQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-reporting-2026.11.18-000240",
+     "index_uuid": "AtpbukVgSO2FP9j4Z5js5A",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 240,
+   "status": "GREEN",
+   "template": "logs-app",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-servererrors",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-servererrors-2026.10.10-000040",
+     "index_uuid": "DPrtMnokT3aSDHLj0R7qtw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-servererrors-2026.11.17-000046",
+     "index_uuid": "iHLEkioURx6jgkUV3dQoQA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 46,
+   "status": "GREEN",
+   "template": "logs-app",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-tracedrequests",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.15-001275",
+     "index_uuid": "YpFh8JtjTmGU4B_BlCcnBg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.15-001277",
+     "index_uuid": "LBvM-V78QDOjPKvoaJUTZA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.15-001279",
+     "index_uuid": "sogdurwsTnuCGR-hy9KdvQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.15-001281",
+     "index_uuid": "iz9_sYQnRzKIvxgsHXRQoQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.16-001283",
+     "index_uuid": "LnOdsStiTZuQdJEGW30ulg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.16-001285",
+     "index_uuid": "orPljqgyTGeBJEXERyneZw",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.16-001288",
+     "index_uuid": "xylDVoLXSG6vDW47ivhUTQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.16-001290",
+     "index_uuid": "0hIkW-WfQ1SRBfA0rZyipA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.16-001292",
+     "index_uuid": "43ppOfKBSpm4dKPZy35WlA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.17-001294",
+     "index_uuid": "y9A0Yyd2RqmVtu_J_fgx2g",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.17-001296",
+     "index_uuid": "mno8SFoaR9-oMvrmOrKmVg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.17-001298",
+     "index_uuid": "I2zkwu6iQ7WpqfAbuPeVyQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.17-001299",
+     "index_uuid": "XtCmMv2GTIa0u8fC2wlAbg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.17-001300",
+     "index_uuid": "WGhTWUF0RX-Bw0ej1NVhbQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.17-001301",
+     "index_uuid": "pzNwodBORMqOu8AECdL5uQ",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    },
+    {
+     "index_name": ".ds-logs-app-tracedrequests-2026.11.18-001302",
+     "index_uuid": "O7G45TGRQ_egj_QIx16Skg",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-short",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 1302,
+   "status": "GREEN",
+   "template": "logs-tracedrequests",
+   "ilm_policy": "app-short",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  },
+  {
+   "name": "logs-app-unknown",
+   "timestamp_field": {
+    "name": "@timestamp"
+   },
+   "indices": [
+    {
+     "index_name": ".ds-logs-app-unknown-2026.11.17-000057",
+     "index_uuid": "b1PVt8cUTduSOD_7okCkOA",
+     "managed_by": "Index Lifecycle Management",
+     "prefer_ilm": true,
+     "ilm_policy": "app-long",
+     "index_mode": "standard"
+    }
+   ],
+   "generation": 59,
+   "status": "GREEN",
+   "template": "logs-app",
+   "ilm_policy": "app-long",
+   "next_generation_managed_by": "Index Lifecycle Management",
+   "prefer_ilm": true,
+   "hidden": false,
+   "system": false,
+   "allow_custom_routing": false,
+   "replicated": false,
+   "rollover_on_write": false,
+   "index_mode": "standard",
+   "settings": {},
+   "mappings": {},
+   "failure_store": {
+    "enabled": false,
+    "rollover_on_write": true,
+    "indices": []
+   }
+  }
+ ]
+}
