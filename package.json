@@ -7,7 +7,7 @@
     "type": "git",
     "url": "git+https://github.com/dimuskin/shardscope.git"
   },
-  "homepage": "https://github.com/dimuskin/shardscope#readme",
+  "homepage": "https://shardscope.terra.ee/",
   "bugs": "https://github.com/dimuskin/shardscope/issues",
   "keywords": [
     "elasticsearch",

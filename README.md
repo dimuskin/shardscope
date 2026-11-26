@@ -2,6 +2,7 @@
 
 [![ci](https://github.com/dimuskin/shardscope/actions/workflows/ci.yml/badge.svg)](https://github.com/dimuskin/shardscope/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/dimuskin/shardscope)](LICENSE)
+[![demo](https://img.shields.io/badge/demo-live-brightgreen)](https://shardscope.terra.ee/)
 
 **A read-only Elasticsearch cluster dashboard that goes down to the shard:** why a shard is unassigned, what keeps it from moving, and how its copies compare. Around that it covers health, nodes, indices, data streams, ingest pipelines, ILM and a capacity forecast.
 
@@ -10,7 +11,9 @@
 - **Light on the cluster.** About 27 requests and 620 KB a minute on a 400-shard cluster. However many people have the page open, ES sees one poller.
 - **Explains rather than lists.** It shows effective disk watermarks, ILM indices that stopped progressing, orphaned `.ds-` indices, processors failing silently under `ignore_failure`, and days until a tier hits its low watermark.
 
-![Overview](docs/overview.png)
+**[Live demo →](https://shardscope.terra.ee/)** on anonymized data from a real 9-node hot/warm cluster.
+
+[![Overview](docs/overview.png)](https://shardscope.terra.ee/)
 
 ## Quick start
 
