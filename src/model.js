@@ -1,6 +1,7 @@
 // Pure functions: raw ES responses (+ rates from history.js) → the JSON the
 // page renders. No I/O here, so everything is unit-testable on fixtures.
 
+import { mergeSmExplain } from './opensearch.js';
 import { buildForecast, describePolicy, summarizePolicy } from './forecast.js';
 import { buildIngest } from './ingest.js';
 import { buildNotStarted, busiestShards } from './shards.js';
@@ -9,7 +10,26 @@ const GB = 1024 ** 3;
 
 // ---------- small helpers ----------
 
-export function tierOf(roles = []) {
+// Node attributes that hold a tier where roles don't: OpenSearch, and
+// Elasticsearch before 7.10 (hot/warm "box_type" setups).
+const TIER_ATTRS = ['data', 'temp', 'box_type', 'tier', 'node_type', 'type'];
+const TIER_VALUES = new Set(['hot', 'warm', 'cold', 'frozen', 'content']);
+const TIER_ROLES = ['data_hot', 'data_warm', 'data_cold', 'data_frozen', 'data_content'];
+
+// The attribute that splits data nodes into tiers, or null when roles already
+// do (or no attribute looks like one). Every data node must carry it with a
+// tier-like value, so e.g. a zone attribute ("box: zone1") is never mistaken.
+export function tierAttribute(nodes) {
+  const data = nodes.filter((n) => (n.roles ?? []).some((r) => r.startsWith('data')));
+  if (!data.length || data.some((n) => n.roles.some((r) => TIER_ROLES.includes(r)))) return null;
+  return TIER_ATTRS.find((k) => data.every((n) => TIER_VALUES.has(String(n.attributes?.[k] ?? '').toLowerCase()))) ?? null;
+}
+
+export function tierOf(roles = [], attributes = {}, tierAttr = null) {
+  if (tierAttr && roles.some((r) => r.startsWith('data'))) {
+    const v = String(attributes?.[tierAttr] ?? '').toLowerCase();
+    if (TIER_VALUES.has(v)) return v;
+  }
   if (roles.includes('data_hot') || roles.includes('data')) return 'hot';
   if (roles.includes('data_warm')) return 'warm';
   if (roles.includes('data_cold')) return 'cold';
@@ -131,12 +151,13 @@ export function buildModel(raw, ctx) {
   }
 
   // ---- nodes ----
+  const tierAttr = tierAttribute(Object.values(statsNodes));
   const nodes = Object.entries(statsNodes).map(([id, n]) => {
     const cat = catById.get(id) ?? {};
     const total = n.fs?.total?.total_in_bytes ?? 0;
     const avail = n.fs?.total?.available_in_bytes ?? 0;
     const usedPct = total ? ((total - avail) / total) * 100 : null;
-    const tier = tierOf(n.roles);
+    const tier = tierOf(n.roles, n.attributes, tierAttr);
     const sh = shardsByNode.get(n.name) ?? { primaries: 0, replicas: 0, bytes: 0 };
     const r = nodeRates[id] ?? {};
     const avgs = nodeAverages[id] ?? {};
@@ -209,7 +230,10 @@ export function buildModel(raw, ctx) {
   // ---- data streams ----
   const dsStats = new Map((raw.dataStreamStats?.data_streams ?? []).map((d) => [d.data_stream, d]));
   const backingOf = new Map(); // index → { ds, managedBy }
+  const ilm = raw.ilm?.indices ?? {};
   const dataStreams = (raw.dataStreams?.data_streams ?? []).map((d) => {
+    // OpenSearch doesn't name the policy on the stream; its write index's ISM policy does.
+    const ilmPolicy = d.ilm_policy ?? ilm[d.indices?.at(-1)?.index_name]?.policy ?? null;
     for (const i of d.indices ?? []) backingOf.set(i.index_name, { ds: d.name, managedBy: i.managed_by ?? null, hidden: d.hidden });
     const st = dsStats.get(d.name) ?? {};
     const backing = (d.indices ?? []).map((i) => i.index_name);
@@ -218,7 +242,7 @@ export function buildModel(raw, ctx) {
       name: d.name,
       status: String(d.status ?? '').toLowerCase(),
       template: d.template ?? null,
-      ilmPolicy: d.ilm_policy ?? null,
+      ilmPolicy,
       managedBy: d.next_generation_managed_by ?? null,
       retention: d.lifecycle?.effective_retention ?? d.lifecycle?.data_retention ?? null,
       generation: d.generation ?? null,
@@ -232,13 +256,12 @@ export function buildModel(raw, ctx) {
       system: Boolean(d.system),
       failureStore: Boolean(d.failure_store?.enabled),
       backingIndices: backing,
-      policyText: d.ilm_policy && policySummaries.has(d.ilm_policy) ? describePolicy(policySummaries.get(d.ilm_policy)) : null,
+      policyText: ilmPolicy && policySummaries.has(ilmPolicy) ? describePolicy(policySummaries.get(ilmPolicy)) : null,
     };
   });
   const dsByName = new Map(dataStreams.map((d) => [d.name, d]));
 
   // ---- indices ----
-  const ilm = raw.ilm?.indices ?? {};
   const indices = (Array.isArray(raw.indices) ? raw.indices : []).map((i) => {
     const name = i.index;
     const back = backingOf.get(name);
@@ -427,12 +450,18 @@ export function buildModel(raw, ctx) {
   }
 
   const repo = raw.healthReport?.indicators?.repository_integrity;
-  const slmPolicies = raw.slm && typeof raw.slm === 'object' ? Object.entries(raw.slm) : null;
+  const slmRaw = raw.smExplain ? mergeSmExplain(structuredClone(raw.slm ?? {}), raw.smExplain) : raw.slm;
+  const slmPolicies = slmRaw && typeof slmRaw === 'object' ? Object.entries(slmRaw) : null;
   const noRepos = repo && (/no snapshot repositories/i.test(repo.symptom ?? '') || repo.details?.total_repositories === 0);
   if (noRepos) {
     issue('warning', 'No snapshot repository — no backups', 'Nothing is snapshotted; losing the cluster means losing the data. Configure a repository and an SLM policy.', { source: 'snapshots' });
   } else if (slmPolicies && slmPolicies.length === 0) {
-    issue('warning', 'No SLM policy', 'A snapshot repository exists but no snapshot lifecycle policy runs against it.', { source: 'snapshots' });
+    issue(
+      'warning',
+      'No snapshot policy',
+      raw.healthReport ? 'A snapshot repository exists but no snapshot lifecycle policy runs against it.' : 'No snapshot policy runs, so nothing is backed up automatically.',
+      { source: 'snapshots' },
+    );
   }
   const slm = (slmPolicies ?? []).map(([id, p]) => ({
     id,

@@ -4,9 +4,9 @@
 [![license](https://img.shields.io/github/license/dimuskin/shardscope)](LICENSE)
 [![demo](https://img.shields.io/badge/demo-live-brightgreen)](https://shardscope.terra.ee/)
 
-**A read-only Elasticsearch cluster dashboard that goes down to the shard:** why a shard is unassigned, what keeps it from moving, and how its copies compare. Around that it covers health, nodes, indices, data streams, ingest pipelines, ILM and a capacity forecast.
+**A read-only Elasticsearch and OpenSearch cluster dashboard that goes down to the shard:** why a shard is unassigned, what keeps it from moving, and how its copies compare. Around that it covers health, nodes, indices, data streams, ingest pipelines, ILM / ISM and a capacity forecast.
 
-- **One small container.** Node ≥ 20, no npm dependencies, no database. It talks only to the Elasticsearch REST API.
+- **One small container.** Node ≥ 20, no npm dependencies, no database. It talks only to the cluster's REST API and finds out by itself whether that is Elasticsearch or OpenSearch.
 - **Read-only by construction.** It runs on an API key that can read stats and metadata but not documents (`_search` returns 403).
 - **Light on the cluster.** About 27 requests and 620 KB a minute on a 400-shard cluster. However many people have the page open, ES sees one poller.
 - **Explains rather than lists.** It shows effective disk watermarks, ILM indices that stopped progressing, orphaned `.ds-` indices, processors failing silently under `ignore_failure`, and days until a tier hits its low watermark.
@@ -24,17 +24,25 @@ docker run --rm -p 8080:8080 -e ES_MOCK_DIR=/app/mock ghcr.io/dimuskin/shardscop
 # add -e ES_MOCK_SHARD_TROUBLE=1 to see unassigned, initializing and relocating shards
 ```
 
-Against your cluster, with a [read-only API key](#read-only-api-key):
+Against your cluster, with a read-only key ([Elasticsearch](#read-only-api-key), [OpenSearch](#read-only-access-on-opensearch)), take [`compose.yaml`](compose.yaml) and put the connection in a `.env` file next to it:
 
 ```sh
-docker run --rm -p 8080:8080   -e ES_URL=https://my-es:9200   -e ES_API_KEY=<encoded>   -v /path/to/ca.crt:/ca.crt:ro -e ES_CA_FILE=/ca.crt   ghcr.io/dimuskin/shardscope
+curl -O https://raw.githubusercontent.com/dimuskin/shardscope/main/compose.yaml
+printf 'ES_URL=https://my-cluster:9200\nES_API_KEY=<encoded>\n' > .env
+docker compose up -d
+```
+
+For a private CA, uncomment `ES_CA_FILE` and the volume in `compose.yaml`. Or as a one-off:
+
+```sh
+docker run --rm -p 8080:8080 -e ES_URL=https://my-cluster:9200 -e ES_API_KEY=<encoded> ghcr.io/dimuskin/shardscope
 ```
 
 Open http://localhost:8080.
 
 On Kubernetes next to an [ECK](https://www.elastic.co/guide/en/cloud-on-k8s/current/index.html) cluster, use [`deploy/kubernetes/shardscope.yaml`](deploy/kubernetes/shardscope.yaml). It mounts ECK's CA secret, so it runs in the cluster's namespace. It is a single replica, because the rate history lives in memory.
 
-It has been run against Elasticsearch 9.x. Every section degrades on its own if an API or a privilege is missing, and the failure is listed in the page footer.
+It has been run against Elasticsearch 9.x and OpenSearch 3.x; the product is detected from `GET /` at startup (see [OpenSearch](#opensearch)). Every section degrades on its own if an API or a privilege is missing, and the failure is listed in the page footer.
 
 | Shards: not started, with recovery progress | Shard panel: copies side by side, allocation |
 |---|---|
@@ -189,6 +197,7 @@ Elasticsearch only exposes cumulative counters (`index_total`, `query_total`, `r
 | fast, `POLL_SECONDS` (20s) | `_cluster/health`, `_nodes/stats` (with `filter_path`, incl. per-pipeline ingest counters and old gen), `_cat/nodes`, `_cat/indices`, `_stats/indexing,search` per index |
 | slow, `SLOW_POLL_SECONDS` (60s) | `_cluster/stats`, `_health_report`, `_cat/shards` (with per-copy indexing and search counters), `_data_stream`, `_data_stream/_stats`, `_ilm/explain`, `_ilm/policy`, `_ilm/status`, `_slm/policy`, `_cluster/settings` (watermarks), `_license`, plus `_cluster/allocation/explain` while shards are unassigned and `_cat/recovery?active_only=true` while shards initialize or relocate |
 | meta, `META_POLL_SECONDS` (300s) | `_ingest/pipeline`, `index.default_pipeline/final_pipeline` of all indices, `_index_template` and `_component_template` (only their pipeline settings, via `filter_path`), per-processor `_nodes/stats/ingest` **only for pipelines that have run** (~10 KB instead of ~250 KB for all built-in ones) |
+| on OpenSearch | `_plugins/_ism/explain` and `_plugins/_ism/policies` instead of `_ilm/*`; `_plugins/_sm/policies` and its `_explain` instead of `_slm/policy`; `_health_report`, `_license` and `_ilm/status` are not called |
 | on click only | node stats/info/hot threads, index settings/mapping/stats/shards/explain, allocation explain, shard-level stats and recoveries of one shard, pipeline definition + per-processor stats + usage, all ILM policies |
 
 Measured on a 9-node production cluster (179 indices, 394 shards): about 27 requests and 620 KB a minute, under 0.3 s of ES time a minute; every call answers in 1–20 ms. That is less than Metricbeat's Elasticsearch module, which polls node and index stats every 10s. Response sizes grow with the number of indices and shards; on a much bigger cluster raise `SLOW_POLL_SECONDS`. If one call fails (for example a missing privilege), only its section degrades, and the failure is listed in the page footer.
@@ -223,7 +232,47 @@ The browser fetches `/api/state` and `/api/history` every `POLL_SECONDS`, and on
 
 A restart empties the history and every cache; this is why it runs as a single replica.
 
+## OpenSearch
+
+At startup shardscope reads `version.distribution` from `GET /`. On OpenSearch it calls the OpenSearch APIs and translates their answers into the Elasticsearch shapes, so every tab works the same way. The header says *OpenSearch x.y · elected cluster manager*, and the page says ISM where it would say ILM.
+
+- **Index State Management as a lifecycle.** ISM is a state machine, ILM a fixed list of phases. Each ISM state is mapped to the phase it plays: by name first (`hot`, `warm`, `hot_logs`, …), otherwise by what it does (`rollover` → hot, `delete` → delete, `allocation` to a tier, `read_only` / `force_merge` → warm). The main path from `default_state` along the first transition becomes the policy's phases, and `min_index_age` / `min_rollover_age` become `min_age`. Retention text, the capacity forecast and the policy cards use this.
+- **Explain.** `attempt_rollover` waiting on its conditions counts as *waiting for rollover*; a failed action is an `ERROR` with ISM's cause and retry count. Index ages count from creation.
+- **Snapshot Management** policies are shown like SLM policies, with their last success or failure and next run.
+- **Roles and tiers.** `cluster_manager` counts as master. Tiers come from node roles when nodes have them; otherwise from a node attribute (`data`, `temp`, `box_type`, `tier`, `node_type` or `type`), the usual hot/warm setup on OpenSearch.
+- **Not on OpenSearch:** `_health_report` (the Health report block is left out), license, and the data stream lifecycle (DSL). Allocation explain, ingest, data streams and everything else work as on Elasticsearch.
+
+Tested on OpenSearch 3.3 without the security plugin.
+
+### Read-only access on OpenSearch
+
+With the security plugin, create a role that can read stats and metadata but not documents, and map a user (or, on 3.7+, an API token) to it:
+
+```
+PUT _plugins/_security/api/roles/shardscope_monitor
+{
+  "cluster_permissions": [
+    "cluster_monitor",
+    "cluster:admin/ingest/pipeline/get",
+    "cluster:admin/opendistro/ism/policy/get",
+    "cluster:admin/opendistro/ism/policy/search",
+    "cluster:admin/opendistro/ism/managedindex/explain",
+    "cluster:admin/opensearch/snapshot_management/policy/get",
+    "cluster:admin/opensearch/snapshot_management/policy/search",
+    "cluster:admin/opensearch/snapshot_management/policy/explain"
+  ],
+  "index_permissions": [{
+    "index_patterns": ["*"],
+    "allowed_actions": ["indices_monitor", "indices:admin/get", "indices:admin/mappings/get", "indices:monitor/settings/get", "indices:admin/data_stream/get"]
+  }]
+}
+```
+
+Use it with `ES_USERNAME` / `ES_PASSWORD`, or set `ES_API_KEY` to an OpenSearch API token (sent as `Authorization: ApiKey …`). This role has **not yet been tested on a cluster with the security plugin**. If a call is denied, the footer names it and only that section degrades; please open an issue with the missing permission.
+
 ## Read-only API key
+
+On Elasticsearch:
 
 ```
 POST /_security/api_key
@@ -261,14 +310,31 @@ ES_MOCK_DIR=mock-real npm start
 - `--scrub` replaces private IPs. Index and node names stay as they are, so `mock-real/` is gitignored.
 - In `mock/_meta.json`, `mockGrowth` makes chosen indices grow at a fixed docs/s, so the forecast has something to show.
 
+### Local test clusters
+
+`dev/` has small Docker Compose clusters (security off, port bound to localhost) and a seed script for each. It sets up a lifecycle policy, data streams, ingest pipelines (one with a failing `ignore_failure` processor) and plain indices, then keeps writing, so rates, rollovers and the forecast move:
+
+| | cluster | URL |
+|---|---|---|
+| [`dev/elasticsearch`](dev/elasticsearch) | Elasticsearch 9.5 (`ES_VERSION`): hot + master, hot, warm; ILM policy `shop-logs` | http://localhost:9202 |
+| [`dev/opensearch`](dev/opensearch) | OpenSearch 3.3 (`OPENSEARCH_VERSION`): hot + cluster manager, hot, warm by node attribute; ISM policy `shop-logs` | http://localhost:9201 |
+
+```sh
+docker compose -f dev/elasticsearch/docker-compose.yml up -d
+node dev/elasticsearch/seed.js          # keeps writing; --once only sets up
+ES_URL=http://localhost:9202 npm run dev
+```
+
+The same for `dev/opensearch` with `ES_URL=http://localhost:9201`. Indices roll over after 10 minutes and are deleted after 2 hours, so a whole lifecycle plays out in an afternoon. `docker compose -f … down -v` removes the data.
+
 Through a `kubectl port-forward`, set `ES_TLS_INSECURE=1`: the certificate is issued for the service name, not `localhost`.
 
 ## Configuration (env vars)
 
 | var | default | |
 |---|---|---|
-| `ES_URL` | `https://localhost:19200` | Elasticsearch HTTP endpoint |
-| `ES_API_KEY` | — | preferred; or `ES_USERNAME` / `ES_PASSWORD` |
+| `ES_URL` | `https://localhost:19200` | Elasticsearch or OpenSearch HTTP endpoint |
+| `ES_API_KEY` | — | preferred (Elasticsearch API key, or OpenSearch 3.7+ API token); or `ES_USERNAME` / `ES_PASSWORD` |
 | `ES_CA_FILE` | — | PEM CA for the http certificate |
 | `ES_TLS_INSECURE` | `false` | skip certificate verification (port-forward only) |
 | `ES_TIMEOUT_MS` | `10000` | |
@@ -290,4 +356,4 @@ Through a `kubectl port-forward`, set `ES_TLS_INSECURE=1`: the certificate is is
 
 ## License
 
-[Apache-2.0](LICENSE). Elasticsearch is a trademark of Elasticsearch B.V.; this project is not affiliated with Elastic.
+[Apache-2.0](LICENSE). Elasticsearch is a trademark of Elasticsearch B.V. OpenSearch is a trademark of LF Projects, LLC. This project is not affiliated with either.

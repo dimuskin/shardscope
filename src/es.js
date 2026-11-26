@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { evolveFixture } from './mock.js';
+import { adaptOpenSearch } from './opensearch.js';
 
 // Every ES call the dashboard makes, by name. The name doubles as the fixture
 // file name in mock mode (mock/<name>.json) and in scripts/capture.js.
@@ -75,6 +76,8 @@ export const ENDPOINTS = {
     'indices.*.step_info.type,indices.*.step_info.reason,indices.*.is_auto_retryable_error,' +
     'indices.*.step_time_millis,indices.*.phase_time_millis,indices.*.failed_step_retry_count',
   slm: '/_slm/policy',
+  // OpenSearch only: last run of each Snapshot Management policy.
+  smExplain: null,
   // Phases of every ILM policy → retention per data stream and the capacity forecast.
   ilmPolicies: '/_ilm/policy?filter_path=*.policy.phases,*.in_use_by.data_streams',
   settings:
@@ -111,6 +114,29 @@ export const ENDPOINTS = {
   recovery:
     '/_cat/recovery?active_only=true&format=json&bytes=b&time=ms' +
     '&h=index,shard,time,type,stage,source_node,target_node,files_percent,bytes_percent,bytes_total,translog_ops_percent',
+};
+
+// OpenSearch (a fork of Elasticsearch 7.10): same core APIs, different
+// lifecycle and snapshot plugins. `null` = the API does not exist there, so the
+// call is skipped instead of failing every cycle. Responses that need it are
+// translated into the Elasticsearch shape by opensearch.js, so the model has
+// one code path.
+export const OPENSEARCH_ENDPOINTS = {
+  healthReport: null,
+  license: null,
+  ilmStatus: null,
+  slm: '/_plugins/_sm/policies',
+  smExplain: '/_plugins/_sm/policies/*/_explain',
+  dataStreams: '/_data_stream',
+  dataStreamStats: '/_data_stream/_stats',
+  ilm: '/_plugins/_ism/explain?size=10000',
+  ilmPolicies: '/_plugins/_ism/policies?size=1000',
+};
+export const OPENSEARCH_DETAIL = {
+  indexIlm: (i) => `/_plugins/_ism/explain/${enc(i)}`,
+  ilmPolicies: () => '/_plugins/_ism/policies?size=1000',
+  // OpenSearch takes the shard only in the body (a GET with a body, still read-only).
+  shardExplain: ({ index, shard, primary }) => ({ path: '/_cluster/allocation/explain', body: { index, shard: Number(shard), primary: Boolean(primary) } }),
 };
 
 // On-demand detail calls (click-only in the UI). `kind` doubles as the mock
@@ -183,11 +209,13 @@ export function createEsClient(config) {
     headers.Authorization = `Basic ${Buffer.from(`${config.username}:${config.password}`).toString('base64')}`;
   }
 
-  function request(pathAndQuery, { text: asText = false } = {}) {
+  function request(pathAndQuery, { text: asText = false, body = null } = {}) {
+    if (typeof pathAndQuery === 'object') return request(pathAndQuery.path, { text: asText, body: pathAndQuery.body });
+    const payload = body == null ? null : JSON.stringify(body);
     return new Promise((resolve, reject) => {
       const req = transport.request(
         new URL(pathAndQuery, config.esUrl),
-        { method: 'GET', headers, agent, timeout: config.requestTimeoutMs },
+        { method: 'GET', headers: payload ? { ...headers, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) } : headers, agent, timeout: config.requestTimeoutMs },
         (res) => {
           const chunks = [];
           res.on('data', (c) => chunks.push(c));
@@ -212,13 +240,31 @@ export function createEsClient(config) {
       );
       req.on('timeout', () => req.destroy(new Error(`timeout after ${config.requestTimeoutMs}ms`)));
       req.on('error', reject);
-      req.end();
+      req.end(payload ?? undefined);
     });
   }
 
+  const product = { distribution: 'elasticsearch', version: null };
+  const os = () => product.distribution === 'opensearch';
+  const endpoint = (name) => (os() && name in OPENSEARCH_ENDPOINTS ? OPENSEARCH_ENDPOINTS[name] : ENDPOINTS[name]);
+  const detailPath = (kind) => (os() && OPENSEARCH_DETAIL[kind]) || DETAIL[kind];
+  const adapt = (name, body) => (os() ? adaptOpenSearch(name, body) : body);
+
   return {
-    get: (name, _at, arg) => request(typeof ENDPOINTS[name] === 'function' ? ENDPOINTS[name](arg ?? null) : ENDPOINTS[name]),
-    detail: (kind, arg, opts) => request(DETAIL[kind](arg), opts),
+    // GET / tells Elasticsearch from OpenSearch; called before the first cycle.
+    detect: async () => {
+      const r = await request('/');
+      product.distribution = r?.version?.distribution === 'opensearch' ? 'opensearch' : 'elasticsearch';
+      product.version = r?.version?.number ?? null;
+      return { ...product };
+    },
+    product: () => ({ ...product }),
+    supports: (name) => endpoint(name) != null,
+    get: async (name, _at, arg) => {
+      const ep = endpoint(name);
+      return adapt(name, await request(typeof ep === 'function' ? ep(arg ?? null) : ep));
+    },
+    detail: async (kind, arg, opts) => adapt(`detail.${kind}`, await request(detailPath(kind)(arg), opts)),
     describe: () => `${url.origin}${config.apiKey ? ' (api key)' : config.username ? ` (user ${config.username})` : ''}`,
     mock: false,
   };
@@ -264,6 +310,9 @@ function createMockClient(dir) {
         throw e;
       }
     },
+    detect: async () => ({ distribution: 'elasticsearch', version: null }),
+    product: () => ({ distribution: 'elasticsearch', version: null }),
+    supports: (name) => ENDPOINTS[name] != null,
     describe: () => `mock fixtures in ${dir}/`,
     mock: true,
   };

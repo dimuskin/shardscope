@@ -158,6 +158,11 @@ function favicon(status) {
   $('favicon').href = c.toDataURL();
 }
 
+// Elasticsearch or OpenSearch (detected by the server from GET /).
+const isOS = () => state.data?.product?.distribution === 'opensearch';
+const PRODUCT = () => (isOS() ? 'OpenSearch' : 'Elasticsearch');
+const LC = () => (isOS() ? 'ISM' : 'ILM');
+
 function renderHeader() {
   const d = state.data;
   const banner = $('banner');
@@ -172,7 +177,7 @@ function renderHeader() {
   $('title').textContent = c.name;
   const age = Date.now() / 1000 - d.fetchedAt;
   $('meta').replaceChildren(
-    `Elasticsearch ${c.versions.join(', ') || '?'} · elected master ${short(c.masterNode) || '—'} · updated ${fmtDur(age * 1000)} ago`,
+    `${PRODUCT()} ${c.versions.join(', ') || '?'} · elected ${isOS() ? 'cluster manager' : 'master'} ${short(c.masterNode) || '—'} · updated ${fmtDur(age * 1000)} ago`,
     d.mock ? ' · MOCK DATA' : '',
   );
   const bad = d.issues.filter((i) => i.severity !== 'info').length;
@@ -219,8 +224,9 @@ function footer(d) {
   return h(
     'p',
     { class: 'foot' },
-    `Source: ${d.source}. The dashboard server samples Elasticsearch every ${d.pollSeconds}s (shards, ILM, health report every ${d.slowPollSeconds ?? 60}s; pipelines and templates every ${d.metaPollSeconds ?? 300}s). Rates are deltas between samples; history lives in its memory and resets on restart.`,
+    `Source: ${d.source}. The dashboard server samples ${PRODUCT()} every ${d.pollSeconds}s (shards, ${LC()}${isOS() ? '' : ', health report'} every ${d.slowPollSeconds ?? 60}s; pipelines and templates every ${d.metaPollSeconds ?? 300}s). Rates are deltas between samples; history lives in its memory and resets on restart.`,
     errs.length ? h('span', {}, ' Failed calls: ', errs.map(([k, v]) => h('code', {}, `${k}: ${v} `))) : '',
+    h('span', { class: 'app-ver' }, h('a', { href: 'https://github.com/dimuskin/shardscope', target: '_blank', rel: 'noopener' }, `shardscope${d.appVersion ? ` v${d.appVersion}` : ''}`)),
   );
 }
 
@@ -304,7 +310,7 @@ function issuesSection(d, { title = 'Attention' } = {}) {
   for (const i of list) counts[i.severity]++;
   const summary = Object.entries(counts)
     .filter(([, n]) => n)
-    .map(([k, n]) => `${n} ${k}`)
+    .map(([k, n]) => `${n} ${k === 'ILM' ? LC() : k}`)
     .join(' · ');
   return h(
     'section',
@@ -665,13 +671,13 @@ function cellBar(text, frac, color) {
 
 function deletesCell(i) {
   if (i.deletesInMs != null) return i.deletesInMs <= 0 ? h('span', { class: 'tag' }, 'due') : fmtDur(i.deletesInMs);
-  if (i.orphan) return h('span', { class: 'tag warn', title: 'no data stream, no ILM — never deleted' }, 'never');
+  if (i.orphan) return h('span', { class: 'tag warn', title: `no data stream, no ${LC()} — never deleted` }, 'never');
   return h('span', { class: 'muted' }, '—');
 }
 
 function lifecycleCell(i) {
   if (i.orphan) return h('span', { class: 'tag warn', title: 'Backing index not owned by any data stream' }, 'ORPHAN');
-  if (i.ilm?.error) return h('span', { class: 'tag crit', title: i.ilm.error.reason ?? '' }, `ILM ERROR ${i.ilm.error.failedStep ?? ''}`);
+  if (i.ilm?.error) return h('span', { class: 'tag crit', title: i.ilm.error.reason ?? '' }, `${LC()} ERROR ${i.ilm.error.failedStep ?? ''}`);
   if (i.ilm) return h('span', {}, h('span', { class: 'tag' }, i.ilm.phase ?? '?'), ' ', h('span', { class: 'muted' }, `${i.ilm.policy} · ${fmtDur(i.ilm.ageMs)}`));
   if (i.managedBy === 'DSL') return h('span', { class: 'tag' }, 'DSL');
   return h('span', { class: 'muted' }, 'none');
@@ -726,7 +732,7 @@ function viewIndices(d) {
     { label: 'Size', key: 'storeBytes', r: true, title: 'incl. replicas' },
     { label: 'Largest shard', key: 'maxShardBytes', r: true },
     { label: 'Created', key: 'createdAt', r: true },
-    { label: 'Deletes in', key: 'deletesInMs', r: true, title: 'when the ILM delete phase removes it' },
+    { label: 'Deletes in', key: 'deletesInMs', r: true, title: 'when the lifecycle policy deletes it' },
   ];
   const shown = rows.slice(0, state.idxShown);
   return h(
@@ -853,7 +859,7 @@ function viewStreams(d) {
                 'td',
                 { class: 'retention' },
                 s.ilmPolicy
-                  ? h('span', {}, h('span', { class: 'tag' }, 'ILM'), ' ', s.ilmPolicy, s.policyText ? h('small', {}, s.policyText) : '')
+                  ? h('span', {}, h('span', { class: 'tag' }, LC()), ' ', s.ilmPolicy, s.policyText ? h('small', {}, s.policyText) : '')
                   : s.managedBy === 'Data stream lifecycle'
                     ? h('span', {}, h('span', { class: 'tag' }, 'DSL'), ' ', s.retention ? `keep ${s.retention}` : h('span', { class: 'tag warn' }, 'no retention'))
                     : h('span', { class: 'muted' }, s.managedBy ?? 'none'),
@@ -1721,20 +1727,21 @@ function viewLifecycle(d) {
       h(
         'div',
         { class: 'sec-head' },
-        h('h2', {}, 'Index lifecycle (ILM)'),
-        h('span', { class: 'summary' }, `ILM ${d.ilmStatus?.toLowerCase() ?? '?'} · ${managed}`),
+        h('h2', {}, isOS() ? 'Index State Management (ISM)' : 'Index lifecycle (ILM)'),
+        h('span', { class: 'summary' }, isOS() ? managed : `ILM ${d.ilmStatus?.toLowerCase() ?? '?'} · ${managed}`),
         h('span', { class: 'spacer' }),
         h('button', { class: 'link', onclick: () => openDrawer('ilm', '') }, 'All policies, stuck indices ›'),
       ),
       d.ilm.errors.length
         ? h('div', { class: 'panel', style: { marginBottom: '12px' } }, h('ul', { class: 'issues' }, d.ilm.errors.map((e) => h('li', {}, sevEl('critical'), h('span', { class: 't mono' }, e.index), h('span', { class: 'd' }, `${e.policy}/${e.phase} failed at ${e.failedStep}: ${e.reason ?? ''}`)))))
         : '',
-      phaseRows.length ? smallTable([{ label: 'ILM policy · retention' }, { label: 'Indices by current phase' }, { label: 'Indices', r: true }, { label: 'Size', r: true }], phaseRows) : h('p', { class: 'empty' }, 'No ILM-managed indices.'),
+      phaseRows.length ? smallTable([{ label: `${LC()} policy · retention` }, { label: 'Indices by current phase' }, { label: 'Indices', r: true }, { label: 'Size', r: true }], phaseRows) : h('p', { class: 'empty' }, `No ${LC()}-managed indices.`),
     ),
     h(
       'section',
-      { class: 'grid-2' },
-      h(
+      { class: isOS() ? '' : 'grid-2' },
+      // OpenSearch has no data stream lifecycle.
+      isOS() ? '' : h(
         'div',
         {},
         h('div', { class: 'sec-head' }, h('h2', {}, 'Data stream lifecycle (DSL)'), h('span', { class: 'summary' }, dsl.length ? `${dsl.length} ${dsl.length === 1 ? 'stream' : 'streams'} · no phases, only retention` : '')),
@@ -1763,7 +1770,7 @@ function viewLifecycle(d) {
                   ),
                 ),
               )
-            : h('div', { class: 'all-clear' }, statusEl('yellow', ''), d.snapshots.repoSymptom ?? 'No SLM policies configured.'),
+            : h('div', { class: 'all-clear' }, statusEl('yellow', ''), d.snapshots.repoSymptom ?? `No ${isOS() ? 'snapshot' : 'SLM'} policies configured.`),
         ),
       ),
     ),
@@ -2118,7 +2125,7 @@ function renderIndexDrawer(x) {
             live?.ilm?.stuck ? h('div', { class: 'banner warn' }, `Not progressing: ${live.ilm.stuck}`) : '',
             lc.stepInfo ? details('Step info', json(lc.stepInfo)) : '',
           )
-        : h('p', { class: 'dr-note' }, live?.orphan ? 'No ILM and no data stream: nothing will ever roll this index over or delete it.' : live?.managedBy === 'DSL' ? 'Managed by data stream lifecycle.' : 'Not managed by ILM.'),
+        : h('p', { class: 'dr-note' }, live?.orphan ? `No ${LC()} and no data stream: nothing will ever roll this index over or delete it.` : live?.managedBy === 'DSL' ? 'Managed by data stream lifecycle.' : 'Not managed by ILM.'),
     ),
     sec(
       'Shards',
@@ -2298,12 +2305,12 @@ function renderIlmDrawer(x, dr) {
     h(
       'div',
       { class: 'dr-tags' },
-      h('span', { class: `status tone-${x.status === 'RUNNING' ? 'ok' : 'critical'}` }, h('i', { class: 'dot' }), `ILM ${x.status?.toLowerCase() ?? 'unknown'}`),
+      isOS() ? h('span', { class: 'tag' }, 'ISM') : h('span', { class: `status tone-${x.status === 'RUNNING' ? 'ok' : 'critical'}` }, h('i', { class: 'dot' }), `ILM ${x.status?.toLowerCase() ?? 'unknown'}`),
       one
         ? h('button', { class: 'link', onclick: () => openDrawer('ilm', '') }, `‹ All policies (${x.policies.filter((p) => p.indexCount > 0).length} in use)`)
         : h('span', { class: 'muted' }, `${used.length} policies in use · ${unused.length} unused`),
     ),
-    selected && !one ? h('p', { class: 'empty' }, `No ILM policy named "${selected}".`) : '',
+    selected && !one ? h('p', { class: 'empty' }, `No ${LC()} policy named "${selected}".`) : '',
     problems.length
       ? sec(
           'Needs attention',
@@ -2403,7 +2410,7 @@ function renderDataStreamDrawer(x) {
         ['Backing indices', `${x.backing.length} (generation ${x.generation})`],
         ['Avg doc size', fc?.avgDocBytes ? fmtBytes(fc.avgDocBytes) : '—', false, 'on disk, incl. replicas'],
         ['Template', x.template ?? '—'],
-        ['Lifecycle', x.ilmPolicy ? `ILM ${x.ilmPolicy}` : x.managedBy === 'Data stream lifecycle' ? `DSL${x.retention ? `, keep ${x.retention}` : ', no retention'}` : 'none', !x.ilmPolicy && !x.retention],
+        ['Lifecycle', x.ilmPolicy ? `${LC()} ${x.ilmPolicy}` : x.managedBy === 'Data stream lifecycle' ? `DSL${x.retention ? `, keep ${x.retention}` : ', no retention'}` : 'none', !x.ilmPolicy && !x.retention],
         ['Newest event', x.maxTimestamp ? new Date(x.maxTimestamp).toLocaleString() : '—'],
       ]),
       x.policyText ? h('p', { class: 'dr-note' }, x.policyText) : '',
@@ -2429,7 +2436,7 @@ function renderDataStreamDrawer(x) {
     sec(
       'Backing indices',
       tbl(
-        [{ label: 'Index' }, { label: 'Tier' }, { label: 'ILM' }, { label: 'Age', r: true }, { label: 'Deleted in', r: true }, { label: 'Docs', r: true }, { label: 'Size', r: true }, { label: 'Shards', r: true }],
+        [{ label: 'Index' }, { label: 'Tier' }, { label: LC() }, { label: 'Age', r: true }, { label: 'Deleted in', r: true }, { label: 'Docs', r: true }, { label: 'Size', r: true }, { label: 'Shards', r: true }],
         [...x.backing]
           .sort((a, b) => (b.generation ?? 0) - (a.generation ?? 0))
           .map((b) =>

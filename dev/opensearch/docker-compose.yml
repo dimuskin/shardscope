@@ -1,0 +1,42 @@
+# Local 3-node OpenSearch for developing shardscope against OpenSearch:
+# two hot nodes and one warm node (tier by node attribute "temp"), security off.
+#
+#   docker compose -f dev/opensearch/docker-compose.yml up -d
+#   node dev/opensearch/seed.js            # policies, data streams, pipelines, live writes
+#   ES_URL=http://localhost:9201 npm start
+x-node: &node
+  image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-3.3.2}
+  environment: &env
+    cluster.name: os-dev
+    discovery.seed_hosts: os-hot-1,os-hot-2,os-warm-1
+    cluster.initial_cluster_manager_nodes: os-hot-1,os-hot-2,os-warm-1
+    bootstrap.memory_lock: "false"
+    OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    DISABLE_SECURITY_PLUGIN: "true"
+    DISABLE_INSTALL_DEMO_CONFIG: "true"
+  ulimits:
+    nofile: { soft: 65536, hard: 65536 }
+
+services:
+  os-hot-1:
+    <<: *node
+    container_name: os-hot-1
+    environment:
+      <<: *env
+      node.name: os-hot-1
+      node.attr.temp: hot
+    ports: ["127.0.0.1:9201:9200"]
+  os-hot-2:
+    <<: *node
+    container_name: os-hot-2
+    environment:
+      <<: *env
+      node.name: os-hot-2
+      node.attr.temp: hot
+  os-warm-1:
+    <<: *node
+    container_name: os-warm-1
+    environment:
+      <<: *env
+      node.name: os-warm-1
+      node.attr.temp: warm

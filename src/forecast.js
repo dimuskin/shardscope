@@ -52,8 +52,8 @@ export function describePolicy(sum) {
   if (sum.rollover) {
     const c = [];
     if (sum.rollover.maxAgeMs) c.push(fmtDays(sum.rollover.maxAgeMs));
-    if (sum.rollover.maxPrimaryShardBytes) c.push(`${Math.round(sum.rollover.maxPrimaryShardBytes / 1024 ** 3)} GB/shard`);
-    if (sum.rollover.maxSizeBytes) c.push(`${Math.round(sum.rollover.maxSizeBytes / 1024 ** 3)} GB`);
+    if (sum.rollover.maxPrimaryShardBytes) c.push(`${fmtSize(sum.rollover.maxPrimaryShardBytes)}/shard`);
+    if (sum.rollover.maxSizeBytes) c.push(fmtSize(sum.rollover.maxSizeBytes));
     if (sum.rollover.maxDocs) c.push(`${sum.rollover.maxDocs} docs`);
     parts.push(`rollover ${c.join(' / ') || '?'}`);
   }
@@ -61,6 +61,9 @@ export function describePolicy(sum) {
   parts.push(sum.deleteAfterMs != null ? `delete after ${fmtDays(sum.deleteAfterMs)}` : 'never deleted');
   return parts.join(' → ');
 }
+
+// 50 GB, 512 MB — whole units, as policies are written.
+const fmtSize = (b) => (b >= 1024 ** 3 ? `${+(b / 1024 ** 3).toFixed(1)} GB` : `${Math.round(b / 1024 ** 2)} MB`);
 
 export function fmtDays(ms) {
   if (ms == null) return '∞';

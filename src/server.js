@@ -20,11 +20,12 @@ const STATIC = {
 };
 
 const FAST = ['health', 'nodesStats', 'catNodes', 'indices', 'indexStats'];
-const SLOW = ['clusterStats', 'healthReport', 'shards', 'dataStreams', 'dataStreamStats', 'ilm', 'ilmPolicies', 'ilmStatus', 'slm', 'settings', 'license'];
+const SLOW = ['clusterStats', 'healthReport', 'shards', 'dataStreams', 'dataStreamStats', 'ilm', 'ilmPolicies', 'ilmStatus', 'slm', 'smExplain', 'settings', 'license'];
 // Ingest topology: definitions, templates, index → pipeline settings. Rarely changes.
 const META = ['ingestPipelines', 'pipelineUsage', 'indexTemplates', 'componentTemplates'];
 
 const config = loadConfig();
+const { version: APP_VERSION } = JSON.parse(await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8'));
 const es = createEsClient(config);
 const history = createHistory(config);
 
@@ -36,7 +37,10 @@ const fetchedAt = {};
 const errors = {};
 let lastFastAt = 0;
 
-async function fetchAll(names, at, args = {}) {
+async function fetchAll(all, at, args = {}) {
+  // Skip calls the product doesn't have (OpenSearch: no _health_report, _license, …).
+  const names = all.filter((n) => es.supports(n));
+  for (const n of all) if (!es.supports(n)) delete raw[n];
   const results = await Promise.allSettled(names.map((n) => es.get(n, at, args[n])));
   results.forEach((r, i) => {
     const name = names[i];
@@ -308,6 +312,8 @@ const server = http.createServer(async (req, res) => {
         slowFetchedAt: (fetchedAt.healthReport ?? fetchedAt.shards ?? 0) / 1000,
         serverTime: Date.now() / 1000,
         source: es.describe(),
+        product: es.product(),
+        appVersion: APP_VERSION,
         mock: es.mock,
         pollSeconds: config.pollSeconds,
         slowPollSeconds: config.slowPollSeconds,
@@ -347,13 +353,30 @@ if (es.mock) {
   for (let t = now - 90 * 60_000; t < now; t += config.pollSeconds * 1000) await fastCycle(t);
 }
 
-loop(fastCycle, config.pollSeconds);
-loop(slowCycle, config.slowPollSeconds);
-loop(metaCycle, config.metaPollSeconds);
-
 server.listen(config.port, () => {
   console.log(`shardscope on http://localhost:${config.port} — source: ${es.describe()}`);
 });
+
+// Elasticsearch or OpenSearch decides which endpoints the loops call.
+for (;;) {
+  try {
+    const p = await es.detect();
+    console.log(`[es] ${p.distribution}${p.version ? ` ${p.version}` : ''}`);
+    break;
+  } catch (err) {
+    // An HTTP error (e.g. 403) won't go away by waiting: assume Elasticsearch.
+    if (err.status) {
+      console.error(`[es] GET /: ${err.message}; assuming Elasticsearch`);
+      break;
+    }
+    console.error(`[es] GET /: ${err.message}; retrying in 5s`);
+    await new Promise((r) => setTimeout(r, 5000));
+  }
+}
+
+loop(fastCycle, config.pollSeconds);
+loop(slowCycle, config.slowPollSeconds);
+loop(metaCycle, config.metaPollSeconds);
 
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => server.close(() => process.exit(0)));
 // A bug in one request must not take the whole dashboard (and its in-memory

@@ -1,0 +1,41 @@
+# Local 3-node Elasticsearch for developing shardscope: one master+hot node,
+# one hot node, one warm node (data tier roles), security off.
+#
+#   docker compose -f dev/elasticsearch/docker-compose.yml up -d
+#   node dev/elasticsearch/seed.js         # ILM, data streams, pipelines, live writes
+#   ES_URL=http://localhost:9202 npm start
+x-node: &node
+  image: docker.elastic.co/elasticsearch/elasticsearch:${ES_VERSION:-9.5.3}
+  environment: &env
+    cluster.name: es-dev
+    discovery.seed_hosts: es-hot-1,es-hot-2,es-warm-1
+    cluster.initial_master_nodes: es-hot-1
+    xpack.security.enabled: "false"
+    xpack.ml.enabled: "false"
+    ES_JAVA_OPTS: -Xms512m -Xmx512m
+  ulimits:
+    nofile: { soft: 65536, hard: 65536 }
+
+services:
+  es-hot-1:
+    <<: *node
+    container_name: es-hot-1
+    environment:
+      <<: *env
+      node.name: es-hot-1
+      node.roles: '["master","data_hot","data_content","ingest"]'
+    ports: ["127.0.0.1:9202:9200"]
+  es-hot-2:
+    <<: *node
+    container_name: es-hot-2
+    environment:
+      <<: *env
+      node.name: es-hot-2
+      node.roles: '["data_hot","data_content","ingest"]'
+  es-warm-1:
+    <<: *node
+    container_name: es-warm-1
+    environment:
+      <<: *env
+      node.name: es-warm-1
+      node.roles: '["data_warm"]'

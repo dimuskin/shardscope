@@ -1,0 +1,18 @@
+# shardscope against your Elasticsearch or OpenSearch cluster.
+#   put ES_URL and ES_API_KEY in a .env file next to this one, then:
+#   docker compose up -d        → http://localhost:8080
+services:
+  shardscope:
+    image: ghcr.io/dimuskin/shardscope:latest
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    environment:
+      ES_URL: ${ES_URL:?set ES_URL, e.g. https://my-cluster:9200}
+      ES_API_KEY: ${ES_API_KEY:-}
+      # or basic auth:
+      # ES_USERNAME: ${ES_USERNAME:-}
+      # ES_PASSWORD: ${ES_PASSWORD:-}
+      # with a private CA, also mount it below:
+      # ES_CA_FILE: /ca.crt
+    # volumes:
+    #   - ./ca.crt:/ca.crt:ro
