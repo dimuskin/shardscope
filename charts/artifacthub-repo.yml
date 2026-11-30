@@ -1,0 +1,3 @@
+# Artifact Hub repository metadata (verified publisher). CI pushes it next to
+# the chart as oci://ghcr.io/dimuskin/charts/shardscope:artifacthub.io
+repositoryID: 5a8e8eb6-32c6-472a-8c66-93815ac89ae0

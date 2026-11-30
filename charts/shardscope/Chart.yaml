@@ -3,8 +3,8 @@ name: shardscope
 description: Read-only Elasticsearch and OpenSearch cluster dashboard that goes down to the shard
 type: application
 # Released together with the app: version == appVersion == package.json version.
-version: 0.6.1
-appVersion: "0.6.1"
+version: 0.6.2
+appVersion: "0.6.2"
 home: https://github.com/dimuskin/shardscope
 sources:
   - https://github.com/dimuskin/shardscope
@@ -21,3 +21,19 @@ maintainers:
     url: https://github.com/dimuskin
 annotations:
   artifacthub.io/license: Apache-2.0
+  artifacthub.io/category: monitoring-logging
+  artifacthub.io/operator: "false"
+  # Kept in sync with appVersion by CI (the versions check).
+  artifacthub.io/images: |
+    - name: shardscope
+      image: ghcr.io/dimuskin/shardscope:0.6.2
+  artifacthub.io/links: |
+    - name: Live demo
+      url: https://shardscope.terra.ee/
+    - name: Documentation
+      url: https://github.com/dimuskin/shardscope#readme
+    - name: Read-only API key
+      url: https://github.com/dimuskin/shardscope#read-only-api-key
+  artifacthub.io/changes: |
+    - kind: added
+      description: Artifact Hub metadata (images, links, changelog)
