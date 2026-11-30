@@ -3,7 +3,7 @@
 FROM node:22-alpine
 
 LABEL org.opencontainers.image.title="shardscope" \
-      org.opencontainers.image.description="Read-only Elasticsearch cluster dashboard that goes down to the shard" \
+      org.opencontainers.image.description="Read-only Elasticsearch and OpenSearch cluster dashboard that goes down to the shard" \
       org.opencontainers.image.source="https://github.com/dimuskin/shardscope" \
       org.opencontainers.image.licenses="Apache-2.0"
 

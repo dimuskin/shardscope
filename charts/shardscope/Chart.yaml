@@ -1,0 +1,23 @@
+apiVersion: v2
+name: shardscope
+description: Read-only Elasticsearch and OpenSearch cluster dashboard that goes down to the shard
+type: application
+# Released together with the app: version == appVersion == package.json version.
+version: 0.6.1
+appVersion: "0.6.1"
+home: https://github.com/dimuskin/shardscope
+sources:
+  - https://github.com/dimuskin/shardscope
+keywords:
+  - elasticsearch
+  - opensearch
+  - eck
+  - monitoring
+  - dashboard
+  - shards
+  - ilm
+maintainers:
+  - name: dimuskin
+    url: https://github.com/dimuskin
+annotations:
+  artifacthub.io/license: Apache-2.0

@@ -1,0 +1,27 @@
+shardscope {{ .Chart.AppVersion }} is
+{{- if .Values.cluster.mock }} serving the bundled demo data.
+{{- else }} watching {{ include "shardscope.url" . }}.
+{{- end }}
+{{- if and (not .Values.cluster.mock) (not (include "shardscope.authSecret" .)) }}
+
+WARNING: no credentials configured (auth.existingSecret, auth.apiKey or
+auth.username/password). That only works on a cluster without security.
+{{- end }}
+
+{{- if .Values.ingress.enabled }}
+
+Open:
+{{- range .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}
+{{- end }}
+{{- else }}
+
+Open it with:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "shardscope.fullname" . }} 8080:{{ .Values.service.port }}
+  http://localhost:8080
+{{- end }}
+
+The pod turns Ready after the first successful call to the cluster. If it
+stays NotReady, check: kubectl -n {{ .Release.Namespace }} logs deploy/{{ include "shardscope.fullname" . }}
+The page has no login of its own; put it behind your ingress auth if it is
+reachable from outside.

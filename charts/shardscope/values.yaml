@@ -1,0 +1,102 @@
+# Where shardscope connects. Set exactly one of: eck.name, url, or mock: true.
+cluster:
+  # An ECK-managed Elasticsearch in the release namespace: the URL and the CA
+  # secret are derived from its name (<name>-es-http, <name>-es-http-certs-public).
+  # The release must be installed in the cluster's namespace, because secrets
+  # can't be mounted across namespaces.
+  eck:
+    name: ""
+  # Any Elasticsearch or OpenSearch HTTP endpoint, e.g. https://my-cluster:9200
+  url: ""
+  # Demo mode: serve the bundled fixtures, no cluster needed.
+  mock: false
+  # Mock only: make the demo cluster yellow with unassigned/initializing/relocating shards.
+  mockShardTrouble: false
+
+# Credentials. A read-only key: see the README, "Read-only API key" and
+# "Read-only access on OpenSearch".
+auth:
+  # Use an existing secret (recommended). Keys that are present are used:
+  # ES_API_KEY, or ES_USERNAME + ES_PASSWORD.
+  existingSecret: ""
+  # Or let the chart create the secret from these values.
+  apiKey: ""
+  username: ""
+  password: ""
+
+tls:
+  # Secret with the PEM CA of the cluster's HTTP certificate. Defaults to ECK's
+  # CA secret when cluster.eck.name is set.
+  caSecret:
+    name: ""
+    key: ca.crt
+  # Skip certificate verification. Only for testing.
+  insecure: false
+
+# Extra environment, e.g. thresholds and poll intervals from the README:
+#   POLL_SECONDS: "30"
+#   HEAP_WARN_PERCENT: "80"
+env: {}
+# Full EnvVar entries, for valueFrom and the like.
+extraEnv: []
+
+image:
+  repository: ghcr.io/dimuskin/shardscope
+  # Defaults to the chart's appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+# There is no replicaCount: rates, history and caches live in the pod's memory,
+# so shardscope always runs as one replica.
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+service:
+  type: ClusterIP
+  port: 80
+  annotations: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: shardscope.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: shardscope-tls
+  #    hosts: [shardscope.example.com]
+
+resources:
+  requests:
+    cpu: 20m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 192Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+priorityClassName: ""

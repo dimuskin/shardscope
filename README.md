@@ -40,7 +40,22 @@ docker run --rm -p 8080:8080 -e ES_URL=https://my-cluster:9200 -e ES_API_KEY=<en
 
 Open http://localhost:8080.
 
-On Kubernetes next to an [ECK](https://www.elastic.co/guide/en/cloud-on-k8s/current/index.html) cluster, use [`deploy/kubernetes/shardscope.yaml`](deploy/kubernetes/shardscope.yaml). It mounts ECK's CA secret, so it runs in the cluster's namespace. It is a single replica, because the rate history lives in memory.
+### Kubernetes (Helm)
+
+Next to an [ECK](https://www.elastic.co/guide/en/cloud-on-k8s/current/index.html) cluster, install into the cluster's namespace. The URL and ECK's CA secret are derived from the Elasticsearch resource's name:
+
+```sh
+kubectl -n elastic-system create secret generic shardscope-api-key --from-literal=ES_API_KEY='<encoded>'
+helm install shardscope oci://ghcr.io/dimuskin/charts/shardscope -n elastic-system \
+  --set cluster.eck.name=elasticsearch \
+  --set auth.existingSecret=shardscope-api-key
+```
+
+Any other Elasticsearch or OpenSearch: `--set cluster.url=https://my-cluster:9200`, plus `tls.caSecret.name` for a private CA. To try it with no cluster: `--set cluster.mock=true`. Ingress, resources and extra env vars are in [`values.yaml`](charts/shardscope/values.yaml); `helm test shardscope` checks that it reached the cluster.
+
+It always runs as a single replica, because rates and history live in memory. The page has no login of its own: if it is reachable from outside, put it behind your ingress's auth.
+
+Without Helm, [`deploy/kubernetes/shardscope.yaml`](deploy/kubernetes/shardscope.yaml) is the same for ECK as plain manifests.
 
 It has been run against Elasticsearch 9.x and OpenSearch 3.x; the product is detected from `GET /` at startup (see [OpenSearch](#opensearch)). Every section degrades on its own if an API or a privilege is missing, and the failure is listed in the page footer.
 

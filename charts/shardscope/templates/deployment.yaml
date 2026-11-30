@@ -1,0 +1,126 @@
+{{- include "shardscope.validate" . }}
+{{- $ca := include "shardscope.caSecret" . }}
+{{- $auth := include "shardscope.authSecret" . }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "shardscope.fullname" . }}
+  labels:
+    {{- include "shardscope.labels" . | nindent 4 }}
+spec:
+  # One replica only: rates and history live in memory.
+  replicas: 1
+  # Never two pollers at once.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "shardscope.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        {{- if and (not .Values.auth.existingSecret) $auth }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        {{- end }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "shardscope.selectorLabels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      # shardscope never talks to the Kubernetes API.
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: shardscope
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            {{- if .Values.cluster.mock }}
+            - name: ES_MOCK_DIR
+              value: /app/mock
+            {{- if .Values.cluster.mockShardTrouble }}
+            - name: ES_MOCK_SHARD_TROUBLE
+              value: "1"
+            {{- end }}
+            {{- else }}
+            - name: ES_URL
+              value: {{ include "shardscope.url" . | quote }}
+            {{- end }}
+            {{- if $ca }}
+            - name: ES_CA_FILE
+              value: /etc/shardscope-ca/ca.crt
+            {{- end }}
+            {{- if .Values.tls.insecure }}
+            - name: ES_TLS_INSECURE
+              value: "1"
+            {{- end }}
+            {{- range $k, $v := .Values.env }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- if $auth }}
+          envFrom:
+            # Whichever of ES_API_KEY / ES_USERNAME / ES_PASSWORD the secret has.
+            - secretRef:
+                name: {{ $auth }}
+          {{- end }}
+          {{- if $ca }}
+          volumeMounts:
+            - name: ca
+              mountPath: /etc/shardscope-ca
+              readOnly: true
+          {{- end }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          readinessProbe:
+            # 503 until the first successful _cluster/health
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      {{- if $ca }}
+      volumes:
+        - name: ca
+          secret:
+            secretName: {{ $ca }}
+            items:
+              - key: {{ .Values.tls.caSecret.key }}
+                path: ca.crt
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
