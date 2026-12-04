@@ -8,6 +8,7 @@
 //   indexTemplates      _index_template                   which templates give it to new indices
 //   componentTemplates  _component_template               settings inherited via composed_of
 //   nodesStats          ingest.total + pipelines.*         per-node load, per-pipeline counters
+//   geoipStats          _ingest/geoip/stats               GeoIP databases per node, downloader, lookup cache
 import { describeProcessor } from './detail.js';
 
 // Visit every processor, including on_failure handlers and foreach bodies.
@@ -190,6 +191,8 @@ export function buildIngest(raw, ctx) {
       if ((st.type ?? type) === 'pipeline' && cfg.name) edges[cfg.name] = { count: st.count, share: ps.count ? st.count / ps.count : null };
     });
 
+    const geoTargetClashes = geoipTargetClashes(def?.processors);
+
     const entry =
       r.dataStreams.length || r.indices.length ? 'index' : by.length ? 'pipeline' : r.templates.length ? 'template' : a.count > 0 ? 'request' : 'none';
     return {
@@ -220,6 +223,7 @@ export function buildIngest(raw, ctx) {
       current: a.current,
       silent,
       handledFailures: handled,
+      geoTargetClashes,
     };
   });
 
@@ -261,6 +265,22 @@ export function buildIngest(raw, ctx) {
     }
   }
 
+  for (const p of pipelines) {
+    for (const c of p.geoTargetClashes) {
+      const list = c.processors.map((x) => `#${x.index} ${x.field}`).join(', ');
+      problems.push({
+        severity: p.status === 'active' && !c.conditional ? 'warning' : 'info',
+        title: `GeoIP processors overwrite each other: ${p.name} → ${c.target}`,
+        detail: `${list} all write to "${c.target}"${c.defaultTarget ? ' (no target_field set, so the default)' : ''}: the last lookup that succeeds wins, and the document doesn't say which IP it came from. Give each one its own target_field`,
+        pipeline: p.name,
+      });
+    }
+  }
+
+  const geoipFull = buildGeoip(raw.geoipStats, { nodes, pipelines, defs });
+  if (geoipFull) problems.push(...geoipFull.problems);
+  const { problems: _gp, ...geoip } = geoipFull ?? {};
+
   const active = pipelines.filter((p) => p.status === 'active');
   const rate = nodes.some((n) => n.rate != null) ? nodes.reduce((s, n) => s + (n.rate ?? 0), 0) : null;
   const weighted = nodes.filter((n) => n.rate && n.msPerDoc != null);
@@ -280,7 +300,123 @@ export function buildIngest(raw, ctx) {
     },
     pipelines: pipelines.sort((a, b) => (b.rate ?? 0) - (a.rate ?? 0) || b.count - a.count || a.name.localeCompare(b.name)),
     nodes,
+    geoip: geoipFull ? geoip : null,
     problems,
     dsPipelines,
   };
 }
+
+const GEO_TYPES = new Set(['geoip', 'ip_location']);
+const geoDefaultTarget = (type) => (type === 'ip_location' ? 'ip_location' : 'geoip');
+const GEO_DEFAULT_DB = 'GeoLite2-City.mmdb';
+
+// Top-level GeoIP / ip_location processors of one pipeline that write to the
+// same target_field: each overwrites the one before it.
+export function geoipTargetClashes(processors) {
+  const byTarget = new Map();
+  (processors ?? []).forEach((p, i) => {
+    const [type, cfg = {}] = Object.entries(p ?? {})[0] ?? [];
+    if (!GEO_TYPES.has(type)) return;
+    const target = cfg?.target_field ?? geoDefaultTarget(type);
+    if (!byTarget.has(target)) byTarget.set(target, []);
+    byTarget.get(target).push({ index: i + 1, field: cfg?.field ?? '?', conditional: Boolean(cfg?.if), defaultTarget: cfg?.target_field == null });
+  });
+  return [...byTarget]
+    .filter(([, ps]) => ps.length > 1)
+    .map(([target, ps]) => ({ target, processors: ps, conditional: ps.some((x) => x.conditional), defaultTarget: ps.some((x) => x.defaultTarget) }));
+}
+
+// _ingest/geoip/stats -> databases per node, downloader counters, lookup cache.
+// Cache counters are cumulative since node start.
+export function buildGeoip(raw, { nodes = [], pipelines = [], defs = null } = {}) {
+  if (!raw?.stats && !raw?.nodes) return null;
+  const st = raw.stats ?? {};
+  const nameById = new Map(nodes.map((n) => [n.id, n.name]));
+  const geoNodes = Object.entries(raw.nodes ?? {}).map(([id, n]) => {
+    const c = n.cache_stats;
+    const lookups = c ? (c.hits ?? 0) + (c.misses ?? 0) : 0;
+    return {
+      id,
+      name: nameById.get(id) ?? id,
+      databases: [...(n.databases ?? []).map((d) => d.name), ...(n.config_databases ?? [])].filter(Boolean).sort(),
+      cache: c
+        ? {
+            entries: c.count ?? 0,
+            hits: c.hits ?? 0,
+            misses: c.misses ?? 0,
+            evictions: c.evictions ?? 0,
+            hitPct: lookups ? ((c.hits ?? 0) / lookups) * 100 : null,
+            hitsMs: c.hits_time_in_millis ?? 0,
+            missesMs: c.misses_time_in_millis ?? 0,
+          }
+        : null,
+    };
+  });
+  const byId = new Map(geoNodes.map((n) => [n.id, n]));
+
+  // Databases the running GeoIP processors need.
+  const needed = new Map(); // db -> Set(pipeline names)
+  for (const p of pipelines) {
+    if (p.status !== 'active' || !defs?.[p.name]) continue;
+    walkProcessors(defs[p.name].processors, (type, cfg) => {
+      if (!GEO_TYPES.has(type)) return;
+      const db = cfg.database_file ?? GEO_DEFAULT_DB;
+      if (!needed.has(db)) needed.set(db, new Set());
+      needed.get(db).add(p.name);
+    });
+  }
+
+  const problems = [];
+  if ((st.expired_databases ?? 0) > 0) {
+    problems.push({
+      severity: 'warning',
+      title: `${st.expired_databases} GeoIP ${st.expired_databases === 1 ? 'database has' : 'databases have'} expired`,
+      detail: 'Not updated for 30+ days: GeoIP processors stop adding location data and tag documents _geoip_expired_database. Check that the nodes can reach the GeoIP download endpoint',
+    });
+  }
+  // A node that runs pipelines but lacks a database a running processor needs.
+  if (needed.size) {
+    const missing = [];
+    for (const n of nodes.filter((x) => x.rate > 0)) {
+      const have = new Set(byId.get(n.id)?.databases ?? []);
+      for (const [db, ps] of needed) if (!have.has(db)) missing.push({ node: n.name, db, pipelines: [...ps] });
+    }
+    if (missing.length) {
+      const dbs = [...new Set(missing.map((m) => m.db))];
+      const ns = [...new Set(missing.map((m) => m.node))];
+      problems.push({
+        severity: 'warning',
+        title: `GeoIP database missing: ${dbs.join(', ')}`,
+        detail: `Not present on ${ns.length} ingest ${ns.length === 1 ? 'node' : 'nodes'} (${ns.slice(0, 3).join(', ')}) that run ${[...new Set(missing.flatMap((m) => m.pipelines))].slice(0, 3).join(', ')}: documents get no location and a _geoip_database_unavailable tag`,
+      });
+    }
+  }
+  // Undersized lookup cache: many misses, each one a database read.
+  const lowHit = geoNodes.filter((n) => n.cache && n.cache.misses > 1_000_000 && n.cache.hitPct != null && n.cache.hitPct < 80);
+  if (lowHit.length) {
+    const worst = lowHit.reduce((a, b) => (a.cache.hitPct <= b.cache.hitPct ? a : b));
+    const missH = lowHit.reduce((s, n) => s + n.cache.missesMs, 0) / 3_600_000;
+    problems.push({
+      severity: 'info',
+      title: `GeoIP cache hit ratio ${Math.round(worst.cache.hitPct)}% on ${lowHit.length} ${lowHit.length === 1 ? 'node' : 'nodes'}`,
+      detail: `${worst.cache.entries} entries and ${fmtCount(worst.cache.evictions)} evictions since start on ${worst.name}; lookups that missed took ${missH.toFixed(1)} h of CPU in total. Raise ingest.geoip.cache_size (default 1000; a node setting, needs a restart)`,
+    });
+  }
+
+  return {
+    downloads: { ok: st.successful_downloads ?? null, failed: st.failed_downloads ?? null, skipped: st.skipped_updates ?? null, timeMs: st.total_download_time ?? null },
+    databasesCount: st.databases_count ?? null,
+    expired: st.expired_databases ?? 0,
+    needed: [...needed.keys()].sort(),
+    nodes: geoNodes.sort((a, b) => (b.cache?.misses ?? 0) - (a.cache?.misses ?? 0) || a.name.localeCompare(b.name)),
+    problems,
+  };
+}
+
+function fmtCount(n) {
+  if (n >= 1e9) return `${(n / 1e9).toFixed(1)}B`;
+  if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`;
+  if (n >= 1e3) return `${(n / 1e3).toFixed(1)}k`;
+  return String(n);
+}
+

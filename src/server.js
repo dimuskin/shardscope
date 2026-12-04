@@ -22,7 +22,7 @@ const STATIC = {
 const FAST = ['health', 'nodesStats', 'catNodes', 'indices', 'indexStats'];
 const SLOW = ['clusterStats', 'healthReport', 'shards', 'dataStreams', 'dataStreamStats', 'ilm', 'ilmPolicies', 'ilmStatus', 'slm', 'smExplain', 'settings', 'license'];
 // Ingest topology: definitions, templates, index → pipeline settings. Rarely changes.
-const META = ['ingestPipelines', 'pipelineUsage', 'indexTemplates', 'componentTemplates'];
+const META = ['ingestPipelines', 'pipelineUsage', 'indexTemplates', 'componentTemplates', 'geoipStats'];
 
 const config = loadConfig();
 const { version: APP_VERSION } = JSON.parse(await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8'));
@@ -95,7 +95,11 @@ async function metaCycle() {
   // Per-processor stats only for pipelines that have run (count > 0) on some node.
   const active = new Set();
   for (const n of Object.values(raw.nodesStats?.nodes ?? {})) for (const [name, p] of Object.entries(n.ingest?.pipelines ?? {})) if (p.count > 0) active.add(name);
-  const names = [...active].slice(0, 40);
+  // The client splits long lists into several requests (~7 pipelines each),
+  // so the cap only guards against a pathological cluster.
+  const MAX_PROC_PIPELINES = 200;
+  const names = [...active].slice(0, MAX_PROC_PIPELINES);
+  if (active.size > MAX_PROC_PIPELINES) console.warn(`[ingest] ${active.size} active pipelines, per-processor stats only for the first ${MAX_PROC_PIPELINES}`);
   await fetchAll(names.length ? [...META, 'ingestProcessors'] : META, undefined, { ingestProcessors: names });
   if (!names.length) delete raw.ingestProcessors;
   modelCache = null;
@@ -287,13 +291,22 @@ const DETAILS = {
   },
 };
 
+// Which indices make up the load charts of a detail panel.
+const SERIES_NAMES = {
+  index: (name) => [name],
+  dataStream: (name) => getModel().dataStreams.find((d) => d.name === name)?.backingIndices ?? [],
+};
+
 async function sendDetail(res, kind, key) {
   const d = DETAILS[kind];
   if (!raw.nodesStats) return send(res, 503, { error: 'no data from Elasticsearch yet' });
   if (!d.validate(getModel(), key)) return send(res, 404, { error: `unknown ${kind} "${key}"` });
   const { value, error, at } = await cachedDetail(`${kind}|${key}`, d.ttl, () => d.fetch(key));
   if (!value) return send(res, 502, { error });
-  return send(res, 200, { ...value, fetchedAt: at / 1000, staleError: error });
+  // Write/read charts come from in-memory history, fresh on every open / refresh.
+  const seriesOf = SERIES_NAMES[kind];
+  const series = seriesOf ? { points: history.indexSeries(seriesOf(key)), pollSeconds: config.pollSeconds, maxMinutes: config.historyMinutes } : undefined;
+  return send(res, 200, { ...value, series, fetchedAt: at / 1000, staleError: error });
 }
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {

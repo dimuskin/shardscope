@@ -98,6 +98,13 @@ export function createHistory({ historyMinutes, indexRateWindowSeconds, forecast
   const pipelineStore = createCounterStore(Math.max(15 * 60_000, shortMs) + 60_000);
   let lastT = 0;
   let prevPipe = null;
+  // Per-index op deltas for the detail-panel charts, over the whole history
+  // window. Only samples where an index did something are kept, so the cost
+  // follows the number of busy indices, not all of them (frozen/warm idle).
+  const indexSeriesMap = new Map(); // name -> [[t, dtSec, dIndex, dIndexTime, dQuery, dQueryTime]]
+  const indexSampleTimes = []; // t of every sample that could produce a delta
+  let prevIndexCounters = null; // Map name -> [index, indexTime, query, queryTime]
+  let prevIndexT = 0;
 
   function record({ nodesStats, indices, indexStats }, t) {
     lastT = t;
@@ -228,6 +235,7 @@ export function createHistory({ historyMinutes, indexRateWindowSeconds, forecast
       docsStore.record(t, Object.fromEntries(indices.map((i) => [i.index, { docs: Number(i['docs.count']) || 0 }])));
     }
     if (indexStats?.indices) {
+      recordIndexSeries(indexStats.indices, t);
       indexOpsStore.record(
         t,
         Object.fromEntries(
@@ -274,6 +282,54 @@ export function createHistory({ historyMinutes, indexRateWindowSeconds, forecast
 
     points.push(point);
     while (points.length && t - points[0].t > maxAgeMs) points.shift();
+  }
+
+  function recordIndexSeries(statsIndices, t) {
+    const next = new Map();
+    const dt = prevIndexCounters ? (t - prevIndexT) / 1000 : 0;
+    for (const [name, s] of Object.entries(statsIndices)) {
+      const c = [s.total?.indexing?.index_total ?? 0, s.total?.indexing?.index_time_in_millis ?? 0, s.total?.search?.query_total ?? 0, s.total?.search?.query_time_in_millis ?? 0];
+      next.set(name, c);
+      const p = prevIndexCounters?.get(name);
+      if (!p || dt <= 0) continue;
+      // A counter that went down (index re-created, shard moved) yields nothing.
+      const d = c.map((v, i) => (v >= p[i] ? v - p[i] : 0));
+      if (!d[0] && !d[2]) continue;
+      const arr = indexSeriesMap.get(name) ?? [];
+      arr.push([t, dt, ...d]);
+      indexSeriesMap.set(name, arr);
+    }
+    if (prevIndexCounters && dt > 0) indexSampleTimes.push(t);
+    prevIndexCounters = next;
+    prevIndexT = t;
+    const cutoff = t - maxAgeMs;
+    while (indexSampleTimes.length && indexSampleTimes[0] < cutoff) indexSampleTimes.shift();
+    for (const [name, arr] of indexSeriesMap) {
+      while (arr.length && arr[0][0] < cutoff) arr.shift();
+      if (!arr.length) indexSeriesMap.delete(name);
+    }
+  }
+
+  // Summed over `names` (an index, or a data stream's backing indices):
+  // [[t, index ops/s, search q/s, ms per index op | null, ms per query | null]],
+  // one row per sample, 0 where none of them did anything.
+  function indexSeries(names) {
+    const byT = new Map();
+    for (const n of names) {
+      for (const [t, dt, di, dit, dq, dqt] of indexSeriesMap.get(n) ?? []) {
+        const a = byT.get(t) ?? { dt, i: 0, it: 0, q: 0, qt: 0 };
+        a.i += di;
+        a.it += dit;
+        a.q += dq;
+        a.qt += dqt;
+        byT.set(t, a);
+      }
+    }
+    const round = (v, p = 1000) => Math.round(v * p) / p;
+    return indexSampleTimes.map((t) => {
+      const a = byT.get(t);
+      return a ? [t, round(a.i / a.dt), round(a.q / a.dt), a.i ? round(a.it / a.i) : null, a.q ? round(a.qt / a.q) : null] : [t, 0, 0, null, null];
+    });
   }
 
   // Docs/s per key over the forecast window with ONE denominator for all
@@ -329,6 +385,7 @@ export function createHistory({ historyMinutes, indexRateWindowSeconds, forecast
     indexRates,
     forecastIndexRates,
     indexOps,
+    indexSeries,
     pipelines,
     nodeRates: () => Object.fromEntries(latestNodeRates),
     // Nodes seen during the history window that are absent from the latest sample.

@@ -178,3 +178,58 @@ test('an index with no replica is flagged', () => {
   const m = model(raw);
   assert.ok(m.issues.some((i) => /no replica/.test(i.title) && i.indices.includes(big.index)));
 });
+
+test('dedicated frozen node: disk is cache, only the frozen flood stage applies', () => {
+  const raw = fixtures();
+  const warm = Object.values(raw.nodesStats.nodes).find((n) => n.roles.includes('data_warm'));
+  warm.roles = ['data_frozen', 'remote_cluster_client'];
+  warm.fs.total = { total_in_bytes: 360 * 1024 ** 3, available_in_bytes: 36 * 1024 ** 3 }; // 90% pre-allocated
+  for (const s of raw.shards) if (String(s.node).startsWith(warm.name)) Object.assign(s, { store: '0', dataset: String(50 * 1024 ** 3) });
+  const m = model(raw);
+  const n = m.nodes.find((x) => x.name === warm.name);
+  assert.equal(n.disk.cache, true);
+  assert.equal(n.disk.low, null);
+  assert.equal(n.disk.high, null);
+  assert.equal(n.disk.flood, 95);
+  assert.ok(n.snapshotBytes > 0);
+  assert.ok(!m.issues.some((i) => i.node === warm.name && i.source === 'disk'), 'no watermark issue at 90%');
+  assert.ok(m.nodes.filter((x) => x.isData && !x.disk.cache).reduce((s, x) => s + x.disk.total, 0) === m.cluster.diskTotal);
+  assert.equal(m.cluster.snapshotBytes, n.snapshotBytes);
+});
+
+test('partially mounted index: size from dataset.size, counted in its data stream, no "no replica" issue', () => {
+  const raw = fixtures();
+  const ds = raw.dataStreams.data_streams.find((d) => d.indices.length > 1);
+  const name = ds.indices[0].index_name;
+  const row = raw.indices.find((i) => i.index === name);
+  Object.assign(row, { rep: '0', 'store.size': '0', 'pri.store.size': '0', 'dataset.size': String(200 * 1024 ** 3) });
+  const m = model(raw);
+  const i = m.indices.find((x) => x.name === name);
+  assert.equal(i.partial, true);
+  assert.equal(i.sizeBytes, 200 * 1024 ** 3);
+  const d = m.dataStreams.find((x) => x.name === ds.name);
+  assert.equal(d.snapshotBytes, 200 * 1024 ** 3);
+  assert.equal(d.sizeBytes, (d.storeBytes ?? 0) + 200 * 1024 ** 3);
+  assert.ok(!m.issues.some((x) => /no replica/.test(x.title) && x.indices?.includes(name)));
+  // A regular index without dataset.size (older fixture) keeps its store size.
+  const other = m.indices.find((x) => x.name !== name && x.storeBytes > 0);
+  assert.equal(other.partial, false);
+  assert.equal(other.sizeBytes, other.storeBytes);
+});
+
+test('history.indexSeries: per-sample rates summed over indices, zeros when idle, resets ignored', () => {
+  const h = createHistory({ historyMinutes: 60, indexRateWindowSeconds: 300 });
+  const st = (i, it, q, qt) => ({ total: { indexing: { index_total: i, index_time_in_millis: it }, search: { query_total: q, query_time_in_millis: qt } } });
+  const T = 1_700_000_000_000;
+  h.record({ indexStats: { indices: { a: st(0, 0, 0, 0), b: st(0, 0, 0, 0), idle: st(5, 5, 5, 5) } } }, T);
+  h.record({ indexStats: { indices: { a: st(200, 100, 0, 0), b: st(0, 0, 20, 60), idle: st(5, 5, 5, 5) } } }, T + 20_000);
+  h.record({ indexStats: { indices: { a: st(200, 100, 0, 0), b: st(0, 0, 20, 60), idle: st(5, 5, 5, 5) } } }, T + 40_000);
+  h.record({ indexStats: { indices: { a: st(50, 10, 0, 0), b: st(0, 0, 20, 60), idle: st(5, 5, 5, 5) } } }, T + 60_000); // a reset
+  const s = h.indexSeries(['a', 'b']);
+  assert.equal(s.length, 3);
+  assert.deepEqual(s[0], [T + 20_000, 10, 1, 0.5, 3]);
+  assert.deepEqual(s[1], [T + 40_000, 0, 0, null, null]);
+  assert.deepEqual(s[2], [T + 60_000, 0, 0, null, null]);
+  assert.deepEqual(h.indexSeries(['idle']).map((p) => p[1] + p[2]), [0, 0, 0]);
+  assert.deepEqual(h.indexSeries(['nope']).length, 3);
+});

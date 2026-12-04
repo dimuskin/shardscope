@@ -121,6 +121,11 @@ Filters: hide or show system indices, only problems, by tier.
 
   Built-in pipelines that nothing uses are hidden behind a checkbox.
 - **Silent failures:** every `ignore_failure` processor that fails, with the % of the documents it saw.
+- **GeoIP** (Elasticsearch): the databases on each node, downloads (failed, expired) and the lookup cache: entries, hit ratio, evictions and time spent on misses. Issues:
+  - an expired database (processors stop enriching and tag `_geoip_expired_database`);
+  - a database that a running processor needs is missing on a node that receives documents;
+  - a hit ratio under 80% with over 1M misses (raise `ingest.geoip.cache_size`);
+  - several GeoIP / `ip_location` processors in one pipeline writing to the same `target_field`, so each overwrites the previous one (also a banner in the pipeline panel).
 - **Ingest nodes:** docs/s, time per doc and failures per node. A pipeline runs on the node that received the bulk request.
 
 **Shards:**
@@ -158,6 +163,7 @@ Clicking a node, an index, a data stream, a pipeline, a shard or an ILM policy o
   - data paths, disk I/O, transport and HTTP connections, file descriptors;
   - JVM version and arguments, processors;
   - **hot threads** behind a button, as a 500 ms sample.
+- **Index** and **data stream:** a *Load* section with two charts: write (index ops/s incl. replicas) and read (shard queries/s), each with average latency, over 15m / 1h / 3h. A data stream sums its backing indices. They come from the `_stats/indexing,search` the fast loop already polls, kept in memory for `HISTORY_MINUTES` and only for indices that did something, so idle indices cost nothing. Reset on restart.
 - **Index:**
   - docs and deleted docs, primary and total size, segments;
   - lifecycle: policy, phase / action / step, time in phase and in step, deletion date, retries, step info;
@@ -165,7 +171,7 @@ Clicking a node, an index, a data stream, a pipeline, a shard or an ILM policy o
   - mapping fields against `total_fields.limit`, key settings, and all settings;
   - operation totals: index, query, fetch, refresh, flush, merge and translog.
 - **Ingest pipeline:**
-  - **per-processor stats in execution order**: runs, time, per-doc cost, failures;
+  - **per-processor stats in execution order**: runs (with the share an `if` skipped), time, per-doc cost, failures;
   - flags `if`, `ignore_failure` and `never ran`;
   - a banner when a processor with `ignore_failure` is failing. Its failures are swallowed, so the pipeline still reports 0;
   - per-node breakdown;
@@ -199,6 +205,17 @@ The page also has a theme toggle (auto, dark, light; or `?theme=dark` in the URL
 
 Percentage watermarks are capped by `*.max_headroom`. Elasticsearch needs `min(total × (100 − pct)%, headroom)` free, so on a big disk the real threshold is far above the nominal percent. With the defaults (`85%`, `200GB`), a 416 GB hot disk hits *low* at 85%, but a 14 TB warm disk only hits it at ~98.6%. The dashboard computes this per node; a flat 85% line would be wrong for every warm node.
 
+### Frozen nodes
+
+On a dedicated frozen node (`data_frozen` is its only data role), the disk holds the searchable-snapshot **shared cache**, not index data. Elastic Cloud allocates it up front at about 90% of the disk, so a high "used" is normal. shardscope therefore:
+
+- labels the meter *cache*, with a note in the node card and its panel;
+- applies only `flood_stage.frozen` (95% by default, `max_headroom` 20 GB). Low and high watermarks don't apply to these nodes in Elasticsearch either;
+- leaves these disks out of the Storage tile's disk %, and leaves the frozen tier out of the capacity forecast. Its data lives in the snapshot repository;
+- shows how much snapshot data is mounted there (the `dataset` column of `_cat/shards`) per node, per tier and in the Storage tile.
+
+A partially mounted index (local `store.size` well under `dataset.size`) shows its `dataset.size` in the Indices tab, marked ❄. A data stream's size adds its ❄ backing indices to the local size. Shard sizes, the histogram and *Many small shards* use the larger of `store` and `dataset`. *Shards over 50 GB* leaves out frozen copies, because they recover from the snapshot on demand. `dataset.size` in `_cat/indices` counts primaries only, while `store.size` includes replicas.
+
 ### Where the numbers come from
 
 Elasticsearch only exposes cumulative counters (`index_total`, `query_total`, `rejected`, …). The server samples them in the background every `POLL_SECONDS` and turns the deltas into rates. The history lives in memory, holds `HISTORY_MINUTES` (default 3h), and is lost on restart. A counter that drops (node restart) yields no rate for that interval rather than a negative one.
@@ -211,7 +228,7 @@ Elasticsearch only exposes cumulative counters (`index_total`, `query_total`, `r
 |---|---|
 | fast, `POLL_SECONDS` (20s) | `_cluster/health`, `_nodes/stats` (with `filter_path`, incl. per-pipeline ingest counters and old gen), `_cat/nodes`, `_cat/indices`, `_stats/indexing,search` per index |
 | slow, `SLOW_POLL_SECONDS` (60s) | `_cluster/stats`, `_health_report`, `_cat/shards` (with per-copy indexing and search counters), `_data_stream`, `_data_stream/_stats`, `_ilm/explain`, `_ilm/policy`, `_ilm/status`, `_slm/policy`, `_cluster/settings` (watermarks), `_license`, plus `_cluster/allocation/explain` while shards are unassigned and `_cat/recovery?active_only=true` while shards initialize or relocate |
-| meta, `META_POLL_SECONDS` (300s) | `_ingest/pipeline`, `index.default_pipeline/final_pipeline` of all indices, `_index_template` and `_component_template` (only their pipeline settings, via `filter_path`), per-processor `_nodes/stats/ingest` **only for pipelines that have run** (~10 KB instead of ~250 KB for all built-in ones) |
+| meta, `META_POLL_SECONDS` (300s) | `_ingest/pipeline`, `index.default_pipeline/final_pipeline` of all indices, `_index_template` and `_component_template` (only their pipeline settings, via `filter_path`), `_ingest/geoip/stats` (Elasticsearch), per-processor `_nodes/stats/ingest` **only for pipelines that have run**, split into several requests when the list outgrows the 4096-byte request line (~10 KB instead of ~250 KB for all built-in ones) |
 | on OpenSearch | `_plugins/_ism/explain` and `_plugins/_ism/policies` instead of `_ilm/*`; `_plugins/_sm/policies` and its `_explain` instead of `_slm/policy`; `_health_report`, `_license` and `_ilm/status` are not called |
 | on click only | node stats/info/hot threads, index settings/mapping/stats/shards/explain, allocation explain, shard-level stats and recoveries of one shard, pipeline definition + per-processor stats + usage, all ILM policies |
 
@@ -255,7 +272,7 @@ At startup shardscope reads `version.distribution` from `GET /`. On OpenSearch i
 - **Explain.** `attempt_rollover` waiting on its conditions counts as *waiting for rollover*; a failed action is an `ERROR` with ISM's cause and retry count. Index ages count from creation.
 - **Snapshot Management** policies are shown like SLM policies, with their last success or failure and next run.
 - **Roles and tiers.** `cluster_manager` counts as master. Tiers come from node roles when nodes have them; otherwise from a node attribute (`data`, `temp`, `box_type`, `tier`, `node_type` or `type`), the usual hot/warm setup on OpenSearch.
-- **Not on OpenSearch:** `_health_report` (the Health report block is left out), license, and the data stream lifecycle (DSL). Allocation explain, ingest, data streams and everything else work as on Elasticsearch.
+- **Not on OpenSearch:** `_health_report` (the Health report block is left out), license, the data stream lifecycle (DSL), GeoIP database stats, and frozen tiers / searchable snapshot sizes. Allocation explain, ingest, data streams and everything else work as on Elasticsearch.
 
 Tested on OpenSearch 3.3 without the security plugin.
 

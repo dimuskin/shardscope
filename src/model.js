@@ -89,6 +89,9 @@ function readWatermarks(settings) {
     highHeadroom: flat['high.max_headroom'],
     flood: flat.flood_stage ?? '95%',
     floodHeadroom: flat['flood_stage.max_headroom'],
+    // Dedicated frozen nodes ignore low/high; only this one applies to them.
+    floodFrozen: flat['flood_stage.frozen'] ?? '95%',
+    floodFrozenHeadroom: flat['flood_stage.frozen.max_headroom'] ?? '20GB',
   };
 }
 
@@ -105,6 +108,10 @@ export function familyOf(name) {
     .replace(/[-_.]\d{4}[-.]\d{2}([-.]\d{2})?$/, '')
     .replace(/-\d{6}$/, '');
 }
+
+// A shard copy's size: `dataset` is the full size, also for a searchable
+// snapshot on frozen where `store` is only ~0 of local files.
+const shardSize = (s) => Math.max(num(s.store), num(s.dataset));
 
 function num(v) {
   const n = Number(v);
@@ -139,15 +146,18 @@ export function buildModel(raw, ctx) {
     if (s.node) {
       // RELOCATING shows "src -> 1.2.3.4 id dst"; count it on the source.
       const node = String(s.node).split(' -> ')[0].trim();
-      const e = shardsByNode.get(node) ?? { primaries: 0, replicas: 0, bytes: 0 };
+      const e = shardsByNode.get(node) ?? { primaries: 0, replicas: 0, bytes: 0, dataset: 0 };
       if (s.prirep === 'p') e.primaries++;
       else e.replicas++;
       e.bytes += num(s.store);
+      // Searchable snapshots: `dataset` is the full shard size in the
+      // repository; on a frozen node `store` is ~0 (only cache is local).
+      e.dataset += num(s.dataset);
       shardsByNode.set(node, e);
       if (!indexNodes.has(s.index)) indexNodes.set(s.index, new Set());
       indexNodes.get(s.index).add(node);
     }
-    if (s.prirep === 'p') indexMaxShard.set(s.index, Math.max(indexMaxShard.get(s.index) ?? 0, num(s.store)));
+    if (s.prirep === 'p') indexMaxShard.set(s.index, Math.max(indexMaxShard.get(s.index) ?? 0, shardSize(s)));
   }
 
   // ---- nodes ----
@@ -158,7 +168,11 @@ export function buildModel(raw, ctx) {
     const avail = n.fs?.total?.available_in_bytes ?? 0;
     const usedPct = total ? ((total - avail) / total) * 100 : null;
     const tier = tierOf(n.roles, n.attributes, tierAttr);
-    const sh = shardsByNode.get(n.name) ?? { primaries: 0, replicas: 0, bytes: 0 };
+    const sh = shardsByNode.get(n.name) ?? { primaries: 0, replicas: 0, bytes: 0, dataset: 0 };
+    // A dedicated frozen node: its disk is the searchable-snapshot shared
+    // cache, pre-allocated up front (~90% on Elastic Cloud), not index data.
+    const dataRoles = (n.roles ?? []).filter((x) => x.startsWith('data'));
+    const cacheOnly = dataRoles.length > 0 && dataRoles.every((x) => x === 'data_frozen');
     const r = nodeRates[id] ?? {};
     const avgs = nodeAverages[id] ?? {};
     const ev = nodeEvents[id] ?? {};
@@ -194,10 +208,13 @@ export function buildModel(raw, ctx) {
         total,
         available: avail,
         usedPct,
-        low: watermarkUsedPercent(wm.low, wm.lowHeadroom, total),
-        high: watermarkUsedPercent(wm.high, wm.highHeadroom, total),
-        flood: watermarkUsedPercent(wm.flood, wm.floodHeadroom, total),
+        cache: cacheOnly,
+        low: cacheOnly ? null : watermarkUsedPercent(wm.low, wm.lowHeadroom, total),
+        high: cacheOnly ? null : watermarkUsedPercent(wm.high, wm.highHeadroom, total),
+        flood: cacheOnly ? watermarkUsedPercent(wm.floodFrozen, wm.floodFrozenHeadroom, total) : watermarkUsedPercent(wm.flood, wm.floodHeadroom, total),
       },
+      // Bytes of the searchable snapshots mounted here (lives in the repository).
+      snapshotBytes: cacheOnly ? sh.dataset : 0,
       docs: n.indices?.docs?.count ?? 0,
       storeBytes: n.indices?.store?.size_in_bytes ?? 0,
       segments: n.indices?.segments?.count ?? 0,
@@ -281,6 +298,11 @@ export function buildModel(raw, ctx) {
       docs: num(i['docs.count']),
       storeBytes: num(i['store.size']),
       priBytes: num(i['pri.store.size']),
+      // dataset.size = full size; equals store.size except for a partially
+      // mounted searchable snapshot (frozen), where only cache is local.
+      datasetBytes: num(i['dataset.size']),
+      partial: num(i['dataset.size']) > 0 && num(i['store.size']) < num(i['dataset.size']) / 2,
+      sizeBytes: Math.max(num(i['store.size']), num(i['dataset.size'])),
       createdAt: i['creation.date'] ? Number(i['creation.date']) : null,
       dataStream: back?.ds ?? null,
       isWriteIndex: back ? dsByName.get(back.ds)?.writeIndex === name : false,
@@ -323,6 +345,13 @@ export function buildModel(raw, ctx) {
     };
   });
 
+  // Data streams: add what their partially mounted (frozen) backing indices hold in snapshots.
+  const idxByName = new Map(indices.map((i) => [i.name, i]));
+  for (const d of dataStreams) {
+    d.snapshotBytes = d.backingIndices.reduce((s, b) => s + (idxByName.get(b)?.partial ? idxByName.get(b).datasetBytes : 0), 0);
+    d.sizeBytes = (d.storeBytes ?? 0) + d.snapshotBytes;
+  }
+
   // ---- families (treemap) ----
   const famMap = new Map();
   const shardBytesByIndexTier = new Map();
@@ -348,11 +377,13 @@ export function buildModel(raw, ctx) {
   // ---- tiers ----
   const tierMap = new Map();
   for (const n of nodes) {
-    const t = tierMap.get(n.tier) ?? { name: n.tier, nodes: 0, diskTotal: 0, diskAvailable: 0, storeBytes: 0, shards: 0, docs: 0, indexRate: 0, searchRate: 0, heap: [], cpu: [] };
+    const t = tierMap.get(n.tier) ?? { name: n.tier, nodes: 0, diskTotal: 0, diskAvailable: 0, cache: true, storeBytes: 0, snapshotBytes: 0, shards: 0, docs: 0, indexRate: 0, searchRate: 0, heap: [], cpu: [] };
     t.nodes++;
     t.diskTotal += n.disk.total;
     t.diskAvailable += n.disk.available;
     t.storeBytes += n.storeBytes;
+    t.snapshotBytes += n.snapshotBytes;
+    t.cache &&= n.disk.cache;
     t.shards += n.shards.total;
     t.docs += n.docs;
     t.indexRate += n.rates.index ?? 0;
@@ -374,17 +405,19 @@ export function buildModel(raw, ctx) {
     { label: '10–50 GB', max: 50 * GB },
     { label: '> 50 GB', max: Infinity },
   ];
+  const cacheNodes = new Set(nodes.filter((n) => n.disk.cache).map((n) => n.name));
   const histogram = BUCKETS.map((b) => ({ label: b.label, count: 0 }));
   const primaries = shards.filter((s) => s.prirep === 'p' && s.state !== 'UNASSIGNED');
   for (const s of primaries) {
-    const b = BUCKETS.findIndex((x) => num(s.store) < x.max);
+    const b = BUCKETS.findIndex((x) => shardSize(s) < x.max);
     histogram[b].count++;
   }
   const largeShards = primaries
-    .filter((s) => num(s.store) > config.shardLargeGb * GB)
-    .map((s) => ({ index: s.index, shard: s.shard, bytes: num(s.store), node: s.node }))
+    // Frozen copies recover from the snapshot on demand, so size doesn't slow them down.
+    .filter((s) => shardSize(s) > config.shardLargeGb * GB && !cacheNodes.has(String(s.node).split(' -> ')[0].trim()))
+    .map((s) => ({ index: s.index, shard: s.shard, bytes: shardSize(s), node: s.node }))
     .sort((a, b) => b.bytes - a.bytes);
-  const smallShards = primaries.filter((s) => num(s.store) < config.shardSmallMb * 1024 ** 2).length;
+  const smallShards = primaries.filter((s) => shardSize(s) < config.shardSmallMb * 1024 ** 2).length;
   const unassigned = shards
     .filter((s) => s.state === 'UNASSIGNED')
     .map((s) => ({ index: s.index, shard: s.shard, prirep: s.prirep, reason: s['unassigned.reason'], for: s['unassigned.for'] }));
@@ -483,7 +516,9 @@ export function buildModel(raw, ctx) {
     const d = n.disk;
     if (d.usedPct != null && d.total) {
       const used = `${d.usedPct.toFixed(1)}% used, ${fmtGb(d.available)} free`;
-      if (d.flood != null && d.usedPct >= d.flood) issue('critical', `Disk flood stage on ${n.shortName}`, `${used} — indices on it are read-only`, { source: 'disk', node: n.name });
+      if (d.cache) {
+        if (d.flood != null && d.usedPct >= d.flood) issue('critical', `Frozen flood stage on ${n.shortName}`, `${used} — above the frozen flood stage; the shared cache normally stays below it`, { source: 'disk', node: n.name });
+      } else if (d.flood != null && d.usedPct >= d.flood) issue('critical', `Disk flood stage on ${n.shortName}`, `${used} — indices on it are read-only`, { source: 'disk', node: n.name });
       else if (d.high != null && d.usedPct >= d.high) issue('critical', `Disk high watermark on ${n.shortName}`, `${used} — shards are being moved off`, { source: 'disk', node: n.name });
       else if (d.low != null && d.usedPct >= d.low) issue('warning', `Disk low watermark on ${n.shortName}`, `${used} — no new shards allocated here`, { source: 'disk', node: n.name });
     }
@@ -524,7 +559,7 @@ export function buildModel(raw, ctx) {
   }
 
   // One copy only: losing the node holding a shard loses that data (and turns the cluster red).
-  const noReplica = indices.filter((i) => i.rep === 0 && !i.system && i.storeBytes > GB && i.status === 'open');
+  const noReplica = indices.filter((i) => i.rep === 0 && !i.system && !i.partial && i.storeBytes > GB && i.status === 'open');
   if (noReplica.length && dataNodesCount(statsNodes) > 1) {
     const bytes = noReplica.reduce((s, i) => s + i.storeBytes, 0);
     issue('warning', `${noReplica.length} ${plural(noReplica.length, 'index has', 'indices have')} no replica`, `${fmtGb(bytes)} with a single copy — one node failure loses it: ${noReplica.map((i) => i.name).slice(0, 3).join(', ')}`, { source: 'shards', indices: noReplica.map((i) => i.name) });
@@ -607,8 +642,10 @@ export function buildModel(raw, ctx) {
       deletedDocs: cs.indices?.docs?.deleted ?? null,
       storeBytes: cs.indices?.store?.size_in_bytes ?? indices.reduce((s, i) => s + i.storeBytes, 0),
       priBytes: indices.reduce((s, i) => s + i.priBytes, 0),
-      diskTotal: dataNodes.reduce((s, n) => s + n.disk.total, 0),
-      diskAvailable: dataNodes.reduce((s, n) => s + n.disk.available, 0),
+      // Frozen cache disks are pre-filled by design; counting them skews "disk used".
+      diskTotal: dataNodes.filter((n) => !n.disk.cache).reduce((s, n) => s + n.disk.total, 0),
+      diskAvailable: dataNodes.filter((n) => !n.disk.cache).reduce((s, n) => s + n.disk.available, 0),
+      snapshotBytes: nodes.reduce((s, n) => s + n.snapshotBytes, 0),
       fields: cs.indices?.mappings?.total_field_count ?? null,
       segments: cs.indices?.segments?.count ?? null,
       shards: {

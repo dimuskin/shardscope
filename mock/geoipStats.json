@@ -1,0 +1,75 @@
+{
+ "stats": {
+  "successful_downloads": 12,
+  "failed_downloads": 0,
+  "total_download_time": 21450,
+  "databases_count": 3,
+  "skipped_updates": 4,
+  "expired_databases": 0
+ },
+ "nodes": {
+  "cURl5-QISsKfA3uuKgm8EQ": {
+   "databases": [
+    {
+     "name": "GeoLite2-ASN.mmdb"
+    },
+    {
+     "name": "GeoLite2-City.mmdb"
+    },
+    {
+     "name": "GeoLite2-Country.mmdb"
+    }
+   ],
+   "cache_stats": {
+    "count": 1000,
+    "hits": 4200000,
+    "misses": 180000,
+    "evictions": 150000,
+    "hits_time_in_millis": 9100,
+    "misses_time_in_millis": 41000
+   }
+  },
+  "O4AFEZk_SDe4bfs4QspGBg": {
+   "databases": [
+    {
+     "name": "GeoLite2-ASN.mmdb"
+    },
+    {
+     "name": "GeoLite2-City.mmdb"
+    },
+    {
+     "name": "GeoLite2-Country.mmdb"
+    }
+   ],
+   "cache_stats": {
+    "count": 1000,
+    "hits": 4510000,
+    "misses": 201000,
+    "evictions": 169000,
+    "hits_time_in_millis": 9800,
+    "misses_time_in_millis": 44900
+   }
+  },
+  "8xPsi3W_TTa9K_a1-6pfcw": {
+   "databases": [
+    {
+     "name": "GeoLite2-ASN.mmdb"
+    },
+    {
+     "name": "GeoLite2-City.mmdb"
+    },
+    {
+     "name": "GeoLite2-Country.mmdb"
+    }
+   ],
+   "cache_stats": {
+    "count": 1000,
+    "hits": 4820000,
+    "misses": 222000,
+    "evictions": 188000,
+    "hits_time_in_millis": 10500,
+    "misses_time_in_millis": 48800
+   }
+  }
+ }
+}

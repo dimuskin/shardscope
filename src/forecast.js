@@ -113,7 +113,9 @@ export function residency(sum, { bytesPerDay, pri, rep, tiersPresent }) {
  */
 export function buildForecast({ dataStreams, indices, nodes, policies, rates, now }) {
   const byName = new Map(indices.map((i) => [i.name, i]));
-  const dataTiers = [...new Set(nodes.filter((n) => n.isData).map((n) => n.tier))];
+  // Frozen-only tiers are skipped: their disk is a cache, and their data lives
+  // in the snapshot repository, which has no watermark.
+  const dataTiers = [...new Set(nodes.filter((n) => n.isData && !n.disk?.cache).map((n) => n.tier))];
   const tiersPresent = new Set(dataTiers);
   const contributors = new Map(dataTiers.map((t) => [t, []]));
   const add = (tier, c) => {
@@ -129,7 +131,8 @@ export function buildForecast({ dataStreams, indices, nodes, policies, rates, no
     backing.forEach((b) => covered.add(b));
     const rows = backing.map((b) => byName.get(b)).filter(Boolean);
     const docs = rows.reduce((s, i) => s + i.docs, 0);
-    const bytes = rows.reduce((s, i) => s + i.storeBytes, 0);
+    // sizeBytes: frozen backing indices count their docs, so count their bytes too.
+    const bytes = rows.reduce((s, i) => s + (i.sizeBytes ?? i.storeBytes), 0);
     const docsPerSec = backing.reduce((s, b) => s + (r[b] ?? 0), 0);
     const avgDocBytes = docs > 0 ? bytes / docs : 0;
     const bytesPerDay = docsPerSec * 86400 * avgDocBytes;

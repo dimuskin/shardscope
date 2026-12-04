@@ -45,10 +45,10 @@ const state = {
   tv: new URLSearchParams(location.search).has('tv'),
   range: store.get('range', 60),
   idx: store.get('idxFilters', { q: '', system: false, problems: false, tier: '' }),
-  idxSort: store.get('idxSort', { key: 'storeBytes', dir: -1 }),
+  idxSort: migrateSort(store.get('idxSort', { key: 'sizeBytes', dir: -1 })),
   idxShown: PAGE,
   ds: store.get('dsFilters', { q: '', hidden: false }),
-  dsSort: store.get('dsSort', { key: 'storeBytes', dir: -1 }),
+  dsSort: migrateSort(store.get('dsSort', { key: 'sizeBytes', dir: -1 })),
   ing: store.get('ingFilters', { q: '', all: false }),
   ingSort: store.get('ingSort', { key: 'rate', dir: -1 }),
   focusNode: null,
@@ -265,7 +265,7 @@ function viewOverview(d) {
     tile({ label: 'Nodes', value: String(c.nodes), sub: tiers }),
     tile({ label: 'Indexing', value: fmtRate(lastVal('indexRate')), unit: 'ops/s', spark: sparkline(series('indexRate'), { color: '--series-2' }) }),
     tile({ label: 'Search', value: fmtRate(lastVal('searchRate')), unit: 'q/s', spark: sparkline(series('searchRate'), { color: '--series-1' }) }),
-    tile({ label: 'Storage', value: fmtBytes(c.storeBytes), sub: `${fmtBytes(c.priBytes)} primary · disk ${fmtPct(diskUsed)} of ${fmtBytes(c.diskTotal, 0)}` }),
+    tile({ label: 'Storage', value: fmtBytes(c.storeBytes), sub: `${fmtBytes(c.priBytes)} primary · disk ${fmtPct(diskUsed)} of ${fmtBytes(c.diskTotal, 0)}${c.snapshotBytes ? ` · +${fmtBytes(c.snapshotBytes)} frozen in snapshots` : ''}` }),
     tile({ label: 'Documents', value: fmtNum(c.docs), sub: `${c.indices} indices · ${c.dataStreams} data streams` }),
     tile({ label: 'Shards', value: String(sh.active ?? '—'), sub: `${sh.primaries} primary · ${sh.unassigned} unassigned${sh.relocating ? ` · ${sh.relocating} relocating` : ''}`, tone: shardTone, active: Boolean(shardTone && shardTone !== 'info') }),
     tile({ label: 'JVM heap (data nodes)', value: fmtPct(c.heapAvg), sub: `CPU ${fmtPct(c.cpuAvg)} avg`, spark: sparkline(series('heapAvg'), { color: '--series-3', max: 100 }) }),
@@ -346,7 +346,7 @@ function topology(d) {
     d.tiers.map((t) => {
       const nodes = d.nodes.filter((n) => n.tier === t.name);
       const used = t.diskTotal ? ((t.diskTotal - t.diskAvailable) / t.diskTotal) * 100 : null;
-      const sub = t.name === 'master' ? `${nodes.length} nodes · heap ${fmtPct(t.heap)}` : `${fmtBytes(t.storeBytes)} · ${t.shards} shards · disk ${fmtPct(used)}`;
+      const sub = t.name === 'master' ? `${nodes.length} nodes · heap ${fmtPct(t.heap)}` : t.cache ? `${fmtBytes(t.snapshotBytes)} in snapshots · ${t.shards} shards · cache ${fmtPct(used)}` : `${fmtBytes(t.storeBytes)} · ${t.shards} shards · disk ${fmtPct(used)}`;
       return h(
         'div',
         { class: 'tier-col', style: { '--c': `var(${tierColor(t.name)})` } },
@@ -365,7 +365,7 @@ function topology(d) {
                 { class: 'meters' },
                 'CPU', meter(n.cpu, { tone: usageTone(n.cpu, 80, 95), label: 'CPU' }), h('span', { class: 'num' }, fmtPct(n.cpu)),
                 'heap', meter(n.heapPct, { tone: usageTone(n.heapPct, 75, 85), label: 'heap' }), h('span', { class: 'num' }, fmtPct(n.heapPct)),
-                'disk', meter(n.disk.usedPct, { tone: diskTone(n), thresholds: [{ at: n.disk.low, label: 'low watermark' }], label: 'disk' }), h('span', { class: 'num' }, fmtPct(n.disk.usedPct)),
+                n.disk.cache ? h('span', { title: CACHE_NOTE }, 'cache') : 'disk', meter(n.disk.usedPct, { tone: diskTone(n), thresholds: [{ at: n.disk.cache ? n.disk.flood : n.disk.low, label: n.disk.cache ? 'frozen flood stage' : 'low watermark' }], label: n.disk.cache ? 'cache' : 'disk' }), h('span', { class: 'num' }, fmtPct(n.disk.usedPct)),
               ),
             );
           }),
@@ -374,9 +374,19 @@ function topology(d) {
     }),
   );
 }
+// Dedicated frozen node: the disk is the searchable-snapshot shared cache.
+const CACHE_NOTE = 'Frozen node: this disk is the searchable-snapshot shared cache, allocated up front (~90% on Elastic Cloud), so a high "used" is normal. Low/high watermarks do not apply here; only the frozen flood stage does. The data itself lives in the snapshot repository.';
+function cacheNote(n) {
+  return h('p', { class: 'dr-note' }, CACHE_NOTE, n.snapshotBytes ? ` Mounted here: ${fmtBytes(n.snapshotBytes)} of snapshot data, ${fmtBytes(n.disk.total - n.disk.available, 0)} of it can be cached.` : '');
+}
+// Size columns moved from local store bytes to sizeBytes (incl. frozen snapshots).
+function migrateSort(s) {
+  return s?.key === 'storeBytes' ? { ...s, key: 'sizeBytes' } : s;
+}
 function diskTone(n) {
   const u = n.disk.usedPct;
   if (u == null) return 'none';
+  if (n.disk.cache) return n.disk.flood != null && u >= n.disk.flood ? 'critical' : 'ok';
   if (n.disk.high != null && u >= n.disk.high) return 'critical';
   if (n.disk.low != null && u >= n.disk.low) return 'warning';
   return 'ok';
@@ -496,7 +506,7 @@ function diskPanel(d) {
           h(
             'div',
             { class: 'bar-row', style: { '--c': `var(${tierColor(n.tier)})` } },
-            h('span', { class: 'nm' }, n.shortName),
+            h('span', { class: 'nm' }, n.shortName, n.disk.cache ? h('span', { class: 'muted' }, ' · cache') : ''),
             meter(n.disk.usedPct, {
               thresholds: [
                 { at: n.disk.low, label: 'low' },
@@ -510,8 +520,8 @@ function diskPanel(d) {
           () => [
             n.name,
             `${fmtPct(n.disk.usedPct)} used · ${fmtBytes(n.disk.available)} free`,
-            `watermarks: low ${n.disk.low?.toFixed(1)}% · high ${n.disk.high?.toFixed(1)}% · flood ${n.disk.flood?.toFixed(1)}%`,
-            `${n.shards.total} shards · ${fmtBytes(n.storeBytes)} index data`,
+            n.disk.cache ? `frozen flood stage ${n.disk.flood?.toFixed(1)}% (low/high don't apply)` : `watermarks: low ${n.disk.low?.toFixed(1)}% · high ${n.disk.high?.toFixed(1)}% · flood ${n.disk.flood?.toFixed(1)}%`,
+            n.disk.cache ? `${n.shards.total} shards · ${fmtBytes(n.snapshotBytes)} in snapshots · disk is shared cache` : `${n.shards.total} shards · ${fmtBytes(n.storeBytes)} index data`,
           ],
         ),
       ),
@@ -569,8 +579,9 @@ function nodeCard(n, win) {
       h('span', { class: 'k' }, 'Heap'), meter(n.heapPct, { tone: usageTone(n.heapPct, 75, 85) }), h('span', { class: 'num' }, `${fmtPct(n.heapPct)} of ${fmtBytes(n.heapMax)}`),
       h('span', { class: 'k', title: 'old gen / heap — what survives GC' }, 'Old gen'), meter(n.memoryPressure, { tone: usageTone(n.memoryPressure, 75, 85) }), h('span', { class: 'num' }, `${fmtPct(n.memoryPressure)} pressure`),
       h('span', { class: 'k' }, 'RAM'), meter(n.ramPct, { tone: 'ok' }), h('span', { class: 'num' }, `${fmtPct(n.ramPct)} of ${fmtBytes(n.ramTotal, 0)}`),
-      h('span', { class: 'k' }, 'Disk'), meter(n.disk.usedPct, { tone: diskTone(n), thresholds: [{ at: n.disk.low }, { at: n.disk.high }, { at: n.disk.flood }] }), h('span', { class: 'num' }, `${fmtPct(n.disk.usedPct)} of ${fmtBytes(n.disk.total, 0)}`),
+      h('span', { class: 'k', title: n.disk.cache ? CACHE_NOTE : null }, n.disk.cache ? 'Cache' : 'Disk'), meter(n.disk.usedPct, { tone: diskTone(n), thresholds: [{ at: n.disk.low }, { at: n.disk.high }, { at: n.disk.flood }] }), h('span', { class: 'num' }, `${fmtPct(n.disk.usedPct)} of ${fmtBytes(n.disk.total, 0)}`),
     ),
+    n.disk.cache ? cacheNote(n) : '',
     h(
       'div',
       { class: 'sparks' },
@@ -584,7 +595,7 @@ function nodeCard(n, win) {
         ? [
             kv('Shards', `${n.shards.primaries}p / ${n.shards.replicas}r`),
             kv('Docs', fmtNum(n.docs)),
-            kv('Index data', fmtBytes(n.storeBytes)),
+            n.disk.cache ? kv('Snapshot data', fmtBytes(n.snapshotBytes)) : kv('Index data', fmtBytes(n.storeBytes)),
             kv('Indexing', `${fmtRate(n.rates.index)}/s`),
             kv('Search', `${fmtRate(n.rates.search)}/s`),
             kv('Idx / query', `${n.rates.indexLatency == null ? '—' : n.rates.indexLatency.toFixed(2)} / ${n.rates.queryLatency == null ? '—' : n.rates.queryLatency.toFixed(n.rates.queryLatency < 10 ? 1 : 0)} ms`),
@@ -691,9 +702,9 @@ function viewIndices(d) {
   rows = rows.map((i) => ({ ...i, tierKey: i.tiers.join('+'), lifeKey: i.ilm ? `${i.ilm.policy}/${i.ilm.phase}` : i.managedBy, shardsKey: i.pri * (1 + i.rep), searchKey: i.ops?.search ?? null }));
   const maxSearch = Math.max(...rows.map((i) => i.searchKey ?? 0), 0.001);
   rows.sort(sorter(state.idxSort));
-  const maxBytes = Math.max(...rows.map((i) => i.storeBytes), 1);
+  const maxBytes = Math.max(...rows.map((i) => i.sizeBytes ?? i.storeBytes), 1);
   const maxRate = Math.max(...rows.map((i) => i.rate ?? 0), 1);
-  const totalBytes = rows.reduce((s, i) => s + i.storeBytes, 0);
+  const totalBytes = rows.reduce((s, i) => s + (i.sizeBytes ?? i.storeBytes), 0);
   const totalDocs = rows.reduce((s, i) => s + i.docs, 0);
 
   const save = () => {
@@ -729,7 +740,7 @@ function viewIndices(d) {
     { label: 'Docs', key: 'docs', r: true },
     { label: 'Ingest', key: 'rate', r: true, title: 'primary docs/s, averaged over the last 5 min' },
     { label: 'Search', key: 'searchKey', r: true, title: 'shard queries/s, last 5 min' },
-    { label: 'Size', key: 'storeBytes', r: true, title: 'incl. replicas' },
+    { label: 'Size', key: 'sizeBytes', r: true, title: 'incl. replicas; ❄ = searchable snapshot on frozen: full size in the repository, only cache on local disk' },
     { label: 'Largest shard', key: 'maxShardBytes', r: true },
     { label: 'Created', key: 'createdAt', r: true },
     { label: 'Deletes in', key: 'deletesInMs', r: true, title: 'when the lifecycle policy deletes it' },
@@ -761,7 +772,7 @@ function viewIndices(d) {
               h('td', { class: 'r num' }, fmtNum(i.docs)),
               h('td', { class: 'r num' }, i.rate ? cellBar(`${fmtRate(i.rate)}/s`, i.rate / maxRate, '--series-2') : h('span', { class: 'muted' }, '—')),
               h('td', { class: 'r num' }, i.searchKey ? cellBar(`${fmtRate(i.searchKey)}/s`, i.searchKey / maxSearch, '--series-1') : h('span', { class: 'muted' }, '—')),
-              h('td', { class: 'r num' }, cellBar(fmtBytes(i.storeBytes), i.storeBytes / maxBytes, '--series-1')),
+              h('td', { class: 'r num', title: i.partial ? `${fmtBytes(i.datasetBytes)} in the snapshot repository · ${fmtBytes(i.storeBytes)} on local disk` : null }, cellBar(i.partial ? `❄ ${fmtBytes(i.sizeBytes)}` : fmtBytes(i.sizeBytes ?? i.storeBytes), (i.sizeBytes ?? i.storeBytes) / maxBytes, i.partial ? '--series-3' : '--series-1')),
               h('td', { class: 'r num' }, i.maxShardBytes == null ? '—' : h('span', { class: i.maxShardBytes > 50 * 1024 ** 3 ? 'tag warn' : '' }, fmtBytes(i.maxShardBytes))),
               h('td', { class: 'r num muted' }, fmtDate(i.createdAt)),
               h('td', { class: 'r num' }, deletesCell(i)),
@@ -802,7 +813,7 @@ function viewStreams(d) {
   rows = rows.map((s) => ({ ...s, lifeKey: s.ilmPolicy ?? s.managedBy ?? '', ago: s.lastWriteAgoMs ?? Infinity, perDay: s.forecast?.bytesPerDay ?? null, pipelineKey: s.pipeline?.default ?? s.pipeline?.final ?? null }));
   const maxDay = Math.max(...rows.map((s) => s.perDay ?? 0), 1);
   rows.sort(sorter(state.dsSort));
-  const maxBytes = Math.max(...rows.map((s) => s.storeBytes ?? 0), 1);
+  const maxBytes = Math.max(...rows.map((s) => s.sizeBytes ?? s.storeBytes ?? 0), 1);
   const maxRate = Math.max(...rows.map((s) => s.rate ?? 0), 1);
   const save = () => (store.set('dsFilters', state.ds), render());
   const onSort = (key) => {
@@ -815,7 +826,7 @@ function viewStreams(d) {
     { label: 'Health', key: 'status' },
     { label: 'Last write', key: 'ago', title: 'newest @timestamp in the stream' },
     { label: 'Ingest', key: 'rate', r: true, title: 'primary docs/s, last 5 min' },
-    { label: 'Size', key: 'storeBytes', r: true },
+    { label: 'Size', key: 'sizeBytes', r: true, title: 'local disk + frozen backing indices in the snapshot repository (❄)' },
     { label: 'Per day', key: 'perDay', r: true, title: 'disk added per day incl. replicas, at the current ingest rate' },
     { label: 'Backing', key: 'backingCount', r: true },
     { label: 'Gen', key: 'generation', r: true },
@@ -851,7 +862,7 @@ function viewStreams(d) {
               h('td', {}, statusEl(s.status || 'unknown')),
               h('td', {}, freshness(s.lastWriteAgoMs)),
               h('td', { class: 'r num' }, s.rate ? cellBar(`${fmtRate(s.rate)}/s`, s.rate / maxRate, '--series-2') : h('span', { class: 'muted' }, '—')),
-              h('td', { class: 'r num' }, cellBar(fmtBytes(s.storeBytes), (s.storeBytes ?? 0) / maxBytes, '--series-1')),
+              h('td', { class: 'r num', title: s.snapshotBytes ? `${fmtBytes(s.storeBytes)} on local disk + ❄ ${fmtBytes(s.snapshotBytes)} frozen in the snapshot repository` : null }, cellBar(`${s.snapshotBytes ? '❄ ' : ''}${fmtBytes(s.sizeBytes ?? s.storeBytes)}`, (s.sizeBytes ?? s.storeBytes ?? 0) / maxBytes, '--series-1')),
               h('td', { class: 'r num' }, s.perDay ? cellBar(fmtBytes(s.perDay), s.perDay / maxDay, '--series-2') : h('span', { class: 'muted' }, '—')),
               h('td', { class: 'r num' }, String(s.backingCount)),
               h('td', { class: 'r num muted' }, String(s.generation ?? '—')),
@@ -979,7 +990,7 @@ function viewIngest(d) {
     ),
   );
 
-  return h('div', {}, tiles, issues.length ? issuesSection({ issues }, { title: 'Ingest problems' }) : '', routingSection(g), charts, pipelinesTable(g), silentList.length ? silentSection(silentList) : '', nodesIngestSection(g), availabilityNote(g));
+  return h('div', {}, tiles, issues.length ? issuesSection({ issues }, { title: 'Ingest problems' }) : '', routingSection(g), charts, pipelinesTable(g), silentList.length ? silentSection(silentList) : '', nodesIngestSection(g), geoipSection(g), availabilityNote(g));
 }
 
 // How documents reach each entry pipeline, and where that pipeline sends them on.
@@ -1165,6 +1176,73 @@ function silentSection(list) {
         ),
       ),
     ),
+  );
+}
+
+// GeoIP: databases per node, downloader, lookup cache (from _ingest/geoip/stats).
+function geoipSection(g) {
+  const geo = g.geoip;
+  if (!geo || (!geo.nodes.length && !geo.databasesCount)) return '';
+  const dl = geo.downloads;
+  const summary = [
+    geo.databasesCount != null ? `${geo.databasesCount} databases` : null,
+    dl.ok != null ? `${fmtNum(dl.ok)} downloads${dl.failed ? `, ${fmtNum(dl.failed)} failed` : ''}` : null,
+    geo.expired ? `${geo.expired} expired` : 'none expired',
+    geo.needed.length ? `running processors use ${geo.needed.join(', ')}` : null,
+  ].filter(Boolean).join(' · ');
+  const hitTone = (p) => (p == null ? '' : p < 80 ? 'tag warn' : '');
+  return h(
+    'section',
+    {},
+    h('div', { class: 'sec-head' }, h('h2', {}, 'GeoIP'), h('span', { class: 'summary' }, summary)),
+    geo.nodes.length
+      ? h(
+          'div',
+          { class: 'table-wrap' },
+          h(
+            'table',
+            {},
+            h(
+              'thead',
+              {},
+              h(
+                'tr',
+                {},
+                [
+                  ['Node'],
+                  ['Databases'],
+                  ['Cache entries', 'ingest.geoip.cache_size, default 1000'],
+                  ['Hit ratio', 'since node start'],
+                  ['Evictions', 'since node start'],
+                  ['Time on misses', 'CPU spent on lookups that missed the cache, since node start'],
+                ].map(([l, t], i) => h('th', { class: i >= 2 ? 'r' : '', title: t ?? null }, l)),
+              ),
+            ),
+            h(
+              'tbody',
+              {},
+              geo.nodes.map((n) => {
+                const missing = geo.needed.filter((db) => !n.databases.includes(db));
+                return h(
+                  'tr',
+                  { class: n.cache?.misses || n.cache?.hits ? '' : 'dim' },
+                  h('td', { class: 'name' }, n.name === n.id ? h('span', { class: 'mono' }, n.id) : h('button', { class: 'link mono', onclick: () => openDrawer('node', n.id) }, short(n.name))),
+                  h(
+                    'td',
+                    {},
+                    n.databases.length ? h('span', { class: 'mono', title: n.databases.join('\n') }, n.databases.map((x) => x.replace(/^GeoLite2-|\.mmdb$/g, '')).join(', ')) : h('span', { class: 'muted' }, 'none'),
+                    missing.length ? h('span', { class: 'tag warn', title: 'used by a running pipeline' }, ` missing ${missing.join(', ')}`) : '',
+                  ),
+                  h('td', { class: 'r num' }, n.cache ? fmtNum(n.cache.entries) : '—'),
+                  h('td', { class: 'r num' }, n.cache?.hitPct == null ? '—' : h('span', { class: hitTone(n.cache.hitPct) }, fmtPct(n.cache.hitPct))),
+                  h('td', { class: 'r num' }, n.cache ? fmtNum(n.cache.evictions) : '—'),
+                  h('td', { class: 'r num' }, n.cache ? fmtDur(n.cache.missesMs) : '—'),
+                );
+              }),
+            ),
+          ),
+        )
+      : '',
   );
 }
 
@@ -1917,6 +1995,18 @@ function renderDrawer() {
   el.querySelector('.dr-body').scrollTop = scroll;
 }
 
+// Why a processor ran on fewer docs than the pipeline received: its `if` was
+// false, or (no `if`) an earlier processor dropped / ended the document.
+function skippedNote(x) {
+  if (!x.skippedPct || x.skippedPct < 0.05 || x.neverRan) return '';
+  const ran = 100 - x.skippedPct;
+  const ranTxt = `${ran < 0.01 ? '<0.01' : ran.toFixed(2)}%`;
+  const text = x.condition
+    ? ran < 1 ? `if matched ${ranTxt} of docs` : `${Math.round(x.skippedPct)}% skipped by if`
+    : ran < 1 ? `only ${ranTxt} of docs reached it` : `${Math.round(x.skippedPct)}% didn't reach it`;
+  return h('small', { title: x.condition ? `if: ${x.condition}` : 'an earlier processor dropped the document or ended the pipeline' }, text);
+}
+
 // --- small building blocks ---
 const sec = (title, ...children) => h('section', { class: 'dr-sec' }, h('h3', {}, title), ...children);
 const kvs = (pairs) =>
@@ -1955,6 +2045,7 @@ function renderNodeDrawer(n, dr) {
       n.roles.map((r) => h('span', { class: 'tag' }, r)),
       h('span', { class: 'muted' }, [n.jvm.version_es && `v${n.jvm.version_es}`, n.host, n.attributes.k8s_node_name && `on ${n.attributes.k8s_node_name}`, n.attributes.box && `box ${n.attributes.box}`].filter(Boolean).join(' · ')),
     ),
+    live?.disk?.cache ? cacheNote(live) : '',
     sec(
       'Memory',
       gauge('Heap', m.heapPct, `${fmtBytes(m.heapUsed)} / ${fmtBytes(m.heapMax)}`, usageTone(m.heapPct, 75, 85)),
@@ -2076,6 +2167,44 @@ function renderNodeDrawer(n, dr) {
 }
 
 // --- index ---
+// Write / read charts for an index or data stream panel, from the server's
+// in-memory history (x.series.points: [t, index ops/s, q/s, ms/op, ms/query]).
+function loadSection(x, what) {
+  const sr = x.series;
+  if (!sr) return '';
+  const pts = sr.points ?? [];
+  const end = pts.at(-1)?.[0] ?? Date.now();
+  const start = end - state.range * 60_000;
+  const win = pts.filter((p) => p[0] >= start);
+  const step = (sr.pollSeconds ?? 20) * 1000;
+  const sum = (k) => win.reduce((s, p) => s + (p[k] ?? 0), 0);
+  // Op-weighted average latency over the window.
+  const avgLat = (rk, lk) => {
+    let ops = 0;
+    let ms = 0;
+    for (const p of win) if (p[lk] != null) (ops += p[rk]), (ms += p[rk] * p[lk]);
+    return ops ? ms / ops : null;
+  };
+  const fmtMs = (v) => (v == null ? '—' : v < 10 ? `${v.toFixed(2)} ms` : `${Math.round(v)} ms`);
+  const last = win.at(-1);
+  const opts = { start, end, step, fmt: fmtRate };
+  const idle = win.length > 1 && !sum(1) && !sum(2);
+  return sec(
+    'Load',
+    h('div', { class: 'dr-load-head' }, h('p', { class: 'dr-note' }, `${what}. Kept in the dashboard's memory for ${Math.round((sr.maxMinutes ?? 180) / 60)} h; reset on restart. Updated when the panel opens or on ↻.`), rangeButtons()),
+    win.length < 2
+      ? h('p', { class: 'empty' }, 'Collecting samples…')
+      : idle
+        ? h('p', { class: 'empty' }, `No writes or searches in the last ${RANGES[state.range] ?? `${state.range} min`}.`)
+        : h(
+            'div',
+            { class: 'dr-charts' },
+            multiChart('Write', `index ops/s incl. replicas · avg ${fmtMs(avgLat(1, 3))} per op`, [{ key: 'w', label: 'index ops/s', color: '--series-2', values: win.map((p) => ({ t: p[0], v: p[1] })) }], { ...opts, unit: 'ops/s', nowText: fmtRate(last?.[1]) }),
+            multiChart('Read', `shard queries/s · avg ${fmtMs(avgLat(2, 4))} per query`, [{ key: 'r', label: 'q/s', color: '--series-1', values: win.map((p) => ({ t: p[0], v: p[2] })) }], { ...opts, unit: 'q/s', nowText: fmtRate(last?.[2]) }),
+          ),
+  );
+}
+
 function renderIndexDrawer(x) {
   const live = state.data?.indices.find((i) => i.name === x.name);
   const lc = x.lifecycle;
@@ -2092,6 +2221,7 @@ function renderIndexDrawer(x) {
       live?.orphan ? h('span', { class: 'tag warn' }, 'ORPHAN — not in any data stream') : '',
       s.readOnly ? h('span', { class: 'tag crit' }, 'READ-ONLY block') : '',
     ),
+    loadSection(x, 'Operations on this index (all its shard copies)'),
     sec(
       'Overview',
       kvs([
@@ -2182,10 +2312,19 @@ function renderIndexDrawer(x) {
 function renderPipelineDrawer(p) {
   const maxTime = Math.max(...p.processors.map((x) => x.timeMs), 1);
   const silent = p.processors.filter((x) => x.ignoreFailure && x.failed > 0);
+  const clashes = state.data?.ingest?.pipelines.find((x) => x.name === p.name)?.geoTargetClashes ?? [];
   return h(
     'div',
     {},
     p.description ? h('p', { class: 'dr-note' }, p.description) : '',
+    clashes.map((c) =>
+      h(
+        'div',
+        { class: 'banner warn' },
+        `GeoIP processors ${c.processors.map((x) => `#${x.index} (${x.field})`).join(', ')} all write to "${c.target}"${c.defaultTarget ? ' (no target_field, so the default)' : ''}. `,
+        'Each one overwrites the previous result: the last lookup that succeeds wins, and the document does not say which IP it came from. Give each its own target_field.',
+      ),
+    ),
     sec(
       'Throughput',
       kvs([
@@ -2229,7 +2368,7 @@ function renderPipelineDrawer(p) {
                 x.neverRan ? h('span', { class: 'tag warn', title: 'documents reached the pipeline but this processor never executed' }, 'never ran') : '',
               ),
             ),
-            h('td', { class: 'r num' }, fmtNum(x.count)),
+            h('td', { class: 'r num runs' }, fmtNum(x.count), skippedNote(x)),
             h('td', { class: 'r num' }, cellBar(fmtDur(x.timeMs), x.timeMs / maxTime, '--series-2')),
             h('td', { class: 'r num' }, x.msPerDoc == null ? '—' : `${(x.msPerDoc * 1000).toFixed(1)} µs`),
             h('td', { class: 'r num' }, x.failed ? h('span', { class: x.ignoreFailure ? 'tag warn' : 'tag crit' }, `${fmtNum(x.failed)} · ${x.failedPct.toFixed(1)}%`) : '0'),
@@ -2401,6 +2540,7 @@ function renderDataStreamDrawer(x) {
       x.indexMode && x.indexMode !== 'standard' ? h('span', { class: 'tag' }, `index_mode ${x.indexMode}`) : '',
       x.failureStore.enabled ? h('span', { class: 'tag' }, `failure store (${x.failureStore.indices} indices)`) : '',
     ),
+    loadSection(x, 'Summed over all backing indices: writes go to the write index, searches hit every backing index they cover'),
     sec(
       'Overview',
       kvs([

@@ -40,6 +40,42 @@ const NODE_STATS_FIELDS = [
 const filterSeg = (name) => String(name).replace(/[.,*\s]/g, '*');
 const PROC_FIELDS = ['count', 'failed', 'processors.*.type', 'processors.*.stats.count', 'processors.*.stats.failed', 'processors.*.stats.time_in_millis'];
 
+// ES rejects a request line over 4096 bytes (http.max_initial_line_length).
+// Keep each path well under it, measured URL-encoded as it goes on the wire.
+const MAX_PATH_BYTES = 3500;
+const PROC_PREFIX = '/_nodes/stats/ingest?filter_path=nodes.*.name';
+const encodedLen = (s) => new URL(s, 'http://x').pathname.length + new URL(s, 'http://x').search.length;
+
+// Per-processor stats paths for `names` (null → all pipelines), split so no
+// path exceeds `maxBytes`. Always returns at least one path.
+export function ingestProcessorPaths(names, maxBytes = MAX_PATH_BYTES) {
+  if (!names) return [`${PROC_PREFIX},${PROC_FIELDS.map((f) => `nodes.*.ingest.pipelines.*.${f}`).join(',')}`];
+  const paths = [];
+  let cur = PROC_PREFIX;
+  for (const n of names) {
+    const part = PROC_FIELDS.map((f) => `nodes.*.ingest.pipelines.${filterSeg(n)}.${f}`).join(',');
+    if (cur !== PROC_PREFIX && encodedLen(`${cur},${part}`) > maxBytes) {
+      paths.push(cur);
+      cur = PROC_PREFIX;
+    }
+    cur += `,${part}`; // a single over-long name still gets its own request
+  }
+  paths.push(cur);
+  return paths;
+}
+
+// Deep-merge `_nodes/stats/ingest` responses: same node id → pipelines combined.
+export function mergeNodeStats(bodies) {
+  const nodes = {};
+  for (const b of bodies) {
+    for (const [id, n] of Object.entries(b?.nodes ?? {})) {
+      const into = (nodes[id] ??= { name: n.name });
+      if (n.ingest?.pipelines) Object.assign(((into.ingest ??= {}).pipelines ??= {}), n.ingest.pipelines);
+    }
+  }
+  return { nodes };
+}
+
 export const ENDPOINTS = {
   // ---- fast loop ----
   health: '/_cluster/health',
@@ -49,7 +85,7 @@ export const ENDPOINTS = {
   catNodes: '/_cat/nodes?format=json&h=id,name,version,master,node.role&full_id=true',
   indices:
     '/_cat/indices?format=json&bytes=b&expand_wildcards=all' +
-    '&h=index,health,status,pri,rep,docs.count,store.size,pri.store.size,creation.date',
+    '&h=index,health,status,pri,rep,docs.count,store.size,pri.store.size,dataset.size,creation.date',
   // Per-index indexing/search counters → "busiest indices".
   indexStats:
     '/_stats/indexing,search?level=indices&expand_wildcards=all&filter_path=' +
@@ -65,7 +101,7 @@ export const ENDPOINTS = {
   healthReport: '/_health_report?verbose=true',
   shards:
     '/_cat/shards?format=json&bytes=b' +
-    '&h=index,shard,prirep,state,node,store,docs,unassigned.reason,unassigned.for,unassigned.at,unassigned.details' +
+    '&h=index,shard,prirep,state,node,store,dataset,docs,unassigned.reason,unassigned.for,unassigned.at,unassigned.details' +
     // Counters for per-copy rates (busiest shards).
     ',indexing.index_total,search.query_total',
   dataStreams: '/_data_stream?expand_wildcards=all',
@@ -99,14 +135,14 @@ export const ENDPOINTS = {
   componentTemplates:
     '/_component_template?filter_path=' +
     ['name', 'component_template.template.settings.index.*_pipeline', 'component_template._meta.managed'].map((f) => `component_templates.${f}`).join(','),
+  // GeoIP databases per node, downloader counters and the lookup cache.
+  geoipStats: '/_ingest/geoip/stats?filter_path=stats,nodes.*.databases.name,nodes.*.config_databases,nodes.*.cache_stats',
   // Per-processor counters — ONLY for the pipelines that are actually running
   // (all ~50 built-in ones would be ~250 KB per call). `names` = null → all
   // (scripts/capture.js only).
-  ingestProcessors: (names) =>
-    '/_nodes/stats/ingest?filter_path=nodes.*.name,' +
-    (names
-      ? names.flatMap((n) => PROC_FIELDS.map((f) => `nodes.*.ingest.pipelines.${filterSeg(n)}.${f}`)).join(',')
-      : PROC_FIELDS.map((f) => `nodes.*.ingest.pipelines.*.${f}`).join(',')),
+  // With many pipelines the filter_path outgrows ES's 4096-byte HTTP line
+  // limit, so the client splits `names` with ingestProcessorPaths() and merges.
+  ingestProcessors: (names) => ingestProcessorPaths(names)[0],
 
   // Only called while shards are unassigned (it 400s otherwise).
   allocationExplain: '/_cluster/allocation/explain?filter_path=index,shard,primary,current_state,unassigned_info,allocate_explanation,can_allocate',
@@ -131,6 +167,8 @@ export const OPENSEARCH_ENDPOINTS = {
   dataStreamStats: '/_data_stream/_stats',
   ilm: '/_plugins/_ism/explain?size=10000',
   ilmPolicies: '/_plugins/_ism/policies?size=1000',
+  // GeoIP downloader and its stats API came in Elasticsearch 7.13, after the fork.
+  geoipStats: null,
 };
 export const OPENSEARCH_DETAIL = {
   indexIlm: (i) => `/_plugins/_ism/explain/${enc(i)}`,
@@ -261,6 +299,13 @@ export function createEsClient(config) {
     product: () => ({ ...product }),
     supports: (name) => endpoint(name) != null,
     get: async (name, _at, arg) => {
+      // Many running pipelines outgrow the 4096-byte request line: split and merge.
+      if (name === 'ingestProcessors') {
+        const paths = ingestProcessorPaths(arg ?? null);
+        const bodies = [];
+        for (const p of paths) bodies.push(await request(p)); // sequential: meta loop, no rush
+        return adapt(name, paths.length === 1 ? bodies[0] : mergeNodeStats(bodies));
+      }
       const ep = endpoint(name);
       return adapt(name, await request(typeof ep === 'function' ? ep(arg ?? null) : ep));
     },

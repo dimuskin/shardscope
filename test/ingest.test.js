@@ -134,3 +134,42 @@ test('buildIngest without definitions: no missing-pipeline guesses', () => {
   assert.equal(g.problems.some((p) => /missing/i.test(p.title)), false);
   assert.equal(g.pipelines.find((p) => p.name === 'nope'), undefined);
 });
+
+test('geoipTargetClashes: same default target is a clash, distinct targets are not', async () => {
+  const { geoipTargetClashes } = await import('../src/ingest.js');
+  const c = geoipTargetClashes([
+    { geoip: { field: 'a' } },
+    { set: { field: 'x', value: 1 } },
+    { geoip: { field: 'b' } },
+    { geoip: { field: 'c', target_field: 'c.geo' } },
+    { geoip: { field: 'c', target_field: 'c.as', database_file: 'GeoLite2-ASN.mmdb' } },
+  ]);
+  assert.equal(c.length, 1);
+  assert.equal(c[0].target, 'geoip');
+  assert.deepEqual(c[0].processors.map((x) => x.index), [1, 3]);
+  assert.equal(c[0].defaultTarget, true);
+  assert.deepEqual(geoipTargetClashes([{ geoip: { field: 'a', target_field: 't' } }, { ip_location: { field: 'b' } }]), []);
+});
+
+test('buildGeoip: cache hit ratio, expired and missing databases', async () => {
+  const { buildGeoip } = await import('../src/ingest.js');
+  const nodes = [{ id: 'n1', name: 'hot-0', rate: 100 }, { id: 'n2', name: 'hot-1', rate: 50 }];
+  const pipelines = [{ name: 'p', status: 'active' }];
+  const defs = { p: { processors: [{ geoip: { field: 'ip' } }, { geoip: { field: 'ip', target_field: 'as', database_file: 'GeoLite2-ASN.mmdb' } }] } };
+  const raw = {
+    stats: { successful_downloads: 3, failed_downloads: 0, databases_count: 3, expired_databases: 1 },
+    nodes: {
+      n1: { databases: [{ name: 'GeoLite2-City.mmdb' }, { name: 'GeoLite2-ASN.mmdb' }], cache_stats: { count: 1000, hits: 6_000_000, misses: 4_000_000, evictions: 3_900_000, hits_time_in_millis: 1, misses_time_in_millis: 7_200_000 } },
+      n2: { databases: [{ name: 'GeoLite2-City.mmdb' }], cache_stats: { count: 10, hits: 99, misses: 1, evictions: 0 } },
+    },
+  };
+  const g = buildGeoip(raw, { nodes, pipelines, defs });
+  assert.deepEqual(g.needed, ['GeoLite2-ASN.mmdb', 'GeoLite2-City.mmdb']);
+  assert.equal(g.nodes[0].name, 'hot-0');
+  assert.equal(Math.round(g.nodes[0].cache.hitPct), 60);
+  const titles = g.problems.map((p) => p.title);
+  assert.ok(titles.some((t) => /1 GeoIP database has expired/.test(t)));
+  assert.ok(titles.some((t) => /GeoIP database missing: GeoLite2-ASN.mmdb/.test(t)), titles.join('|'));
+  assert.ok(titles.some((t) => /GeoIP cache hit ratio 60% on 1 node/.test(t)));
+  assert.equal(buildGeoip(undefined), null);
+});

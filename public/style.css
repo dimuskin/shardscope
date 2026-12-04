@@ -294,6 +294,7 @@ section { margin-top: 22px; }
 /* ---- busiest ---- */
 .bar-row.busy { grid-template-columns: minmax(140px, 1.4fr) 1fr minmax(120px, auto); }
 .bar-row.busy .nm { font-size: 11.5px; }
+td.runs small { display: block; color: var(--ink-3); font-size: 11px; margin-top: 2px; white-space: nowrap; }
 td.retention small { display: block; color: var(--ink-3); font-size: 11px; margin-top: 2px; }
 
 /* ---- columns ---- */
@@ -531,3 +532,8 @@ tr.click:hover td { background: var(--surface-2); }
 table.copies th[scope='row'] { text-align: left; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 table.copies thead small { color: var(--ink-3); font-weight: 400; }
 .busy-table td.nowrap { white-space: nowrap; }
+
+/* Load charts inside a detail panel */
+.dr-load-head { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.dr-load-head .dr-note { flex: 1 1 260px; margin: 0; }
+.dr-charts { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
