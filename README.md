@@ -13,7 +13,7 @@
 
 **[Live demo →](https://shardscope.terra.ee/)** on anonymized data from a real 9-node hot/warm cluster.
 
-[![Overview](docs/overview.png)](https://shardscope.terra.ee/)
+[![Data stream panel with write and read traffic](docs/stream-panel.png)](https://shardscope.terra.ee/)
 
 ## Quick start
 
@@ -61,9 +61,9 @@ Without Helm, [`deploy/kubernetes/shardscope.yaml`](deploy/kubernetes/shardscope
 
 It has been run against Elasticsearch 9.x and OpenSearch 3.x; the product is detected from `GET /` at startup (see [OpenSearch](#opensearch)). Every section degrades on its own if an API or a privilege is missing, and the failure is listed in the page footer.
 
-| Shards: not started, with recovery progress | Data stream panel: write and read traffic, rollover, retention |
+| Shards: not started, with recovery progress | Shard panel: copies side by side, allocation |
 |---|---|
-| ![Shards](docs/shards.png) | ![Data stream panel](docs/stream-panel.png) |
+| ![Shards](docs/shards.png) | ![Shard panel](docs/shard-panel.png) |
 
 ## What it shows
 
