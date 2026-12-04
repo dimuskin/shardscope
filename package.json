@@ -1,6 +1,6 @@
 {
   "name": "shardscope",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Read-only Elasticsearch cluster dashboard that goes down to the shard: why it is unassigned, what blocks it, and how its copies compare.",
   "license": "Apache-2.0",
   "repository": {

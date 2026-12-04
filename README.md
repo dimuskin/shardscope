@@ -1,3 +1,5 @@
+<img src="docs/icon.svg" alt="" width="96" align="right">
+
 # shardscope
 
 [![ci](https://github.com/dimuskin/shardscope/actions/workflows/ci.yml/badge.svg)](https://github.com/dimuskin/shardscope/actions/workflows/ci.yml)
