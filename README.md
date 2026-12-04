@@ -61,9 +61,9 @@ Without Helm, [`deploy/kubernetes/shardscope.yaml`](deploy/kubernetes/shardscope
 
 It has been run against Elasticsearch 9.x and OpenSearch 3.x; the product is detected from `GET /` at startup (see [OpenSearch](#opensearch)). Every section degrades on its own if an API or a privilege is missing, and the failure is listed in the page footer.
 
-| Shards: not started, with recovery progress | Shard panel: copies side by side, allocation |
+| Shards: not started, with recovery progress | Data stream panel: write and read traffic, rollover, retention |
 |---|---|
-| ![Shards](docs/shards.png) | ![Shard panel](docs/shard-panel.png) |
+| ![Shards](docs/shards.png) | ![Data stream panel](docs/stream-panel.png) |
 
 ## What it shows
 
