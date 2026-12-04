@@ -1,12 +1,8 @@
-<p align="center"><img src="docs/icon.svg" alt="" width="112"></p>
+# shardscope
 
-<h1 align="center">shardscope</h1>
-
-<p align="center">
-  <a href="https://github.com/dimuskin/shardscope/actions/workflows/ci.yml"><img src="https://github.com/dimuskin/shardscope/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/dimuskin/shardscope" alt="license"></a>
-  <a href="https://shardscope.terra.ee/"><img src="https://img.shields.io/badge/demo-live-brightgreen" alt="demo"></a>
-</p>
+[![ci](https://github.com/dimuskin/shardscope/actions/workflows/ci.yml/badge.svg)](https://github.com/dimuskin/shardscope/actions/workflows/ci.yml)
+[![license](https://img.shields.io/github/license/dimuskin/shardscope)](LICENSE)
+[![demo](https://img.shields.io/badge/demo-live-brightgreen)](https://shardscope.terra.ee/)
 
 **A read-only Elasticsearch and OpenSearch cluster dashboard that goes down to the shard:** why a shard is unassigned, what keeps it from moving, and how its copies compare. Around that it covers health, nodes, indices, data streams, ingest pipelines, ILM / ISM and a capacity forecast.
 
