@@ -20,9 +20,11 @@
 Try it without a cluster on the bundled demo data (an anonymized snapshot of a real 9-node hot/warm cluster, with live-looking rates):
 
 ```sh
-docker run --rm -p 8080:8080 -e ES_MOCK_DIR=/app/mock ghcr.io/dimuskin/shardscope
+docker run --rm -p 8080:8080 ghcr.io/dimuskin/shardscope:demo
 # add -e ES_MOCK_SHARD_TROUBLE=1 to see unassigned, initializing and relocating shards
 ```
+
+There are two images: `ghcr.io/dimuskin/shardscope:<version>` is the dashboard, and `:<version>-demo` (or `:demo` for the latest release) is the same app with the demo data baked in. The dashboard image carries no fixtures.
 
 Against your cluster, with a read-only key ([Elasticsearch](#read-only-api-key), [OpenSearch](#read-only-access-on-opensearch)), take [`compose.yaml`](compose.yaml) and put the connection in a `.env` file next to it:
 

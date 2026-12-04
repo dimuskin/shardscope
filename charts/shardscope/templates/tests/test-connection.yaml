@@ -17,7 +17,7 @@ spec:
       type: RuntimeDefault
   containers:
     - name: readyz
-      image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+      image: {{ include "shardscope.image" . | quote }}
       command: ["node", "-e", "fetch('http://{{ include "shardscope.fullname" . }}:{{ .Values.service.port }}/readyz').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
       securityContext:
         allowPrivilegeEscalation: false

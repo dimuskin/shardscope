@@ -12,7 +12,7 @@ Set exactly one of:
 |---|---|
 | `cluster.eck.name` | an ECK `Elasticsearch` in the release namespace; URL and CA secret are derived from it |
 | `cluster.url` | any Elasticsearch or OpenSearch endpoint |
-| `cluster.mock` | the bundled demo data |
+| `cluster.mock` | the bundled demo data (runs the `-demo` image) |
 
 Credentials (a read-only key, see the main README): `auth.existingSecret` naming a secret with `ES_API_KEY`, or `ES_USERNAME` + `ES_PASSWORD`; or `auth.apiKey` / `auth.username` + `auth.password` and the chart creates the secret. A private CA: `tls.caSecret.name` (key `ca.crt`).
 

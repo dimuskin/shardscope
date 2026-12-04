@@ -8,7 +8,7 @@ cluster:
     name: ""
   # Any Elasticsearch or OpenSearch HTTP endpoint, e.g. https://my-cluster:9200
   url: ""
-  # Demo mode: serve the bundled fixtures, no cluster needed.
+  # Demo mode: run the <appVersion>-demo image on its bundled fixtures, no cluster needed.
   mock: false
   # Mock only: make the demo cluster yellow with unassigned/initializing/relocating shards.
   mockShardTrouble: false
@@ -42,7 +42,7 @@ extraEnv: []
 
 image:
   repository: ghcr.io/dimuskin/shardscope
-  # Defaults to the chart's appVersion.
+  # Defaults to the chart's appVersion (with -demo when cluster.mock is true).
   tag: ""
   pullPolicy: IfNotPresent
 imagePullSecrets: []

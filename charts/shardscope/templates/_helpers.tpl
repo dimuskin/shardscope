@@ -27,6 +27,12 @@ app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
+{{/* Image: image.tag if set, else appVersion; the demo data lives in the -demo image. */}}
+{{- define "shardscope.image" -}}
+{{- $tag := .Values.image.tag | default (printf "%s%s" .Chart.AppVersion (ternary "-demo" "" (.Values.cluster.mock | default false))) -}}
+{{- printf "%s:%s" .Values.image.repository $tag -}}
+{{- end }}
+
 {{/* Exactly one of cluster.eck.name, cluster.url, cluster.mock. */}}
 {{- define "shardscope.validate" -}}
 {{- $c := .Values.cluster }}
